@@ -1,0 +1,22 @@
+# MtaaButchery — Agent & Maintenance Guide
+
+- **Runtime**: Node.js `>=20` ES modules (`"type": "module"`), single HTTP entry point `server.js` binding `0.0.0.0:${PORT:-3000}`.
+- **Admin URL**: `/bone` (`public/admin.html`), never linked on the public storefront, `robots.txt`, or `sitemap.xml`. `/admin` and `/admin/*` return custom `404`.
+- **Shared Theme & Chrome**: `public/styles.css` defines Editorial Warm semantic tokens (`--bg`, `--surface`, `--surface-alt`, `--text`, `--muted`, `--primary`, `--primary-ink`, `--accent`, `--line`, `--ring`) shared by storefront, `/bone`, `/blog`, `/p/:slug`, and `404`.
+- **Data & Persistence**:
+  - Uses PostgreSQL via `pg` when `DATABASE_URL` is configured (`readStoreAsync`/`writeStoreAsync` in `lib/store.js`).
+  - Falls back to `file` (`STORE_MODE=file`) or `memory` mode when `DATABASE_URL` is unset. `/readyz` returns `503` until live PostgreSQL answers.
+  - Migrations live in `db/migrations/001_init.sql` and `002_full_cms.sql`.
+- **Auth & Security**:
+  - Configure `ADMIN_EMAIL`, `ADMIN_PASSWORD` (12+ chars), and `SESSION_SECRET` in the environment for production.
+  - When env vars are unset, `/bone` offers a one-time owner setup flow (`scrypt` hashed in store, locked once claimed).
+  - Never use `window.alert`, `window.confirm`, or `window.open` (iFrame compatibility).
+  - All CSRF-sensitive endpoints enforce `isSameOrigin(req)` and signed `HttpOnly` session cookies.
+- **Commerce (C1 Tier)**:
+  - Server-side integer minor-unit math (`computeOrderTotals` in `lib/rules.js`).
+  - `POST /api/leads` saves the order FIRST with `reference: MB-XXXXXX`, then generates `wa.me`/`mailto:` hand-off links from the saved record. No payment processing or card fields.
+- **Verification**:
+  - Run `npm run check` to syntax-check server/lib/api modules.
+  - Run `node --test tests/properties.test.mjs` for unit & property checks.
+  - Always syntax-check extracted `<script>` blocks in `public/index.html` and `public/admin.html` after editing.
+  - Append new bug root causes and rules to `docs/lessons.md` (append-only).

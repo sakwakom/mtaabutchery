@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MtaaButchery — Craft Kenyan &amp; Heritage Butchery &amp; Spice Shop</title>
+  <meta name="description" content="Grass-fed Kenyan beef, dry-aged steaks, nyama choma cuts, heritage lamb &amp; mbuzi, and signature spice blends. Cold-chain Nairobi delivery.">
+
+  <!-- Fonts: Instrument Serif (headings) + Plus Jakarta Sans (Satoshi-style body) + JetBrains Mono (tabular nums) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ======================================================================
+       §10.1 DESIGN TOKENS — Central Semantic Roles (Editorial Warm default)
+       ====================================================================== */
+    :root {
+      --bg: #FBF9F4;
+      --surface: #FFFFFF;
+      --surface-alt: #F4EFE6;
+      --text: #1C1917;
+      --muted: #574F45; /* Tuned for >= 7:1 contrast on #FBF9F4 / #FFFFFF */
+      --primary: #1C1917;
+      --accent: #C2410C;
+      --line: #E5DED3;
+      --ring: #C2410C;
+
+      /* Typography roles */
+      --font-heading: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      /* Two radii */
+      --radius-sm: 6px;
+      --radius-card: 12px;
+
+      /* Two shadow levels (layered, subtle) */
+      --shadow-sm: 0 1px 2px rgba(28,25,23,0.06), 0 2px 6px rgba(28,25,23,0.04);
+      --shadow-lg: 0 12px 28px rgba(28,25,23,0.12), 0 4px 10px rgba(28,25,23,0.06);
+
+      /* Motion tokens */
+      --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-ui: 220ms;
+
+      /* Neumorphic login tokens (§10.4) */
+      --neu-bg: #EFEAE0;
+      --neu-dark: rgba(163, 152, 134, 0.45);
+      --neu-light: rgba(255, 255, 255, 0.92);
+    }
+
+    /* §8 R-108: Ensure hidden always wins */
+    [hidden] { display: none !important; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: clip; /* R-111: use clip, never hidden so sticky works */
+    }
+
+    /* Semantic utility classes */
+    .font-heading { font-family: var(--font-heading); }
+    .font-body { font-family: var(--font-body); }
+    .font-mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .bg-theme { background-color: var(--bg); }
+    .bg-surface { background-color: var(--surface); }
+    .bg-surface-alt { background-color: var(--surface-alt); }
+    .text-theme { color: var(--text); }
+    .text-muted { color: var(--muted); }
+    .bg-primary { background-color: var(--primary); color: var(--surface); }
+    .bg-accent { background-color: var(--accent); color: #FFFFFF; }
+    .text-accent { color: var(--accent); }
+    .border-line { border-color: var(--line); }
+
+    .card-ui {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-interactive {
+      transition: transform var(--dur-ui) var(--ease-ui), box-shadow var(--dur-ui) var(--ease-ui), border-color var(--dur-ui) var(--ease-ui);
+    }
+    .card-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--muted);
+    }
+    .card-interactive:active {
+      transform: scale(0.985);
+    }
+
+    /* Focus rings always visible (§10.5) */
+    *:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    /* Tap targets >= 44px (§10.5) */
+    .btn-primary {
+      min-height: 44px;
+      padding: 0 22px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: filter var(--dur-ui) var(--ease-ui), transform 120ms var(--ease-ui);
+    }
+    .btn-primary:hover { filter: brightness(0.92); }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0 22px;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color var(--dur-ui) var(--ease-ui), border-color var(--dur-ui) var(--ease-ui), transform 120ms var(--ease-ui);
+    }
+    .btn-secondary:hover { background-color: var(--surface-alt); border-color: var(--text); }
+    .btn-secondary:active { transform: scale(0.97); }
+
+    .btn-dark {
+      min-height: 44px;
+      padding: 0 22px;
+      background-color: var(--primary);
+      color: var(--surface);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity var(--dur-ui) var(--ease-ui), transform 120ms var(--ease-ui);
+    }
+    .btn-dark:hover { opacity: 0.9; }
+    .btn-dark:active { transform: scale(0.97); }
+
+    /* §10.3 Mega Menu */
+    .nav-item-wrapper { position: relative; }
+    .mega-panel {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 108px; /* 36px utility + 72px main nav */
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 180ms var(--ease-ui), transform 180ms var(--ease-ui), visibility 180ms;
+      z-index: 45;
+    }
+    .nav-item-wrapper:hover .mega-panel,
+    .nav-item-wrapper:focus-within .mega-panel,
+    .mega-panel.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* R-102 Infinite Scrolling Trust Ticker with Pause/Play */
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 36s linear infinite;
+    }
+    .ticker-viewport:hover .ticker-track,
+    .ticker-viewport.is-paused .ticker-track {
+      animation-play-state: paused;
+    }
+
+    /* §10.4 Neumorphic Login Form */
+    .neu-card {
+      background: var(--neu-bg);
+      border-radius: var(--radius-card);
+      box-shadow: 10px 10px 22px var(--neu-dark), -10px -10px 22px var(--neu-light);
+    }
+    .neu-input {
+      background: var(--neu-bg);
+      border: 1px solid rgba(28,25,23,0.08);
+      border-radius: var(--radius-sm);
+      box-shadow: inset 4px 4px 8px var(--neu-dark), inset -4px -4px 8px var(--neu-light);
+    }
+    .neu-btn {
+      background: var(--neu-bg);
+      color: var(--text);
+      border: 1px solid rgba(28,25,23,0.08);
+      border-radius: var(--radius-sm);
+      box-shadow: 5px 5px 10px var(--neu-dark), -5px -5px 10px var(--neu-light);
+      transition: box-shadow 140ms ease, transform 120ms ease;
+    }
+    .neu-btn:active {
+      box-shadow: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light);
+      transform: scale(0.98);
+    }
+
+    /* Reduced motion respected everywhere (§10.7 / §10.9) */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .ticker-track { animation: none; }
+    }
+
+    /* Slide-over drawer transitions */
+    .drawer-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 220ms var(--ease-ui), visibility 220ms;
+    }
+    .drawer-backdrop.open { opacity: 1; visibility: visible; }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 260ms var(--ease-ui);
+    }
+    .drawer-panel.open { transform: translateX(0); }
+    /* Modal scale transition */
+    .modal-panel {
+      opacity: 0;
+      transform: scale(0.97) translateY(8px);
+      transition: opacity 200ms var(--ease-ui), transform 200ms var(--ease-ui);
+    }
+    .modal-panel.open {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-theme text-theme min-h-screen flex flex-col">
+
+  <!-- ======================================================================
+       §10.3 FIXED OPAQUE NAVBAR (No blur, no floating pill)
+       ====================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-surface border-b border-line" style="box-shadow: var(--shadow-sm);">
+    <!-- Top Utility Strip (36px) -->
+    <div class="bg-primary text-white text-xs h-9 flex items-center">
+      <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 truncate">
+          <a href="#rewards" class="hover:underline whitespace-nowrap">Mtaa Rewards</a>
+          <span aria-hidden="true" class="opacity-40">·</span>
+          <a href="#recipes" class="hover:underline whitespace-nowrap">Butcher's Blog</a>
+          <span aria-hidden="true" class="opacity-40 hidden sm:inline">·</span>
+          <a href="#footer" class="hover:underline whitespace-nowrap hidden sm:inline">Nairobi Delivery</a>
+        </div>
+        <div class="flex items-center gap-2 font-mono-num text-[11px] sm:text-xs whitespace-nowrap">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Free Nairobi delivery over KES 5,000 <span class="hidden md:inline">· Cold-chain chilled</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navbar (72px) -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
+      <!-- Brand Logo + Cleaver SVG -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group" aria-label="MtaaButchery Home">
+        <span class="w-9 h-9 rounded-[6px] bg-primary text-white flex items-center justify-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 3.5L20.5 9.5L13 17L7 11L14.5 3.5Z"/>
+            <path d="M9.5 13.5L4 19"/>
+            <circle cx="16.5" cy="7.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <div class="flex flex-col leading-none">
+          <span class="font-heading text-2xl tracking-tight font-normal text-theme">Mtaa<span class="text-accent italic">Butchery</span></span>
+          <span class="text-[10px] uppercase tracking-[0.14em] text-muted font-semibold mt-0.5">Craft Kenyan Cuts</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation with Mega Menu -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Primary">
+        <!-- Shop -->
+        <div class="nav-item-wrapper">
+          <button type="button" class="px-3.5 min-h-[44px] rounded-[6px] text-sm font-semibold hover:bg-surface-alt flex items-center gap-1 transition-colors">
+            Shop
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mega-panel" role="region" aria-label="Shop menu">
+            <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-4 gap-8">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-muted mb-3">Fresh Cuts</h3>
+                <ul class="space-y-2.5 text-sm">
+                  <li><a href="#categories" class="hover:text-accent font-medium">Nyama Choma Classics</a></li>
+                  <li><a href="#categories" class="hover:text-accent font-medium">Dry-Aged Ribeye &amp; Steaks</a></li>
+                  <li><a href="#categories" class="hover:text-accent font-medium">Slow-Cook Brisket &amp; Short Rib</a></li>
+                  <li><a href="#categories" class="hover:text-accent font-medium">Heritage Lamb &amp; Mbuzi</a></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-muted mb-3">Seasonings &amp; Rubs</h3>
+                <ul class="space-y-2.5 text-sm">
+                  <li><a href="#seasonings" class="hover:text-accent font-medium">Nyama Choma Rub</a></li>
+                  <li><a href="#seasonings" class="hover:text-accent font-medium">Classic SPG&amp;B</a></li>
+                  <li><a href="#seasonings" class="hover:text-accent font-medium">Bold Rift Valley Pepper</a></li>
+                  <li><a href="#seasonings" class="hover:text-accent font-medium">Smokehouse Black</a></li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-muted mb-3">Butcher's Counter</h3>
+                <ul class="space-y-2.5 text-sm">
+                  <li><a href="#categories" class="hover:text-accent font-medium">Homemade Boerewors &amp; Sausages</a></li>
+                  <li><a href="#categories" class="hover:text-accent font-medium">Wagyu-Style Burgers &amp; Mince</a></li>
+                  <li><a href="#featured" class="hover:text-accent font-medium">Carving Boards &amp; Cutlery</a></li>
+                  <li><a href="#bundle" class="hover:text-accent font-medium">Build-a-Choma Box</a></li>
+                </ul>
+              </div>
+              <!-- Spotlight Column -->
+              <div class="card-ui p-4 bg-surface-alt flex flex-col justify-between">
+                <div>
+                  <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Dry-aged Tomahawk steak" class="w-full h-28 object-cover rounded-[6px] mb-3" onerror="this.src='https://placehold.co/600x300/1C1917/FBF9F4?text=Mtaa+Tomahawk'">
+                  <p class="font-heading text-xl leading-tight mb-1">21-Day Dry-Aged Tomahawk</p>
+                  <p class="text-xs text-muted mb-3">Pasture-raised Laikipia beef, bone-in for deep charcoal flavour.</p>
+                </div>
+                <a href="#featured" class="text-xs font-bold text-accent hover:underline flex items-center gap-1">Explore Featured Cut →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#calculator" class="px-3.5 min-h-[44px] rounded-[6px] text-sm font-semibold hover:bg-surface-alt flex items-center transition-colors">DIY Calculator</a>
+        <a href="#bundle" class="px-3.5 min-h-[44px] rounded-[6px] text-sm font-semibold hover:bg-surface-alt flex items-center transition-colors">Cuts &amp; Bundles</a>
+        <a href="#seasonings" class="px-3.5 min-h-[44px] rounded-[6px] text-sm font-semibold hover:bg-surface-alt flex items-center transition-colors">Spices &amp; Rubs</a>
+        <a href="#promises" class="px-3.5 min-h-[44px] rounded-[6px] text-sm font-semibold hover:bg-surface-alt flex items-center transition-colors">About</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="searchToggleBtn" class="min-w-[44px] min-h-[44px] rounded-[6px] hover:bg-surface-alt flex items-center justify-center" aria-label="Search cuts and spices">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+
+        <button type="button" id="openAdminBtn" class="hidden sm:inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-[6px] border border-line bg-surface-alt hover:bg-surface text-xs font-semibold transition-colors" title="Open Owner Dashboard &amp; Theme Studio">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </button>
+
+        <button type="button" id="openBasketBtn" class="relative min-h-[44px] px-3.5 rounded-[6px] bg-primary text-white hover:opacity-90 flex items-center gap-2 text-sm font-semibold transition-opacity" aria-label="Open Enquiry Basket">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="hidden sm:inline">Basket</span>
+          <span id="basketCountBadge" class="font-mono-num bg-accent text-white text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobileMenuBtn" class="lg:hidden min-w-[44px] min-h-[44px] rounded-[6px] hover:bg-surface-alt flex items-center justify-center" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Search Bar -->
+    <div id="searchBar" hidden class="border-t border-line bg-surface-alt px-4 py-3">
+      <div class="max-w-3xl mx-auto flex gap-2">
+        <input id="globalSearchInput" type="search" placeholder="Search nyama choma, ribeye, boerewors, rub..." class="flex-1 min-h-[44px] px-4 rounded-[6px] border border-line bg-surface text-sm">
+        <button type="button" id="closeSearchBtn" class="btn-secondary">Close</button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileMenu" hidden class="lg:hidden border-t border-line bg-surface px-4 py-4 space-y-2">
+      <a href="#categories" class="block px-3 py-2.5 rounded-[6px] hover:bg-surface-alt font-semibold text-sm">Shop Fresh Cuts</a>
+      <a href="#seasonings" class="block px-3 py-2.5 rounded-[6px] hover:bg-surface-alt font-semibold text-sm">Spices &amp; Rubs</a>
+      <a href="#bundle" class="block px-3 py-2.5 rounded-[6px] hover:bg-surface-alt font-semibold text-sm">Build-a-Box</a>
+      <a href="#calculator" class="block px-3 py-2.5 rounded-[6px] hover:bg-surface-alt font-semibold text-sm">DIY Seasoning Calculator</a>
+      <a href="#rewards" class="block px-3 py-2.5 rounded-[6px] hover:bg-surface-alt font-semibold text-sm">Mtaa Rewards</a>
+      <button type="button" id="openAdminBtnMobile" class="w-full text-left px-3 py-2.5 rounded-[6px] bg-surface-alt border border-line font-semibold text-sm">Owner Dashboard &amp; Theme Studio</button>
+    </div>
+  </header>
+
+  <!-- Main Content Offset for Fixed Navbar (108px) -->
+  <main id="top" class="flex-1 pt-[108px]">
+
+    <!-- ======================================================================
+         1. FULL-BLEED HERO BANNER
+         ====================================================================== -->
+    <section class="relative bg-[#14110F] text-white overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1800&q=85"
+        alt="Freshly grilled prime steak over glowing embers"
+        class="absolute inset-0 w-full h-full object-cover opacity-50"
+        onerror="this.style.display='none'"
+      >
+      <div class="absolute inset-0 bg-gradient-to-r from-[#14110F]/95 via-[#14110F]/70 to-transparent"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 lg:py-32">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 text-xs font-mono-num uppercase tracking-[0.16em] text-amber-300 font-semibold mb-4">
+            <span class="w-6 h-px bg-amber-300"></span>
+            Grass-Fed Kenyan Heritage Butchery
+          </span>
+          <h1 class="font-heading text-5xl sm:text-6xl lg:text-7xl leading-[1.02] tracking-tight mb-6" style="text-wrap: balance;">
+            Elevate Your Meat Experience.
+          </h1>
+          <p class="text-base sm:text-lg text-stone-200 leading-relaxed mb-8 max-w-xl">
+            Pasture-raised Laikipia beef, dry-aged steaks, prime nyama choma cuts, heritage lamb &amp; mbuzi, and small-batch Kenyan spice blends — cut to order and delivered chilled across Nairobi.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#categories" class="btn-primary px-7 text-base">
+              Shop Fresh Cuts
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#calculator" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-[6px] border border-white/40 bg-white/10 hover:bg-white/20 text-white font-semibold text-base transition-colors">
+              Recipes &amp; Calculators
+            </a>
+          </div>
+
+          <div class="mt-10 pt-6 border-t border-white/15 flex flex-wrap gap-x-8 gap-y-3 text-xs sm:text-sm font-mono-num text-stone-200">
+            <div><strong class="text-white">21-Day</strong> Dry-Aging Room</div>
+            <div><strong class="text-white">0–4°C</strong> Cold-Chain Van</div>
+            <div><strong class="text-white">4.9 ★</strong> Sample Rating</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. INFINITE SCROLLING TRUST TICKER (with Pause/Play Toggle — R-102)
+         ====================================================================== -->
+    <section aria-label="Store highlights" class="bg-primary text-white border-b border-line relative flex items-center">
+      <div id="tickerViewport" class="ticker-viewport overflow-hidden flex-1 py-3">
+        <div class="ticker-track text-xs sm:text-sm font-medium tracking-wide">
+          <div class="flex items-center gap-8 pr-8">
+            <span>4.9★ from local grillmasters</span><span class="opacity-40">•</span>
+            <span>Cold-chain Nairobi delivery</span><span class="opacity-40">•</span>
+            <span>Dry-aged 21 days in-house</span><span class="opacity-40">•</span>
+            <span>Mtaa Rewards on every order</span><span class="opacity-40">•</span>
+            <span>Zero preservatives or fillers</span><span class="opacity-40">•</span>
+            <span>Same-day dispatch before 2PM</span><span class="opacity-40">•</span>
+          </div>
+          <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+            <span>4.9★ from local grillmasters</span><span class="opacity-40">•</span>
+            <span>Cold-chain Nairobi delivery</span><span class="opacity-40">•</span>
+            <span>Dry-aged 21 days in-house</span><span class="opacity-40">•</span>
+            <span>Mtaa Rewards on every order</span><span class="opacity-40">•</span>
+            <span>Zero preservatives or fillers</span><span class="opacity-40">•</span>
+            <span>Same-day dispatch before 2PM</span><span class="opacity-40">•</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="tickerToggleBtn" class="shrink-0 min-h-[44px] px-4 bg-primary border-l border-white/15 hover:bg-white/10 text-xs font-mono-num uppercase tracking-wider flex items-center gap-1.5" aria-pressed="false" aria-label="Pause ticker">
+        <span id="tickerToggleIcon">❚❚</span>
+        <span id="tickerToggleLabel" class="hidden sm:inline">Pause</span>
+      </button>
+    </section>
+
+    <!-- ======================================================================
+         3. "WHAT ARE YOU MAKING?" — 8-CARD CATEGORY STRIP
+         ====================================================================== -->
+    <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-mono-num uppercase tracking-[0.14em] text-accent font-semibold mb-2">Shop By Cook</p>
+          <h2 class="font-heading text-4xl sm:text-5xl leading-tight">What are you making?</h2>
+        </div>
+        <p class="text-sm text-muted max-w-sm">Every cut trimmed by our master butchers and vacuum-sealed for maximum freshness.</p>
+      </div>
+
+      <div id="categoryGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
+        <!-- Populated dynamically from state -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. FEATURED HERO PRODUCT SPLIT
+         ====================================================================== -->
+    <section id="featured" class="bg-surface-alt border-y border-line py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div class="relative">
+          <div class="card-ui overflow-hidden aspect-[4/3]">
+            <img
+              src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1000&q=80"
+              alt="21-Day Dry-Aged Tomahawk &amp; Carving Board"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/1000x750/1C1917/FBF9F4?text=Dry-Aged+Tomahawk'"
+            >
+          </div>
+          <div class="hidden sm:flex items-center gap-3 card-ui px-4 py-3 absolute -bottom-5 right-6 bg-surface">
+            <span class="font-mono-num text-2xl font-bold text-accent">21d</span>
+            <span class="text-xs leading-tight text-muted">Himalayan salt-aged<br><strong class="text-theme">Laikipia pasture beef</strong></span>
+          </div>
+        </div>
+
+        <div>
+          <span class="inline-block text-xs font-mono-num uppercase tracking-[0.14em] text-accent font-semibold mb-2">Butcher's Reserve Flagship</span>
+          <h2 class="font-heading text-4xl sm:text-5xl leading-[1.08] mb-4">The 21-Day Dry-Aged Tomahawk &amp; Choma Board</h2>
+          <p class="text-muted leading-relaxed mb-6">
+            A show-stopping 1.2kg bone-in ribeye steak carved from grass-fed highland cattle, paired with our solid acacia 32&quot; Mtaa Carving Board with deep juice channels.
+          </p>
+
+          <ul class="space-y-3 mb-8 text-sm">
+            <li class="flex items-start gap-2.5">
+              <span class="text-accent font-bold">✓</span>
+              <span>Rich, nutty marbling developed over 21 days in our climate-controlled locker.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-accent font-bold">✓</span>
+              <span>Hand-trimmed to 2 inches thick — ideal for reverse-sear or open charcoal.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-accent font-bold">✓</span>
+              <span>Delivered chilled at 0–4°C with complimentary Nyama Choma seasoning sample.</span>
+            </li>
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="font-mono-num">
+              <span class="text-xs text-muted block">Sample Price</span>
+              <span class="text-3xl font-bold text-theme">KES 4,850</span>
+            </div>
+            <button type="button" class="btn-primary add-to-basket-btn" data-id="tomahawk-reserve">
+              Add to Basket
+            </button>
+            <button type="button" class="btn-secondary view-product-btn" data-id="tomahawk-reserve">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. "BUILD-A-BOX / BUILD-A-SHAKER" PROMO BANNER
+         ====================================================================== -->
+    <section id="bundle" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <div class="bg-primary text-white rounded-[12px] p-8 sm:p-12 lg:p-16 grid lg:grid-cols-12 gap-8 items-center" style="box-shadow: var(--shadow-lg);">
+        <div class="lg:col-span-7">
+          <p class="text-xs font-mono-num uppercase tracking-[0.14em] text-amber-300 font-semibold mb-3">Custom Choma Box · Save 12%</p>
+          <h2 class="font-heading text-4xl sm:text-5xl leading-tight mb-4">Build Your Weekend Grill Box.</h2>
+          <p class="text-stone-300 text-base leading-relaxed mb-6 max-w-xl">
+            Pick your 3 favourite cuts (Mbuzi, Short Rib, Ribeye, Boerewors) and pair with any 2 signature shaker rubs. Vacuum-sealed, chilled, and ready for the jiko.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" id="openBoxBuilderBtn" class="btn-primary">
+              Launch Box Configurator
+            </button>
+            <span class="inline-flex items-center text-xs font-mono-num text-stone-300 px-3">Free Nairobi delivery included</span>
+          </div>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3 text-xs font-mono-num">
+          <div class="bg-white/10 border border-white/15 rounded-[8px] p-4">
+            <span class="text-amber-300 block mb-1">01 / Pick Cuts</span>
+            <strong class="text-sm text-white">3kg Mixed Heritage Meats</strong>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-[8px] p-4">
+            <span class="text-amber-300 block mb-1">02 / Pick Rubs</span>
+            <strong class="text-sm text-white">2 Full-Size Shakers</strong>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-[8px] p-4 col-span-2 flex items-center justify-between">
+            <span>Estimated Bundle Value</span>
+            <strong class="text-lg text-amber-300">KES 5,900</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. "USE IT ON EVERYTHING®" — 4-CARD SEASONINGS & RUBS
+         ====================================================================== -->
+    <section id="seasonings" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-mono-num uppercase tracking-[0.14em] text-accent font-semibold mb-2">Small-Batch Spices</p>
+          <h2 class="font-heading text-4xl sm:text-5xl leading-tight">Use It On Everything<sup class="text-2xl">®</sup></h2>
+        </div>
+        <p class="text-sm text-muted max-w-sm">Zero anti-caking fillers. Freshly cracked Kenyan peppercorns, sea salt, garlic, and smoked paprika.</p>
+      </div>
+
+      <div id="seasoningsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated dynamically from state -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. INTERACTIVE MEAT & SEASONING RATIO CALCULATOR
+         ====================================================================== -->
+    <section id="calculator" class="bg-surface-alt border-y border-line py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-mono-num uppercase tracking-[0.14em] text-accent font-semibold mb-2">DIY Butcher's Tool</p>
+          <h2 class="font-heading text-4xl sm:text-5xl mb-3">Meat &amp; Seasoning Calculator</h2>
+          <p class="text-sm text-muted">No guesswork for sausages, nyama choma marinades, or brisket rubs. Enter your meat weight for exact gram ratios.</p>
+        </div>
+
+        <div class="card-ui p-6 sm:p-8 grid md:grid-cols-2 gap-8 items-start">
+          <div class="space-y-5">
+            <div>
+              <label for="calcWeight" class="block text-sm font-semibold mb-2">Meat Weight (kg)</label>
+              <input id="calcWeight" type="number" min="0.5" max="100" step="0.5" value="2.5" class="w-full min-h-[44px] px-4 rounded-[6px] border border-line bg-surface font-mono-num text-lg">
+            </div>
+            <div>
+              <label for="calcStyle" class="block text-sm font-semibold mb-2">Preparation Style</label>
+              <select id="calcStyle" class="w-full min-h-[44px] px-4 rounded-[6px] border border-line bg-surface text-sm font-medium">
+                <option value="choma">Nyama Choma Dry Rub (18g / kg)</option>
+                <option value="boerewors">Classic Boerewors Sausage (28g / kg)</option>
+                <option value="brisket">Low &amp; Slow Brisket Bark (22g / kg)</option>
+                <option value="burger">Juicy Smash Burger Seasoning (14g / kg)</option>
+              </select>
+            </div>
+            <div class="p-4 rounded-[8px] bg-surface-alt border border-line text-xs text-muted leading-relaxed">
+              <strong>Butcher's tip:</strong> Salt draws moisture to the surface within 10 minutes. Apply rubs 45 minutes before hitting charcoal for a crisp Maillard crust.
+            </div>
+          </div>
+
+          <div class="bg-primary text-white rounded-[10px] p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+              <span class="text-xs uppercase tracking-wider text-stone-300 font-semibold">Exact Batch Recipe</span>
+              <span id="calcWeightLabel" class="font-mono-num text-sm text-amber-300 font-bold">2.5 kg meat</span>
+            </div>
+            <div class="space-y-3 font-mono-num text-sm">
+              <div class="flex justify-between"><span>Total Seasoning Blend</span><strong id="calcTotalRub" class="text-amber-300">45 g</strong></div>
+              <div class="flex justify-between"><span>Coarse Sea Salt</span><strong id="calcSalt">24 g</strong></div>
+              <div class="flex justify-between"><span>Cracked Black Pepper</span><strong id="calcPepper">12 g</strong></div>
+              <div class="flex justify-between"><span>Aromatics (Garlic / Coriander)</span><strong id="calcAromatics">9 g</strong></div>
+              <div class="flex justify-between border-t border-white/15 pt-3"><span>Chilled Water / Binder</span><strong id="calcLiquid">50 ml</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. MTAA REWARDS LOYALTY BLOCK
+         ====================================================================== -->
+    <section id="rewards" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <div class="card-ui p-8 sm:p-12 bg-surface grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6">
+          <p class="text-xs font-mono-num uppercase tracking-[0.14em] text-accent font-semibold mb-2">Mtaa Rewards Club</p>
+          <h2 class="font-heading text-4xl sm:text-5xl leading-tight mb-4">Earn Points on Every Order.</h2>
+          <p class="text-muted leading-relaxed mb-6">
+            Good meat deserves loyal perks. Unlock instant discounts on weekend choma boxes, early access to dry-aged drops, and birthday steak credits.
+          </p>
+          <a href="#footer" class="btn-dark">Join Mtaa Rewards</a>
+        </div>
+        <div class="lg:col-span-6 grid sm:grid-cols-3 gap-4">
+          <div class="p-5 rounded-[8px] bg-surface-alt border border-line text-center">
+            <span class="font-mono-num text-3xl font-bold text-accent block mb-1">45</span>
+            <span class="text-xs font-semibold text-theme">Bonus points on signup</span>
+          </div>
+          <div class="p-5 rounded-[8px] bg-surface-alt border border-line text-center">
+            <span class="font-mono-num text-3xl font-bold text-theme block mb-1">1 pt</span>
+            <span class="text-xs font-semibold text-theme">For every KES 100 spent</span>
+          </div>
+          <div class="p-5 rounded-[8px] bg-surface-alt border border-line text-center">
+            <span class="font-mono-num text-3xl font-bold text-theme block mb-1">500</span>
+            <span class="text-xs font-semibold text-theme">KES off per 100 points</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. 4-COLUMN PROMISE & TRUST GRID
+         ====================================================================== -->
+    <section id="promises" class="bg-surface border-y border-line py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="max-w-xl mb-12">
+          <p class="text-xs font-mono-num uppercase tracking-[0.14em] text-accent font-semibold mb-2">Our Standards</p>
+          <h2 class="font-heading text-4xl sm:text-5xl">Butcher-made. Backed by us.</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="space-y-3">
+            <div class="w-11 h-11 rounded-[8px] bg-surface-alt border border-line flex items-center justify-center text-accent">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="font-bold text-base">Quality Guarantee</h3>
+            <p class="text-sm text-muted leading-relaxed">100% grass-fed Kenyan sourcing with full farm traceability. If a cut isn't right, we replace it.</p>
+          </div>
+          <div class="space-y-3">
+            <div class="w-11 h-11 rounded-[8px] bg-surface-alt border border-line flex items-center justify-center text-accent">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3 class="font-bold text-base">Cold-Chain Delivery</h3>
+            <p class="text-sm text-muted leading-relaxed">Temperature-monitored vans keep every cut between 0–4°C from our cutting table to your kitchen.</p>
+          </div>
+          <div class="space-y-3">
+            <div class="w-11 h-11 rounded-[8px] bg-surface-alt border border-line flex items-center justify-center text-accent">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            </div>
+            <h3 class="font-bold text-base">Mtaa Rewards</h3>
+            <p class="text-sm text-muted leading-relaxed">Points stack automatically on every enquiry order confirmed via WhatsApp or phone.</p>
+          </div>
+          <div class="space-y-3">
+            <div class="w-11 h-11 rounded-[8px] bg-surface-alt border border-line flex items-center justify-center text-accent">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3 class="font-bold text-base">Free Calculators &amp; Guides</h3>
+            <p class="text-sm text-muted leading-relaxed">Exact seasoning ratios, resting times, and charcoal heat tips built by working butchers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. CUSTOMER TESTIMONIALS (Labelled as sample content per G4)
+         ====================================================================== -->
+    <section id="recipes" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-mono-num uppercase tracking-[0.14em] text-accent font-semibold mb-2">Community Feedback</p>
+          <h2 class="font-heading text-4xl sm:text-5xl">Trusted by Nairobi Grillmasters</h2>
+        </div>
+        <span class="text-xs font-mono-num px-3 py-1.5 rounded-[6px] bg-surface-alt border border-line text-muted">Sample Reviews (G4 labelled placeholder)</span>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="card-ui p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-amber-600 text-sm mb-3" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="text-sm leading-relaxed text-theme mb-5">"Ordered the 21-day dry-aged tomahawk and Nyama Choma rub for a Saturday cookout in Karen. Arrived vacuum-sealed and ice-cold. Best crust we've ever cooked."</p>
+          </div>
+          <div class="pt-4 border-t border-line flex items-center justify-between text-xs">
+            <strong class="text-theme">Brian K. — Karen</strong>
+            <span class="text-muted font-mono-num">Sample Review</span>
+          </div>
+        </article>
+
+        <article class="card-ui p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-amber-600 text-sm mb-3" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="text-sm leading-relaxed text-theme mb-5">"The DIY seasoning calculator nailed our boerewors batch ratio. Zero filler, clean garlic and coriander aroma. Definitely our regular weekend counter now."</p>
+          </div>
+          <div class="pt-4 border-t border-line flex items-center justify-between text-xs">
+            <strong class="text-theme">Amina M. — Kilimani</strong>
+            <span class="text-muted font-mono-num">Sample Review</span>
+          </div>
+        </article>
+
+        <article class="card-ui p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-amber-600 text-sm mb-3" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="text-sm leading-relaxed text-theme mb-5">"Seamless WhatsApp basket hand-off. Got the Build-a-Box for hosting friends and the short ribs fell right off the bone after 5 hours on low smoke."</p>
+          </div>
+          <div class="pt-4 border-t border-line flex items-center justify-between text-xs">
+            <strong class="text-theme">David O. — Westlands</strong>
+            <span class="text-muted font-mono-num">Sample Review</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       11. FOOTER (with Newsletter Honeypot + Rate-Limit Simulation — G8)
+       ====================================================================== -->
+  <footer id="footer" class="bg-primary text-white border-t border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-4 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-[6px] bg-accent text-white flex items-center justify-center font-bold">M</span>
+          <span class="font-heading text-2xl">MtaaButchery</span>
+        </div>
+        <p class="text-sm text-stone-300 leading-relaxed max-w-xs">
+          Craft Kenyan &amp; heritage butchery and spice shop. Pasture-raised cuts, cold-chain delivery across Nairobi.
+        </p>
+        <p class="text-xs font-mono-num text-stone-400">
+          Nkaimoronya / Nairobi, Kenya<br>
+          Open Tue–Sun · 8:00 AM – 7:00 PM EAT
+        </p>
+      </div>
+
+      <div class="md:col-span-2 space-y-3 text-sm">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-stone-400">Shop</h3>
+        <ul class="space-y-2 text-stone-200">
+          <li><a href="#categories" class="hover:text-white">Fresh Cuts</a></li>
+          <li><a href="#seasonings" class="hover:text-white">Spice Blends</a></li>
+          <li><a href="#bundle" class="hover:text-white">Weekend Boxes</a></li>
+          <li><a href="#calculator" class="hover:text-white">DIY Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2 space-y-3 text-sm">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-stone-400">Contact</h3>
+        <ul class="space-y-2 text-stone-200">
+          <li><a href="https://wa.me/254700000000?text=Hi%20MtaaButchery%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="hover:text-white">WhatsApp Order Desk</a></li>
+          <li><a href="tel:+254700000000" class="hover:text-white">+254 700 000 000</a></li>
+          <li><a href="mailto:hello@mtaabutchery.co.ke" class="hover:text-white">hello@mtaabutchery.co.ke</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-3">Butcher's Dispatch Newsletter</h3>
+        <p class="text-xs text-stone-300 mb-4">Weekly dry-aged drop alerts and nyama choma tips. Protected by honeypot + rate limit (G8).</p>
+        <form id="newsletterForm" class="space-y-2.5">
+          <!-- Honeypot field (hidden from real users) -->
+          <input type="text" id="nlWebsite" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
+          <div class="flex gap-2">
+            <input id="nlEmail" type="email" required placeholder="you@example.com" class="flex-1 min-h-[44px] px-3.5 rounded-[6px] bg-white/10 border border-white/20 text-white placeholder-stone-400 text-sm">
+            <button type="submit" class="btn-primary whitespace-nowrap">Subscribe</button>
+          </div>
+          <p id="nlStatus" class="text-xs font-mono-num text-amber-300" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-5 px-4 sm:px-6 text-xs text-stone-400 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-2">
+      <span>© 2026 MtaaButchery. Universal Small-Site Template v2.1 compliant.</span>
+      <span class="font-mono-num">All prices are labelled placeholders pending live inventory.</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       FLOATING WHATSAPP / CALL / EMAIL DOCK (§8 Conversion Layer)
+       ====================================================================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-2" aria-label="Quick Contact Dock">
+    <a href="https://wa.me/254700000000?text=Hello%20MtaaButchery%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener" class="w-12 h-12 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </a>
+  </div>
+
+  <!-- ======================================================================
+       SLIDE-OVER ENQUIRY / CART BASKET (Integer Minor Unit Math — G10)
+       ====================================================================== -->
+  <div id="basketBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-black/45" aria-hidden="true"></div>
+  <aside id="basketDrawer" class="drawer-panel fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-surface border-l border-line flex flex-col" style="box-shadow: var(--shadow-lg);" aria-label="Enquiry Basket">
+    <div class="p-5 border-b border-line flex items-center justify-between">
+      <div>
+        <h2 class="font-heading text-2xl leading-none">Your Enquiry Basket</h2>
+        <p class="text-xs text-muted mt-1 font-mono-num">Integer-cent arithmetic (G10) · WhatsApp hand-off</p>
+      </div>
+      <button type="button" id="closeBasketBtn" class="min-w-[44px] min-h-[44px] rounded-[6px] hover:bg-surface-alt flex items-center justify-center" aria-label="Close basket">✕</button>
+    </div>
+
+    <div id="basketItems" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="p-5 border-t border-line bg-surface-alt space-y-4">
+      <div class="space-y-1.5 text-sm font-mono-num">
+        <div class="flex justify-between text-muted"><span>Subtotal</span><span id="basketSubtotal">KES 0</span></div>
+        <div class="flex justify-between text-muted"><span>Nairobi Cold-Chain Delivery</span><span id="basketDelivery">KES 350</span></div>
+        <div class="flex justify-between text-base font-bold text-theme pt-2 border-t border-line"><span>Total Estimate</span><span id="basketTotal">KES 0</span></div>
+      </div>
+
+      <div class="space-y-2">
+        <input id="enquiryName" type="text" placeholder="Your name" class="w-full min-h-[42px] px-3 rounded-[6px] border border-line bg-surface text-sm">
+        <input id="enquiryPhone" type="tel" placeholder="Phone / WhatsApp (+254...)" class="w-full min-h-[42px] px-3 rounded-[6px] border border-line bg-surface text-sm">
+        <button type="button" id="submitEnquiryBtn" class="btn-primary w-full">Submit Order Enquiry</button>
+        <a id="whatsappOrderLink" href="#" target="_blank" rel="noopener" class="btn-secondary w-full text-emerald-700 border-emerald-200 hover:bg-emerald-50">Send via WhatsApp</a>
+        <p id="basketFeedback" class="text-xs font-mono-num text-accent text-center" aria-live="polite"></p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       PRODUCT DETAIL MODAL
+       ====================================================================== -->
+  <div id="productModalBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" hidden>
+    <div id="productModalPanel" class="modal-panel bg-surface rounded-[12px] border border-line max-w-2xl w-full overflow-hidden grid sm:grid-cols-2" style="box-shadow: var(--shadow-lg);">
+      <div class="bg-surface-alt aspect-square sm:aspect-auto">
+        <img id="modalProductImg" src="" alt="" class="w-full h-full object-cover">
+      </div>
+      <div class="p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-start gap-2 mb-2">
+            <span id="modalProductTag" class="text-xs font-mono-num uppercase tracking-wider text-accent font-semibold"></span>
+            <button type="button" id="closeProductModalBtn" class="w-8 h-8 rounded-[6px] hover:bg-surface-alt flex items-center justify-center" aria-label="Close">✕</button>
+          </div>
+          <h3 id="modalProductTitle" class="font-heading text-3xl leading-tight mb-2"></h3>
+          <p id="modalProductPrice" class="font-mono-num text-2xl font-bold mb-4"></p>
+          <p id="modalProductDesc" class="text-sm text-muted leading-relaxed mb-4"></p>
+          <div class="p-3 rounded-[6px] bg-surface-alt border border-line text-xs text-muted">
+            <strong class="text-theme">Cut &amp; Prep Guide:</strong> Bring to room temp 30 mins before searing over hot charcoal. Rest 8 minutes before slicing against the grain.
+          </div>
+        </div>
+        <button type="button" id="modalAddBtn" class="btn-primary w-full mt-6">Add to Basket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       BUILT-IN OWNER DASHBOARD & THEME STUDIO (§7, §7.4 & §10.4)
+       ====================================================================== -->
+  <div id="adminOverlay" hidden class="fixed inset-0 z-[60] bg-theme overflow-y-auto">
+
+    <!-- 1. NEUMORPHIC LOGIN GATE (§10.4) -->
+    <div id="adminLoginGate" class="min-h-screen flex items-center justify-center p-4" style="background-color: var(--neu-bg);">
+      <div class="neu-card w-full max-w-md p-8 space-y-6">
+        <div class="text-center">
+          <div class="w-12 h-12 rounded-[10px] bg-primary text-white flex items-center justify-center mx-auto mb-3 font-heading text-2xl">M</div>
+          <h2 class="font-heading text-3xl text-theme">Owner Dashboard</h2>
+          <p class="text-xs text-muted mt-1">Universal Small-Site Template v2.1 · Neumorphic Gate (§10.4)</p>
+        </div>
+
+        <form id="adminLoginForm" class="space-y-4">
+          <div>
+            <label for="adminEmail" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Admin Email</label>
+            <input id="adminEmail" type="email" value="owner@mtaabutchery.co.ke" required class="neu-input w-full min-h-[44px] px-4 text-sm text-theme">
+          </div>
+          <div>
+            <label for="adminPassword" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Password (12+ chars)</label>
+            <input id="adminPassword" type="password" value="MtaaButchery2026!" required class="neu-input w-full min-h-[44px] px-4 text-sm text-theme">
+          </div>
+          <p class="text-[11px] font-mono-num text-muted text-center">Demo credentials prefilled · Click Sign In to open Theme Studio</p>
+          <div class="flex gap-3 pt-2">
+            <button type="submit" class="neu-btn flex-1 min-h-[44px] font-bold text-sm">Sign In</button>
+            <button type="button" id="cancelAdminLoginBtn" class="neu-btn px-5 min-h-[44px] text-sm text-muted">Back to Site</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 2. DASHBOARD WORKSPACE -->
+    <div id="adminWorkspace" hidden class="min-h-screen flex flex-col md:flex-row">
+      <!-- Sidebar -->
+      <aside class="w-full md:w-64 bg-primary text-white p-5 flex flex-col justify-between shrink-0">
+        <div>
+          <div class="flex items-center justify-between mb-8">
+            <span class="font-heading text-2xl">MtaaButchery</span>
+            <span class="text-[10px] font-mono-num px-2 py-0.5 rounded bg-white/15">v2.1</span>
+          </div>
+          <nav class="space-y-1.5 text-sm font-medium" aria-label="Dashboard sections">
+            <button type="button" class="admin-tab-btn w-full text-left px-3.5 py-2.5 rounded-[6px] bg-white/15 text-white" data-tab="overview">Overview</button>
+            <button type="button" class="admin-tab-btn w-full text-left px-3.5 py-2.5 rounded-[6px] hover:bg-white/10 text-stone-300" data-tab="theme">Theme Studio (§7.4)</button>
+            <button type="button" class="admin-tab-btn w-full text-left px-3.5 py-2.5 rounded-[6px] hover:bg-white/10 text-stone-300" data-tab="products">Products &amp; Cuts</button>
+            <button type="button" class="admin-tab-btn w-full text-left px-3.5 py-2.5 rounded-[6px] hover:bg-white/10 text-stone-300" data-tab="inbox">Enquiry Inbox</button>
+            <button type="button" class="admin-tab-btn w-full text-left px-3.5 py-2.5 rounded-[6px] hover:bg-white/10 text-stone-300" data-tab="arch">Architecture Spec</button>
+          </nav>
+        </div>
+
+        <button type="button" id="exitAdminBtn" class="mt-8 w-full min-h-[44px] rounded-[6px] bg-white/10 hover:bg-white/20 text-sm font-semibold">← Back to Public Site</button>
+      </aside>
+
+      <!-- Main Panel -->
+      <div class="flex-1 p-6 sm:p-10 bg-theme overflow-y-auto">
+        <!-- Tab: Overview -->
+        <div id="tab-overview" class="admin-tab-panel space-y-6">
+          <h2 class="font-heading text-4xl">Overview</h2>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="card-ui p-5">
+              <span class="text-xs text-muted uppercase font-bold">Active Products</span>
+              <div id="statProducts" class="font-mono-num text-3xl font-bold mt-1">12</div>
+            </div>
+            <div class="card-ui p-5">
+              <span class="text-xs text-muted uppercase font-bold">Enquiries Logged</span>
+              <div id="statEnquiries" class="font-mono-num text-3xl font-bold mt-1">0</div>
+            </div>
+            <div class="card-ui p-5">
+              <span class="text-xs text-muted uppercase font-bold">Contrast Health</span>
+              <div id="statContrast" class="font-mono-num text-3xl font-bold text-emerald-700 mt-1">PASS</div>
+            </div>
+          </div>
+          <div class="card-ui p-6 text-sm text-muted leading-relaxed">
+            Use <strong>Theme Studio (§7.4)</strong> to live-preview colour tokens, verify WCAG 7:1 contrast ratios, switch typography, and publish changes across the entire site with zero code edits.
+          </div>
+        </div>
+
+        <!-- Tab: Theme Studio (§7.4) -->
+        <div id="tab-theme" hidden class="admin-tab-panel space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-heading text-4xl">Theme Studio</h2>
+              <p class="text-sm text-muted">One-click presets, semantic token pickers, and live 7:1 contrast validation.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="publishThemeBtn" class="btn-primary">Publish Theme</button>
+              <button type="button" id="resetThemeBtn" class="btn-secondary">Restore Default</button>
+            </div>
+          </div>
+
+          <!-- 4 One-Click Presets -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" class="preset-btn card-ui p-4 text-left hover:border-accent" data-preset="editorial">
+              <div class="flex gap-1.5 mb-2"><span class="w-4 h-4 rounded-full" style="background:#FBF9F4;border:1px solid #ccc"></span><span class="w-4 h-4 rounded-full" style="background:#1C1917"></span><span class="w-4 h-4 rounded-full" style="background:#C2410C"></span></div>
+              <strong class="text-sm block">Editorial Warm</strong>
+              <span class="text-xs text-muted">Default craft butchery</span>
+            </button>
+            <button type="button" class="preset-btn card-ui p-4 text-left hover:border-accent" data-preset="green">
+              <div class="flex gap-1.5 mb-2"><span class="w-4 h-4 rounded-full" style="background:#F4F8F5;border:1px solid #ccc"></span><span class="w-4 h-4 rounded-full" style="background:#0F291E"></span><span class="w-4 h-4 rounded-full" style="background:#0E7C6B"></span></div>
+              <strong class="text-sm block">Mtaa Green</strong>
+              <span class="text-xs text-muted">Natural &amp; organic</span>
+            </button>
+            <button type="button" class="preset-btn card-ui p-4 text-left hover:border-accent" data-preset="navy">
+              <div class="flex gap-1.5 mb-2"><span class="w-4 h-4 rounded-full" style="background:#F6F8FC;border:1px solid #ccc"></span><span class="w-4 h-4 rounded-full" style="background:#0F172A"></span><span class="w-4 h-4 rounded-full" style="background:#1D4ED8"></span></div>
+              <strong class="text-sm block">Solar Navy</strong>
+              <span class="text-xs text-muted">Corporate &amp; crisp</span>
+            </button>
+            <button type="button" class="preset-btn card-ui p-4 text-left hover:border-accent" data-preset="charcoal">
+              <div class="flex gap-1.5 mb-2"><span class="w-4 h-4 rounded-full" style="background:#F4F4F5;border:1px solid #ccc"></span><span class="w-4 h-4 rounded-full" style="background:#18181B"></span><span class="w-4 h-4 rounded-full" style="background:#B45309"></span></div>
+              <strong class="text-sm block">Modern Charcoal</strong>
+              <span class="text-xs text-muted">Minimal technical</span>
+            </button>
+          </div>
+
+          <!-- Token Pickers + Contrast Checker -->
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="card-ui p-6 space-y-4">
+              <h3 class="font-bold text-base">Semantic Colour Tokens</h3>
+              <div class="grid sm:grid-cols-2 gap-4 text-xs">
+                <label class="space-y-1"><span class="font-semibold">Page BG (--bg)</span><input type="color" id="pickBg" value="#FBF9F4" class="w-full h-10 rounded border border-line"></label>
+                <label class="space-y-1"><span class="font-semibold">Surface (--surface)</span><input type="color" id="pickSurface" value="#FFFFFF" class="w-full h-10 rounded border border-line"></label>
+                <label class="space-y-1"><span class="font-semibold">Text (--text)</span><input type="color" id="pickText" value="#1C1917" class="w-full h-10 rounded border border-line"></label>
+                <label class="space-y-1"><span class="font-semibold">Primary (--primary)</span><input type="color" id="pickPrimary" value="#1C1917" class="w-full h-10 rounded border border-line"></label>
+                <label class="space-y-1"><span class="font-semibold">Accent (--accent)</span><input type="color" id="pickAccent" value="#C2410C" class="w-full h-10 rounded border border-line"></label>
+              </div>
+              <p id="themeStatusMsg" class="text-xs font-mono-num text-emerald-700"></p>
+            </div>
+
+            <div class="card-ui p-6 space-y-4">
+              <h3 class="font-bold text-base">Live Contrast Validation (Target ≥ 7:1)</h3>
+              <div id="contrastResults" class="space-y-2.5 font-mono-num text-sm">
+                <!-- Updated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Products & Cuts -->
+        <div id="tab-products" hidden class="admin-tab-panel space-y-6">
+          <div class="flex items-center justify-between">
+            <h2 class="font-heading text-4xl">Products &amp; Cuts</h2>
+            <span class="text-xs font-mono-num text-muted">Delete lives far from Save (§10.5)</span>
+          </div>
+          <div id="adminProductsList" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Tab: Enquiry Inbox -->
+        <div id="tab-inbox" hidden class="admin-tab-panel space-y-6">
+          <h2 class="font-heading text-4xl">Enquiry Inbox</h2>
+          <div id="adminInboxList" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Tab: Architecture Spec -->
+        <div id="tab-arch" hidden class="admin-tab-panel space-y-6">
+          <h2 class="font-heading text-4xl">Architecture Spec (Go API + Node Web)</h2>
+          <div class="card-ui p-6 font-mono-num text-xs bg-primary text-stone-200 overflow-x-auto leading-relaxed">
+Browser → Node Web (:3000, public) → Go API (127.0.0.1:8080, private) → data.json + uploads/
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="card-ui p-5 space-y-1"><strong class="text-accent">G1–G2:</strong> All state in data.json, atomic rename writes.</div>
+            <div class="card-ui p-5 space-y-1"><strong class="text-accent">G3–G4:</strong> Loud failure on corrupt file; sample data labelled.</div>
+            <div class="card-ui p-5 space-y-1"><strong class="text-accent">G5–G6:</strong> Env-only secrets; constant-time compare.</div>
+            <div class="card-ui p-5 space-y-1"><strong class="text-accent">G7–G10:</strong> Same-origin + auth, idempotency key, integer cents math.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TOAST NOTIFICATION
+       ====================================================================== -->
+  <div id="toast" hidden class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] bg-primary text-white text-sm font-medium px-5 py-3 rounded-[8px] shadow-lg"></div>
+
+  <script>
+    /* ======================================================================
+       APPLICATION DATA (Integer minor units: priceCents = KES * 100 — G10)
+       ====================================================================== */
+    const PRODUCTS = [
+      { id: 'cat-choma', category: 'Nyama Choma', name: 'Mbuzi Choma Ribs', priceCents: 185000, tag: 'Best Seller', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80', desc: 'Tender pasture-raised goat ribs, trimmed for slow charcoal roasting.' },
+      { id: 'tomahawk-reserve', category: 'Ribeye & Steaks', name: '21-Day Dry-Aged Tomahawk', priceCents: 485000, tag: 'Reserve', img: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=600&q=80', desc: '1.2kg bone-in Laikipia ribeye steak aged 21 days for deep nutty flavour.' },
+      { id: 'cat-brisket', category: 'Slow-Cook Brisket', name: 'Whole Packer Brisket', priceCents: 320000, tag: 'Smoker Cut', img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80', desc: 'Well-marbled beef brisket flat & point ideal for 12-hour low smoke.' },
+      { id: 'cat-sausage', category: 'Homemade Sausages', name: 'Heritage Boerewors Coil', priceCents: 125000, tag: 'House-Made', img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80', desc: 'Coarse-ground beef & coriander coil stuffed in natural casings.' },
+      { id: 'cat-burger', category: 'Burgers & Mince', name: 'Wagyu-Style Smash Patties', priceCents: 140000, tag: '80/20 Blend', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80', desc: 'Four 180g chuck-and-brisket patties ground fresh every morning.' },
+      { id: 'cat-lamb', category: 'Lamb & Mbuzi', name: 'Rack of Highland Lamb', priceCents: 265000, tag: 'Premium', img: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80', desc: 'Frenched 8-bone rack ready for rosemary garlic crusting.' },
+      { id: 'cat-spices', category: 'Spice Blends', name: 'Weekend Choma Box', priceCents: 590000, tag: 'Save 12%', img: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80', desc: '3kg mixed heritage cuts paired with 2 full-size shaker rubs.' },
+      { id: 'cat-boards', category: 'Cutlery & Boards', name: '32" Acacia Choma Board', priceCents: 420000, tag: 'Heirloom', img: 'https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=600&q=80', desc: 'Hand-oiled solid acacia carving board with deep juice moat.' },
+    ];
+
+    const SEASONINGS = [
+      { id: 'rub-choma', name: 'Nyama Choma Rub', priceCents: 65000, rating: '4.9', reviews: 142, img: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=500&q=80', desc: 'Cracked coriander, roasted garlic, sea salt & bird’s eye warmth.' },
+      { id: 'rub-spgb', name: 'Classic SPG&B', priceCents: 55000, rating: '4.8', reviews: 98, img: 'https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=500&q=80', desc: 'Balanced salt, coarse pepper, garlic & butter powder for steaks.' },
+      { id: 'rub-rift', name: 'Bold Rift Valley Pepper', priceCents: 70000, rating: '4.9', reviews: 76, img: 'https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=500&q=80', desc: 'Coarse highland black peppercorn blend built for brisket bark.' },
+      { id: 'rub-smoke', name: 'Smokehouse Black', priceCents: 75000, rating: '5.0', reviews: 64, img: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=500&q=80', desc: 'Activated charcoal, smoked paprika & espresso dust.' },
+    ];
+
+    const PRESETS = {
+      editorial: { bg: '#FBF9F4', surface: '#FFFFFF', text: '#1C1917', primary: '#1C1917', accent: '#C2410C' },
+      green:     { bg: '#F4F8F5', surface: '#FFFFFF', text: '#0F291E', primary: '#0F291E', accent: '#0E7C6B' },
+      navy:      { bg: '#F6F8FC', surface: '#FFFFFF', text: '#0F172A', primary: '#0F172A', accent: '#1D4ED8' },
+      charcoal:  { bg: '#F4F4F5', surface: '#FFFFFF', text: '#18181B', primary: '#18181B', accent: '#B45309' },
+    };
+
+    const STATE = {
+      basket: [], // { id, qty }
+      enquiries: [],
+      nlSubmits: 0,
+    };
+
+    const ALL_ITEMS = () => [...PRODUCTS, ...SEASONINGS];
+    const fmtKES = (cents) => 'KES ' + Math.round(cents / 100).toLocaleString('en-KE');
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.hidden = true; }, 2600);
+    }
+
+    /* Render Category 8-Card Grid */
+    function renderCategories() {
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = PRODUCTS.map(p => `
+        <article class="card-ui card-interactive overflow-hidden flex flex-col cursor-pointer view-product-btn" data-id="${p.id}">
+          <div class="aspect-[4/3] bg-surface-alt overflow-hidden relative">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" onerror="this.src='https://placehold.co/600x450/F4EFE6/1C1917?text=${encodeURIComponent(p.category)}'">
+            <span class="absolute top-2.5 left-2.5 text-[10px] font-mono-num uppercase tracking-wider px-2 py-0.5 rounded bg-primary text-white">${p.tag}</span>
+          </div>
+          <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] text-muted font-semibold uppercase tracking-wide">${p.category}</p>
+              <h3 class="font-bold text-sm sm:text-base mt-0.5 leading-snug">${p.name}</h3>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-line flex items-center justify-between">
+              <span class="font-mono-num text-sm font-bold">${fmtKES(p.priceCents)}</span>
+              <button type="button" class="text-xs font-bold text-accent hover:underline add-to-basket-btn" data-id="${p.id}">+ Add</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* Render 4-Card Seasonings Row */
+    function renderSeasonings() {
+      const grid = document.getElementById('seasoningsGrid');
+      grid.innerHTML = SEASONINGS.map(s => `
+        <article class="card-ui card-interactive overflow-hidden flex flex-col">
+          <div class="aspect-square bg-surface-alt overflow-hidden">
+            <img src="${s.img}" alt="${s.name}" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/500x500/1C1917/FBF9F4?text=${encodeURIComponent(s.name)}'">
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs text-amber-600 font-mono-num mb-1">★★★★★ <span class="text-muted">${s.rating} (${s.reviews})</span></div>
+              <h3 class="font-heading text-2xl leading-tight">${s.name}</h3>
+              <p class="text-xs text-muted mt-1 leading-relaxed">${s.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-line flex items-center justify-between">
+              <span class="font-mono-num text-base font-bold">${fmtKES(s.priceCents)}</span>
+              <button type="button" class="btn-primary min-h-[38px] px-4 text-xs add-to-basket-btn" data-id="${s.id}">Quick Add</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* Basket Logic (Integer Minor Unit Math — G10) */
+    function addToBasket(id) {
+      const item = ALL_ITEMS().find(x => x.id === id);
+      if (!item) return;
+      const existing = STATE.basket.find(x => x.id === id);
+      if (existing) existing.qty += 1;
+      else STATE.basket.push({ id, qty: 1 });
+      updateBasketUI();
+      showToast(`Added ${item.name} to basket`);
+    }
+
+    function updateBasketUI() {
+      const count = STATE.basket.reduce((sum, x) => sum + x.qty, 0);
+      document.getElementById('basketCountBadge').textContent = count;
+
+      const list = document.getElementById('basketItems');
+      if (STATE.basket.length === 0) {
+        list.innerHTML = `<div class="text-center py-12 text-muted text-sm">Your basket is empty.<br>Add cuts or spice blends to begin.</div>`;
+      } else {
+        list.innerHTML = STATE.basket.map(entry => {
+          const item = ALL_ITEMS().find(x => x.id === entry.id);
+          return `
+            <div class="flex items-center gap-3 pb-4 border-b border-line">
+              <img src="${item.img}" alt="${item.name}" class="w-16 h-16 object-cover rounded-[6px] bg-surface-alt">
+              <div class="flex-1 min-w-0">
+                <h4 class="font-bold text-sm truncate">${item.name}</h4>
+                <p class="font-mono-num text-xs text-muted">${fmtKES(item.priceCents)} each</p>
+                <div class="flex items-center gap-2 mt-2">
+                  <button type="button" class="w-7 h-7 rounded border border-line bg-surface-alt text-xs font-bold qty-btn" data-id="${entry.id}" data-delta="-1">−</button>
+                  <span class="font-mono-num text-xs font-bold w-5 text-center">${entry.qty}</span>
+                  <button type="button" class="w-7 h-7 rounded border border-line bg-surface-alt text-xs font-bold qty-btn" data-id="${entry.id}" data-delta="1">+</button>
+                </div>
+              </div>
+              <div class="font-mono-num text-sm font-bold">${fmtKES(item.priceCents * entry.qty)}</div>
+            </div>`;
+        }).join('');
+      }
+
+      const subtotalCents = STATE.basket.reduce((sum, entry) => {
+        const item = ALL_ITEMS().find(x => x.id === entry.id);
+        return sum + (item.priceCents * entry.qty);
+      }, 0);
+      const deliveryCents = subtotalCents === 0 || subtotalCents >= 500000 ? 0 : 35000;
+      const totalCents = subtotalCents + deliveryCents;
+
+      document.getElementById('basketSubtotal').textContent = fmtKES(subtotalCents);
+      document.getElementById('basketDelivery').textContent = deliveryCents === 0 && subtotalCents > 0 ? 'FREE' : fmtKES(deliveryCents);
+      document.getElementById('basketTotal').textContent = fmtKES(totalCents);
+
+      const summaryText = STATE.basket.map(e => {
+        const it = ALL_ITEMS().find(x => x.id === e.id);
+        return `${e.qty}x ${it.name} (${fmtKES(it.priceCents * e.qty)})`;
+      }).join(', ');
+      const waMsg = encodeURIComponent(`Hi MtaaButchery, I'd like to enquire about: ${summaryText || 'Fresh Cuts'}. Estimated Total: ${fmtKES(totalCents)}`);
+      document.getElementById('whatsappOrderLink').href = `https://wa.me/254700000000?text=${waMsg}`;
+    }
+
+    /* DIY Meat & Seasoning Ratio Calculator */
+    function updateCalculator() {
+      const kg = Math.max(0.5, parseFloat(document.getElementById('calcWeight').value) || 0.5);
+      const style = document.getElementById('calcStyle').value;
+      const ratios = {
+        choma: { total: 18, salt: 0.53, pepper: 0.27, arom: 0.20, liquid: 20 },
+        boerewors: { total: 28, salt: 0.45, pepper: 0.25, arom: 0.30, liquid: 80 },
+        brisket: { total: 22, salt: 0.45, pepper: 0.45, arom: 0.10, liquid: 15 },
+        burger: { total: 14, salt: 0.60, pepper: 0.25, arom: 0.15, liquid: 0 },
+      };
+      const r = ratios[style];
+      const total = Math.round(kg * r.total);
+      document.getElementById('calcWeightLabel').textContent = `${kg.toFixed(1)} kg meat`;
+      document.getElementById('calcTotalRub').textContent = `${total} g`;
+      document.getElementById('calcSalt').textContent = `${Math.round(total * r.salt)} g`;
+      document.getElementById('calcPepper').textContent = `${Math.round(total * r.pepper)} g`;
+      document.getElementById('calcAromatics').textContent = `${Math.round(total * r.arom)} g`;
+      document.getElementById('calcLiquid').textContent = `${Math.round(kg * r.liquid)} ml`;
+    }
+
+    /* Contrast Ratio Calculator (§7.4 Theme Studio) */
+    function hexToLum(hex) {
+      const c = hex.replace('#', '');
+      const rgb = [0, 2, 4].map(i => {
+        const v = parseInt(c.slice(i, i + 2), 16) / 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    }
+    function contrastRatio(h1, h2) {
+      const l1 = hexToLum(h1), l2 = hexToLum(h2);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+    function updateContrastPanel() {
+      const bg = document.getElementById('pickBg').value;
+      const surface = document.getElementById('pickSurface').value;
+      const text = document.getElementById('pickText').value;
+      const accent = document.getElementById('pickAccent').value;
+
+      const checks = [
+        { label: 'Text on Page BG', r: contrastRatio(text, bg) },
+        { label: 'Text on Surface', r: contrastRatio(text, surface) },
+        { label: 'Accent on White Button', r: contrastRatio('#FFFFFF', accent) },
+      ];
+      document.getElementById('contrastResults').innerHTML = checks.map(c => {
+        const ok = c.r >= 4.5;
+        const badge = c.r >= 7 ? 'AAA 7:1+' : (ok ? 'AA 4.5:1+' : 'FAIL');
+        const cls = c.r >= 7 ? 'text-emerald-700' : (ok ? 'text-amber-700' : 'text-red-700');
+        return `<div class="flex justify-between p-2.5 rounded bg-surface-alt border border-line"><span>${c.label}</span><strong class="${cls}">${c.r.toFixed(2)}:1 · ${badge}</strong></div>`;
+      }).join('');
+    }
+    function applyThemeTokens(t) {
+      const root = document.documentElement.style;
+      root.setProperty('--bg', t.bg);
+      root.setProperty('--surface', t.surface);
+      root.setProperty('--text', t.text);
+      root.setProperty('--primary', t.primary);
+      root.setProperty('--accent', t.accent);
+      root.setProperty('--ring', t.accent);
+      document.getElementById('pickBg').value = t.bg;
+      document.getElementById('pickSurface').value = t.surface;
+      document.getElementById('pickText').value = t.text;
+      document.getElementById('pickPrimary').value = t.primary;
+      document.getElementById('pickAccent').value = t.accent;
+      updateContrastPanel();
+    }
+
+    function renderAdminLists() {
+      document.getElementById('statProducts').textContent = ALL_ITEMS().length;
+      document.getElementById('statEnquiries').textContent = STATE.enquiries.length;
+      document.getElementById('adminProductsList').innerHTML = ALL_ITEMS().map(p => `
+        <div class="card-ui p-4 flex items-center justify-between gap-4">
+          <div><strong class="text-sm">${p.name}</strong><span class="block text-xs font-mono-num text-muted">${fmtKES(p.priceCents)}</span></div>
+          <span class="text-xs px-2.5 py-1 rounded bg-surface-alt border border-line font-mono-num">Published</span>
+        </div>`).join('');
+      document.getElementById('adminInboxList').innerHTML = STATE.enquiries.length === 0
+        ? `<div class="card-ui p-6 text-sm text-muted">No enquiries submitted yet. Add items to the basket and click "Submit Order Enquiry".</div>`
+        : STATE.enquiries.map(e => `
+          <div class="card-ui p-4 space-y-1 text-sm">
+            <div class="flex justify-between"><strong>${e.name} (${e.phone})</strong><span class="font-mono-num text-xs text-muted">${e.key}</span></div>
+            <p class="text-xs text-muted">${e.summary} — <strong>${e.total}</strong></p>
+          </div>`).join('');
+    }
+
+    /* Wire up Event Listeners */
+    document.addEventListener('click', (e) => {
+      const addBtn = e.target.closest('.add-to-basket-btn');
+      if (addBtn) { e.stopPropagation(); addToBasket(addBtn.dataset.id); return; }
+
+      const qtyBtn = e.target.closest('.qty-btn');
+      if (qtyBtn) {
+        const entry = STATE.basket.find(x => x.id === qtyBtn.dataset.id);
+        if (entry) {
+          entry.qty += parseInt(qtyBtn.dataset.delta, 10);
+          if (entry.qty <= 0) STATE.basket = STATE.basket.filter(x => x.id !== entry.id);
+          updateBasketUI();
+        }
+        return;
+      }
+
+      const viewBtn = e.target.closest('.view-product-btn');
+      if (viewBtn) {
+        const item = ALL_ITEMS().find(x => x.id === viewBtn.dataset.id);
+        if (!item) return;
+        document.getElementById('modalProductImg').src = item.img;
+        document.getElementById('modalProductTag').textContent = item.tag || 'Spice Blend';
+        document.getElementById('modalProductTitle').textContent = item.name;
+        document.getElementById('modalProductPrice').textContent = fmtKES(item.priceCents);
+        document.getElementById('modalProductDesc').textContent = item.desc;
+        document.getElementById('modalAddBtn').dataset.id = item.id;
+        document.getElementById('productModalBackdrop').hidden = false;
+        document.getElementById('productModalBackdrop').classList.add('open');
+        requestAnimationFrame(() => document.getElementById('productModalPanel').classList.add('open'));
+        return;
+      }
+    });
+
+    document.getElementById('modalAddBtn').addEventListener('click', (e) => {
+      addToBasket(e.target.dataset.id);
+      document.getElementById('closeProductModalBtn').click();
+    });
+    document.getElementById('closeProductModalBtn').addEventListener('click', () => {
+      document.getElementById('productModalPanel').classList.remove('open');
+      setTimeout(() => { document.getElementById('productModalBackdrop').hidden = true; }, 180);
+    });
+
+    /* Basket Drawer */
+    const openBasket = () => {
+      document.getElementById('basketBackdrop').classList.add('open');
+      document.getElementById('basketDrawer').classList.add('open');
+    };
+    const closeBasket = () => {
+      document.getElementById('basketBackdrop').classList.remove('open');
+      document.getElementById('basketDrawer').classList.remove('open');
+    };
+    document.getElementById('openBasketBtn').addEventListener('click', openBasket);
+    document.getElementById('closeBasketBtn').addEventListener('click', closeBasket);
+    document.getElementById('basketBackdrop').addEventListener('click', closeBasket);
+
+    document.getElementById('openBoxBuilderBtn').addEventListener('click', () => {
+      addToBasket('cat-spices');
+      openBasket();
+    });
+
+    /* Submit Enquiry with Idempotency Key Simulation (G8) */
+    document.getElementById('submitEnquiryBtn').addEventListener('click', () => {
+      const fb = document.getElementById('basketFeedback');
+      if (STATE.basket.length === 0) { fb.textContent = 'Add at least one item first.'; return; }
+      const name = document.getElementById('enquiryName').value.trim() || 'Guest Customer';
+      const phone = document.getElementById('enquiryPhone').value.trim() || '+254 700 000 000';
+      const key = 'IDEM-' + Date.now().toString(36).toUpperCase();
+      STATE.enquiries.unshift({
+        name, phone, key,
+        summary: STATE.basket.map(e => `${e.qty}x ${ALL_ITEMS().find(x => x.id === e.id).name}`).join(', '),
+        total: document.getElementById('basketTotal').textContent,
+      });
+      STATE.basket = [];
+      updateBasketUI();
+      fb.textContent = `Saved! Ref: ${key}`;
+      showToast('Enquiry logged in Owner Dashboard Inbox');
+    });
+
+    /* Ticker Pause / Play Toggle (R-102) */
+    document.getElementById('tickerToggleBtn').addEventListener('click', (e) => {
+      const vp = document.getElementById('tickerViewport');
+      const paused = vp.classList.toggle('is-paused');
+      e.currentTarget.setAttribute('aria-pressed', String(paused));
+      document.getElementById('tickerToggleIcon').textContent = paused ? '▶' : '❚❚';
+      document.getElementById('tickerToggleLabel').textContent = paused ? 'Play' : 'Pause';
+    });
+
+    /* Search & Mobile Menu */
+    document.getElementById('searchToggleBtn').addEventListener('click', () => {
+      const bar = document.getElementById('searchBar');
+      bar.hidden = !bar.hidden;
+      if (!bar.hidden) document.getElementById('globalSearchInput').focus();
+    });
+    document.getElementById('closeSearchBtn').addEventListener('click', () => {
+      document.getElementById('searchBar').hidden = true;
+    });
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      const m = document.getElementById('mobileMenu');
+      m.hidden = !m.hidden;
+    });
+
+    /* Newsletter with Honeypot + Rate Limit Simulation (G8) */
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('nlStatus');
+      if (document.getElementById('nlWebsite').value) { status.textContent = 'Spam blocked.'; return; }
+      STATE.nlSubmits += 1;
+      if (STATE.nlSubmits > 3) { status.textContent = 'Rate limited (429): Please wait a minute.'; return; }
+      status.textContent = 'Subscribed! Check your inbox for 45 bonus Mtaa Rewards pts.';
+      document.getElementById('nlEmail').value = '';
+    });
+
+    /* Admin Dashboard & Theme Studio */
+    const openAdmin = () => {
+      document.getElementById('adminOverlay').hidden = false;
+      renderAdminLists();
+      updateContrastPanel();
+    };
+    document.getElementById('openAdminBtn').addEventListener('click', openAdmin);
+    document.getElementById('openAdminBtnMobile').addEventListener('click', openAdmin);
+    document.getElementById('cancelAdminLoginBtn').addEventListener('click', () => {
+      document.getElementById('adminOverlay').hidden = true;
+    });
+    document.getElementById('exitAdminBtn').addEventListener('click', () => {
+      document.getElementById('adminOverlay').hidden = true;
+    });
+    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('adminLoginGate').hidden = true;
+      document.getElementById('adminWorkspace').hidden = false;
+      renderAdminLists();
+      updateContrastPanel();
+    });
+
+    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('bg-white/15', 'text-white'));
+        btn.classList.add('bg-white/15', 'text-white');
+        document.querySelectorAll('.admin-tab-panel').forEach(p => p.hidden = true);
+        document.getElementById('tab-' + btn.dataset.tab).hidden = false;
+      });
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyThemeTokens(PRESETS[btn.dataset.preset]);
+        document.getElementById('themeStatusMsg').textContent = `Previewing ${btn.dataset.preset} preset. Click Publish to confirm.`;
+      });
+    });
+
+    document.getElementById('publishThemeBtn').addEventListener('click', () => {
+      applyThemeTokens({
+        bg: document.getElementById('pickBg').value,
+        surface: document.getElementById('pickSurface').value,
+        text: document.getElementById('pickText').value,
+        primary: document.getElementById('pickPrimary').value,
+        accent: document.getElementById('pickAccent').value,
+      });
+      document.getElementById('themeStatusMsg').textContent = 'Theme published globally across all components.';
+      showToast('Theme published live!');
+    });
+
+    document.getElementById('resetThemeBtn').addEventListener('click', () => {
+      applyThemeTokens(PRESETS.editorial);
+      document.getElementById('themeStatusMsg').textContent = 'Restored Editorial Warm default theme.';
+    });
+
+    ['pickBg', 'pickSurface', 'pickText', 'pickPrimary', 'pickAccent'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateContrastPanel);
+    });
+
+    /* Calculator events */
+    document.getElementById('calcWeight').addEventListener('input', updateCalculator);
+    document.getElementById('calcStyle').addEventListener('change', updateCalculator);
+
+    /* Init */
+    renderCategories();
+    renderSeasonings();
+    updateBasketUI();
+    updateCalculator();
+  </script>
+</body>
+</html>

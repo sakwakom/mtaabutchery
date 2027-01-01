@@ -1,6 +1,5 @@
-﻿User-agent: *
+User-agent: *
 Allow: /
-Disallow: /admin
 Disallow: /api/
 
 Sitemap: https://mtaabutchery.vercel.app/sitemap.xml

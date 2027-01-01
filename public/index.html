@@ -1,328 +1,1437 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link id="siteFavicon" rel="icon" href="data:," />
-  <title>MtaaButchery — Craft Cuts</title>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
-  <link rel="stylesheet" href="[https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap)" />
-  <style>
-    :root { --bg:#0C0A09; --surface:#171412; --surface-alt:#241F1C; --text:#FAF7F2; --muted:#C7BDB2; --accent:#D95D39; --accentInk:#FAFAFA; --line:#332C27; --ring:#D95D39; }
-    [hidden] { display: none !important; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow-x: clip; }
-    :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
-    .ticker { background: var(--accent); color: var(--accentInk); padding: 9px 16px; font-weight: 700; font-size: 13px; text-align: center; }
-    header { position: sticky; top: 0; z-index: 40; background: rgba(23,20,18,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-    .nav-inner { max-width: 1220px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: 'Instrument Serif', Georgia, serif; font-size: 1.7rem; letter-spacing: .01em; }
-    .nav-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-    .nav-links a { color: var(--text); text-decoration: none; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; min-height: 44px; display: inline-flex; align-items: center; padding: 0 6px; }
-    .btn { min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--accentInk); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
-    .hero { border-bottom: 1px solid var(--line); background: radial-gradient(circle at 80% 20%, rgba(217,93,57,.22), transparent 55%), var(--surface); padding: 72px 20px; }
-    .hero-inner { max-width: 1220px; margin: 0 auto; display: grid; gap: 18px; max-width: 820px; }
-    .hero h1 { margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(2.8rem, 6vw, 4.8rem); line-height: 1.02; font-weight: 400; }
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 44px 20px; }
-    .sec-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 20px; }
-    .sec-head h2 { margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 2.1rem; font-weight: 400; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
-    .offer-tag { align-self: flex-start; background: var(--accent); color: var(--accentInk); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 4px 8px; border-radius: 4px; }
-    .hours-strip { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; font-size: 13px; }
-    footer { border-top: 2px solid var(--accent); background: var(--surface); margin-top: 48px; padding: 34px 20px; }
-    .footer-inner { max-width: 1220px; margin: 0 auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } }
-  </style>
-<style>
-.bb-footer{background:#111;color:#f5f2eb;padding:56px 24px 28px;border-top:2px solid #c2410c}
-.bb-footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
-.bb-footer h3,.bb-footer h4{margin:0 0 12px;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
-.bb-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.bb-footer a{color:#f5f2eb;text-decoration:none}
-.bb-footer a:hover{text-decoration:underline}
-.bb-footer-base{max-width:1200px;margin:32px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;opacity:.85}
-</style>
+  <meta name="theme-color" content="#1C1917" />
+  <meta name="apple-mobile-web-app-title" content="MtaaButchery" />
+  <link rel="canonical" href="/" />
+  <link id="siteFavicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231C1917'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FBF9F4' font-family='Georgia,serif' font-size='20'%3EM%3C/text%3E%3C/svg%3E" />
+  <title>MtaaButchery — Craft Kenyan Butchery &amp; Spice Shop</title>
+  <meta name="description" content="Grass-fed Kenyan beef, dry-aged steaks, nyama choma cuts, heritage lamb &amp; mbuzi, and signature spice blends. Cold-chain Nairobi delivery." />
+  <meta property="og:title" content="MtaaButchery — Craft Kenyan Butchery &amp; Spice Shop" />
+  <meta property="og:description" content="Pasture-raised Laikipia beef, dry-aged steaks, prime nyama choma cuts, and small-batch Kenyan spice blends." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json" id="orgJsonLd">{"@context":"https://schema.org","@type":"Organization","name":"MtaaButchery","description":"Grass-fed Kenyan beef, dry-aged steaks, nyama choma cuts, heritage lamb & mbuzi, and signature spice blends.","address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body id="top">
-  <div class="ticker" id="closedTicker" hidden></div>
-  <header>
-    <div class="nav-inner">
-      <div class="brand"><img id="brandLogo" alt="" style="height:36px;width:auto;display:none;border-radius:4px;" /><span id="brandName">MtaaButchery</span></div>
-      <nav class="nav-links" id="headerNav"></nav>
-      <button type="button" class="btn" id="quoteBtn">Quote (<span id="quoteCount">0</span>)</button>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- FIXED OPAQUE NAVBAR (§10.3 — no blur, no floating pill) -->
+  <header class="site-header">
+    <div class="utility-strip">
+      <div class="container utility-inner">
+        <div class="utility-links">
+          <a href="#rewards">Mtaa Rewards</a>
+          <span class="utility-sep" id="utilBlogSep" hidden aria-hidden="true">·</span>
+          <a href="/blog" id="utilBlogLink" hidden>Butcher's Blog</a>
+          <span class="utility-sep utility-hide-sm" aria-hidden="true">·</span>
+          <a href="#hours" class="utility-hide-sm">Nairobi Delivery</a>
+        </div>
+        <div class="utility-status" id="utilityStatus">Free delivery over KES 5,000 · EAT</div>
+      </div>
     </div>
+
+    <div class="container main-nav-row">
+      <a href="#top" class="brand-link" aria-label="MtaaButchery Home">
+        <img id="brandLogoImg" class="brand-logo-img" alt="MtaaButchery" hidden />
+        <span id="brandMarkFallback" class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 3.5L20.5 9.5L13 17L7 11L14.5 3.5Z"/>
+            <path d="M9.5 13.5L4 19"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-wordmark" id="brandWordmark">Mtaa<span class="text-accent italic">Butchery</span></span>
+          <span class="brand-sub" id="brandTagline">Craft Kenyan Cuts</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <div class="nav-item-mega">
+          <button type="button" class="nav-link" id="shopMegaBtn" aria-expanded="false">
+            Shop
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mega-panel" id="shopMegaPanel" role="region" aria-label="Shop menu">
+            <div class="container mega-grid">
+              <div class="mega-col">
+                <h3>Fresh Cuts</h3>
+                <ul id="megaCatList"></ul>
+              </div>
+              <div class="mega-col">
+                <h3>Seasonings &amp; Rubs</h3>
+                <ul id="megaSpiceList"></ul>
+              </div>
+              <div class="mega-col">
+                <h3>Butcher's Counter</h3>
+                <ul>
+                  <li><a href="#featured">Featured Reserve Cut</a></li>
+                  <li><a href="#bundle">Weekend Grill Box</a></li>
+                  <li><a href="#calculator">DIY Seasoning Calculator</a></li>
+                  <li><a href="#hours">Working Hours (EAT)</a></li>
+                </ul>
+              </div>
+              <div class="mega-spotlight" id="megaSpotlightCard">
+                <div>
+                  <div class="art-frame art-frame-beef" id="megaSpotArt" style="border-radius:8px;margin-bottom:10px;aspect-ratio:16/9;"></div>
+                  <strong style="font-family:var(--font-heading);font-size:1.35rem;display:block;line-height:1.15;" id="megaSpotTitle">21-Day Dry-Aged Tomahawk</strong>
+                  <p class="muted-copy" style="font-size:0.78rem;margin-top:4px;" id="megaSpotPitch">Pasture-raised Laikipia beef, bone-in for deep charcoal flavour.</p>
+                </div>
+                <a href="#featured" id="megaSpotCta" style="font-size:0.78rem;font-weight:700;color:var(--accent);text-decoration:none;">Explore Featured Cut →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="headerDynamicLinks" style="display:flex;align-items:center;gap:4px;"></div>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="searchToggleBtn" class="icon-btn" aria-label="Search cuts and spices" title="Search cuts">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button type="button" id="openBasketBtn" class="btn basket-btn" aria-label="Open order basket">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="basket-label">Order</span>
+          <span id="basketCountBadge" class="basket-count">0</span>
+        </button>
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="searchBar" class="search-drawer-bar" hidden>
+      <div class="container search-bar-inner">
+        <label for="globalSearchInput" class="sr-only">Search cuts and spices</label>
+        <input id="globalSearchInput" type="search" class="input" placeholder="Search ribeye, mbuzi, boerewors, rub..." />
+        <button type="button" id="closeSearchBtn" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+
+    <nav id="mobileMenu" class="mobile-nav-panel" aria-label="Mobile navigation" hidden>
+      <a href="#categories">Shop Fresh Cuts</a>
+      <a href="#catalog">Browse All Cuts</a>
+      <a href="#seasonings">Spices &amp; Rubs</a>
+      <a href="#bundle">Build-a-Box</a>
+      <a href="#calculator">DIY Seasoning Calculator</a>
+      <a href="#hours">Working Hours (EAT)</a>
+      <a href="/blog" id="mobileBlogLink" hidden>Butcher's Blog</a>
+    </nav>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div style="color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:12px;">Butcher-Trimmed · Counter Ready</div>
-      <h1 id="heroHeading">Real meat. Zero shortcuts.</h1>
-      <p id="heroSub" style="margin:0;color:var(--muted);font-size:1.1rem;max-width:60ch;">Freshly trimmed beef, chicken, and goat/lamb cuts delivered across Nairobi.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;"><a href="#products" class="btn" style="text-decoration:none;display:inline-flex;align-items:center;">Shop Cuts</a><a href="#contact" class="btn" style="background:transparent;color:var(--text);text-decoration:none;display:inline-flex;align-items:center;">Request Quote</a></div>
-    </div>
-  </section>
+  <main id="main-content" class="storefront-main">
+    <!-- Closed-hours announcement bar (visible only when closed per schedule) -->
+    <div id="closedBanner" class="closed-bar" hidden role="status"></div>
 
-  <main class="wrap">
-    <section id="offersSection" hidden style="margin-bottom:44px;">
-      <div class="sec-head"><h2>Counter Offers</h2></div>
-      <div class="grid-3" id="offersGrid"></div>
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-inner">
+        <div>
+          <div class="hero-kicker" id="heroEyebrow">Grass-Fed Kenyan Heritage Butchery</div>
+          <h1 class="hero-title" id="heroHeading">Elevate Your Meat Experience.</h1>
+          <p class="hero-subtitle" id="heroSubtitle">Pasture-raised Laikipia beef, dry-aged steaks, prime nyama choma cuts, heritage lamb &amp; mbuzi, and small-batch Kenyan spice blends — cut to order and delivered chilled across Nairobi.</p>
+          <div class="hero-ctas">
+            <a href="#categories" class="btn btn-primary" style="padding:0 26px;">Shop Fresh Cuts →</a>
+            <a href="#calculator" class="btn btn-hero-outline">Recipes &amp; Calculators</a>
+          </div>
+          <div class="hero-meta-strip">
+            <div><strong>21-Day</strong> Dry-Aging Room</div>
+            <div><strong>0–4°C</strong> Cold-Chain Van</div>
+            <div><strong>Sample</strong> Catalog Preview</div>
+          </div>
+        </div>
+
+        <div class="hero-visual" id="heroVisualBox">
+          <div class="art-placeholder" id="heroVisualFallback">
+            <svg width="88" height="88" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 48L44 20"/>
+              <path d="M26 14C34 8 46 10 50 18C54 26 48 38 38 42C30 45 20 40 16 32C12 24 18 19 26 14Z"/>
+              <circle cx="38" cy="24" r="3"/>
+              <path d="M12 52L20 44" stroke-width="4"/>
+            </svg>
+            <span>Butcher-Trimmed · Counter Ready</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="products">
-      <div class="sec-head"><h2>Shop by Category</h2></div>
-      <div id="categorySections"></div>
+    <!-- 2. INFINITE SCROLLING TRUST TICKER (Pause/Play — R-102) -->
+    <section aria-label="Store highlights" class="ticker-bar">
+      <div id="tickerViewport" class="ticker-viewport">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>Cold-chain Nairobi delivery</span><span class="ticker-dot">•</span>
+            <span>Dry-aged 21 days in-house</span><span class="ticker-dot">•</span>
+            <span>Free delivery over KES 5,000</span><span class="ticker-dot">•</span>
+            <span>Zero preservatives or fillers</span><span class="ticker-dot">•</span>
+            <span>Same-day dispatch before 2 PM EAT</span><span class="ticker-dot">•</span>
+            <span>Order saved before WhatsApp hand-off</span><span class="ticker-dot">•</span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span>Cold-chain Nairobi delivery</span><span class="ticker-dot">•</span>
+            <span>Dry-aged 21 days in-house</span><span class="ticker-dot">•</span>
+            <span>Free delivery over KES 5,000</span><span class="ticker-dot">•</span>
+            <span>Zero preservatives or fillers</span><span class="ticker-dot">•</span>
+            <span>Same-day dispatch before 2 PM EAT</span><span class="ticker-dot">•</span>
+            <span>Order saved before WhatsApp hand-off</span><span class="ticker-dot">•</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="tickerToggleBtn" class="ticker-toggle" aria-pressed="false" aria-label="Pause highlights ticker">
+        <span id="tickerToggleIcon" aria-hidden="true">❚❚</span>
+        <span id="tickerToggleLabel">Pause</span>
+      </button>
     </section>
 
-    <section style="margin-top:44px;">
-      <div class="sec-head"><h2>Working Hours</h2><span id="tzLabel" style="color:var(--muted);font-size:13px;"></span></div>
-      <div class="hours-strip" id="hoursStrip"></div>
+    <!-- 3. "WHAT ARE YOU MAKING?" — EDITORIAL CATEGORY CARDS -->
+    <section id="categories" class="section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Shop By Cook</p>
+            <h2 class="section-title">What are you making?</h2>
+          </div>
+          <p class="section-head-note">Meat categories stay cleanly separate from promotional offers. Pick a category to explore butcher-trimmed cuts.</p>
+        </div>
+        <div id="categoryGrid" class="category-grid"></div>
+      </div>
     </section>
 
-    <section id="about" style="margin-top:44px;">
-      <div class="sec-head"><h2>About</h2></div>
-      <p id="aboutCopy" style="color:var(--muted);max-width:65ch;"></p>
+    <!-- 4. FEATURED OFFER PACKAGE SPLIT -->
+    <section id="featured" class="section-pad section-alt">
+      <div class="container" id="offerPackagesHost"></div>
     </section>
 
-    <section id="contact" style="margin-top:44px;">
-      <div class="sec-head"><h2>Contact &amp; Quote Request</h2></div>
-      <div id="closedOrderBanner" hidden style="border:1px solid var(--accent);background:#2A1210;color:#FECACA;padding:12px 14px;border-radius:8px;margin-bottom:14px;"></div>
-      <form id="quoteForm" class="card" style="max-width:560px;">
-        <input type="text" name="website" style="display:none;" tabindex="-1" autocomplete="off" />
-        <label>Name *<input id="qName" required style="width:100%;min-height:42px;margin-top:4px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:8px;" /></label>
-        <label>Email or Phone *<input id="qContact" required style="width:100%;min-height:42px;margin-top:4px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:8px;" /></label>
-        <label>Notes<textarea id="qMsg" rows="3" style="width:100%;margin-top:4px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:8px;"></textarea></label>
-        <button type="submit" class="btn">Submit Quote Request</button>
-        <div id="qStatus" role="status"></div>
-      </form>
+    <!-- 5. CATALOG: FILTERABLE FRESH CUTS & COUNTER OFFERS -->
+    <section id="catalog" class="section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Approved Counter Catalog</p>
+            <h2 class="section-title">Fresh Cuts &amp; Offers</h2>
+          </div>
+          <span class="mono-tag" id="sampleNoticeTag">Sample Prices · Confirm on Order</span>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-tabs" id="categoryFilterTabs" role="tablist" aria-label="Filter catalog by category"></div>
+          <div class="search-inline">
+            <label for="catalogSearchInput" class="sr-only">Filter cuts by keyword</label>
+            <input id="catalogSearchInput" type="search" class="input" placeholder="Filter cuts..." />
+          </div>
+        </div>
+
+        <div id="catalogGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. "BUILD-A-BOX" PROMO BANNER -->
+    <section id="bundle" class="section-pad" style="padding-top:16px;">
+      <div class="container">
+        <div class="promo-box">
+          <div>
+            <p class="eyebrow">Custom Choma Box · Bundle Builder</p>
+            <h2 class="section-title" style="color:#FFFFFF;margin-bottom:14px;">Build Your Weekend Grill Box.</h2>
+            <p>Pick 3 favourite cuts (Mbuzi, Short Rib, Ribeye, Boerewors) and pair with 2 signature shaker rubs. Vacuum-sealed, chilled, and ready for the jiko.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:24px;">
+              <button type="button" id="openBoxBuilderBtn" class="btn btn-primary">Launch Box Configurator</button>
+              <span class="font-mono-num" style="font-size:0.78rem;color:#D6D3D1;">Free Nairobi delivery over KES 5,000</span>
+            </div>
+          </div>
+          <div class="promo-steps">
+            <div class="promo-step"><span>01 / Pick Cuts</span><strong>3 Favourite Meats</strong></div>
+            <div class="promo-step"><span>02 / Pick Rubs</span><strong>2 Shaker Blends</strong></div>
+            <div class="promo-step promo-step-full"><span>Estimated Sample Value</span><strong style="color:#FCD34D;font-size:1.1rem;">Calculated Live</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. "USE IT ON EVERYTHING®" — SEASONINGS & RUBS -->
+    <section id="seasonings" class="section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Small-Batch Spices</p>
+            <h2 class="section-title">Use It On Everything<sup>®</sup></h2>
+          </div>
+          <p class="section-head-note">Zero anti-caking fillers. Freshly cracked Kenyan peppercorns, sea salt, garlic, and smoked paprika.</p>
+        </div>
+        <div id="seasoningsGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. INTERACTIVE MEAT & SEASONING RATIO CALCULATOR -->
+    <section id="calculator" class="section-pad section-alt">
+      <div class="container">
+        <div style="text-align:center;max-width:620px;margin:0 auto 36px;">
+          <p class="eyebrow">DIY Butcher's Tool</p>
+          <h2 class="section-title" style="margin-bottom:10px;">Meat &amp; Seasoning Calculator</h2>
+          <p class="muted-copy">No guesswork for sausages, nyama choma marinades, or brisket rubs. Enter your meat weight for exact gram ratios.</p>
+        </div>
+
+        <div class="card-ui calc-card">
+          <div style="display:grid;gap:18px;">
+            <div class="field">
+              <label for="calcWeight">Meat Weight (kg)</label>
+              <input id="calcWeight" type="number" min="0.5" max="100" step="0.5" value="2.5" class="input font-mono-num" style="font-size:1.05rem;" />
+            </div>
+            <div class="field">
+              <label for="calcStyle">Preparation Style</label>
+              <select id="calcStyle" class="select">
+                <option value="choma">Nyama Choma Dry Rub (18g / kg)</option>
+                <option value="boerewors">Classic Boerewors Sausage (28g / kg)</option>
+                <option value="brisket">Low &amp; Slow Brisket Bark (22g / kg)</option>
+                <option value="burger">Juicy Smash Burger Seasoning (14g / kg)</option>
+              </select>
+            </div>
+            <div class="calc-tip">
+              <strong>Butcher's tip:</strong> Salt draws moisture to the surface within 10 minutes. Apply rubs 45 minutes before hitting glowing charcoal for a crisp Maillard crust.
+            </div>
+          </div>
+
+          <div class="calc-output">
+            <div class="calc-head">
+              <span>Exact Batch Recipe</span>
+              <span id="calcWeightLabel" style="color:#FCD34D;">2.5 kg meat</span>
+            </div>
+            <div class="calc-row"><span>Total Seasoning Blend</span><strong id="calcTotalRub">45 g</strong></div>
+            <div class="calc-row"><span>Coarse Sea Salt</span><strong id="calcSalt">24 g</strong></div>
+            <div class="calc-row"><span>Cracked Black Pepper</span><strong id="calcPepper">12 g</strong></div>
+            <div class="calc-row"><span>Aromatics (Garlic / Coriander)</span><strong id="calcAromatics">9 g</strong></div>
+            <div class="calc-row" style="padding-top:10px;border-top:1px solid rgba(255,255,255,0.16);"><span>Chilled Water / Binder</span><strong id="calcLiquid">50 ml</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. MTAA REWARDS LOYALTY BLOCK -->
+    <section id="rewards" class="section-pad">
+      <div class="container">
+        <div class="card-ui rewards-card">
+          <div>
+            <p class="eyebrow">Mtaa Rewards Club · Sample Preview</p>
+            <h2 class="section-title" style="margin-bottom:12px;">Earn Points on Every Order.</h2>
+            <p class="muted-copy" style="margin-bottom:24px;">Good meat deserves loyal perks. Ask at the counter when confirming your WhatsApp order about upcoming weekend box rewards and dry-aged reserve notifications.</p>
+            <a href="#footer" class="btn btn-dark">Join Butcher's Dispatch</a>
+          </div>
+          <div class="rewards-stats">
+            <div class="reward-tile"><span class="reward-num">45</span><span>Sample signup points</span></div>
+            <div class="reward-tile"><span class="reward-num">1 pt</span><span>Per KES 100 spent</span></div>
+            <div class="reward-tile"><span class="reward-num">500</span><span>KES off / 100 pts</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. STANDARDS & PROMISES -->
+    <section id="promises" class="section-pad section-surface">
+      <div class="container">
+        <div style="max-width:520px;margin-bottom:36px;">
+          <p class="eyebrow">Our Standards</p>
+          <h2 class="section-title">Butcher-made. Backed by us.</h2>
+        </div>
+        <div class="grid-4">
+          <div class="promise-item">
+            <div class="promise-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Quality Guarantee</h3>
+            <p>Grass-fed Kenyan sourcing with traceable counter preparation. If a cut isn't right, speak to our counter team.</p>
+          </div>
+          <div class="promise-item">
+            <div class="promise-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3>Cold-Chain Delivery</h3>
+            <p>Chilled dispatch keeps every cut between 0–4°C from our cutting block to your Nairobi kitchen.</p>
+          </div>
+          <div class="promise-item">
+            <div class="promise-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <h3>Saved Order Hand-Off</h3>
+            <p>Every order is saved safely on our server first, then handed off directly to our counter on WhatsApp or email.</p>
+          </div>
+          <div class="promise-item">
+            <div class="promise-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3>Free Calculators &amp; Guides</h3>
+            <p>Exact seasoning ratios, resting times, and charcoal heat guidance built by working butchers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. EAT WORKING HOURS -->
+    <section id="hours" class="section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Counter Schedule</p>
+            <h2 class="section-title">Working Hours</h2>
+          </div>
+          <span class="mono-tag" id="scheduleLiveLabel">Africa/Nairobi</span>
+        </div>
+        <div id="hoursGrid" class="hours-grid"></div>
+      </div>
+    </section>
+
+    <!-- 12. GATED BLOG STRIP (Hidden when settings.blogEnabled is false) -->
+    <section id="journalSection" class="section-pad section-alt" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Butcher's Journal</p>
+            <h2 class="section-title">Guides &amp; Counter Notes</h2>
+          </div>
+          <a href="/blog" class="btn btn-secondary">All Guides →</a>
+        </div>
+        <div id="journalPreviewGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 13. SAMPLE REVIEWS (Explicitly labelled per G5) -->
+    <section id="recipes" class="section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Community Feedback</p>
+            <h2 class="section-title">Trusted by Nairobi Grillmasters</h2>
+          </div>
+          <span class="mono-tag">Sample Reviews (Placeholder)</span>
+        </div>
+        <div class="grid-3">
+          <article class="card-ui review-card">
+            <div>
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text" style="margin-top:10px;">"Ordered the dry-aged tomahawk and Nyama Choma rub for a Saturday cookout in Karen. Arrived vacuum-sealed and ice-cold."</p>
+            </div>
+            <div class="review-foot"><strong>Brian K. — Karen</strong><span class="text-muted font-mono-num">Sample Review</span></div>
+          </article>
+          <article class="card-ui review-card">
+            <div>
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text" style="margin-top:10px;">"The DIY seasoning calculator nailed our boerewors batch ratio. Clean garlic and coriander aroma with zero fillers."</p>
+            </div>
+            <div class="review-foot"><strong>Amina M. — Kilimani</strong><span class="text-muted font-mono-num">Sample Review</span></div>
+          </article>
+          <article class="card-ui review-card">
+            <div>
+              <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="review-text" style="margin-top:10px;">"Seamless WhatsApp order hand-off. Got our weekend box ready for hosting friends and every cut cooked beautifully."</p>
+            </div>
+            <div class="review-foot"><strong>David O. — Westlands</strong><span class="text-muted font-mono-num">Sample Review</span></div>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="bb-footer" id="footer">
-  <div class="bb-footer-grid">
-    <div>
-      <h3 data-bind="branding.siteName">MtaaButchery</h3>
-      <p data-bind="branding.tagline">Craft cuts, smoke &amp; counter-ready blends.</p>
-      <p class="bb-meta" data-bind="settings.address">Nairobi, Kenya</p>
+  <!-- 14. 4-COLUMN EDITORIAL FOOTER -->
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <div class="footer-grid" id="footerGrid"></div>
+      <div class="footer-base">
+        <span id="footerCopyright">© 2026 MtaaButchery. All rights reserved.</span>
+        <span class="font-mono-num" id="footerRightNote">Sample prices shown pending live confirmation.</span>
+      </div>
     </div>
-    <div>
-      <h4>Cuts &amp; Counter</h4>
-      <ul id="footerCatLinks"></ul>
+  </footer>
+
+  <!-- FLOATING WHATSAPP DOCK -->
+  <a id="floatingWaDock" href="https://wa.me/254700000000" target="_blank" rel="noopener noreferrer" class="wa-dock" aria-label="Chat on WhatsApp" title="WhatsApp counter">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  </a>
+
+  <!-- SLIDE-OVER C1 ORDER BASKET DRAWER (§8.3) -->
+  <div id="basketBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="basketDrawer" class="drawer-panel" aria-label="Order Basket" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2 style="font-family:var(--font-heading);font-size:1.75rem;margin:0;line-height:1;">Your Order Basket</h2>
+        <p class="font-mono-num text-muted" style="font-size:0.72rem;margin:4px 0 0;">Saved first · Handed off via WhatsApp or email</p>
+      </div>
+      <button type="button" id="closeBasketBtn" class="icon-btn" aria-label="Close order basket">✕</button>
     </div>
-    <div>
-      <h4>Hours &amp; Dispatch</h4>
-      <p id="footerHours">Mon–Sat counter dispatch · EAT</p>
-      <p><a id="footerWhatsApp" href="#">WhatsApp counter</a></p>
+
+    <div id="basketBody" class="drawer-body">
+      <div id="basketClosedNotice" class="notice-box notice-error" hidden></div>
+      <div id="basketItems"></div>
+      <div id="orderConfirmationBox" class="notice-box notice-success" hidden style="display:grid;gap:10px;">
+        <strong id="confirmTitle">Order saved!</strong>
+        <p id="confirmSummary" style="margin:0;font-size:0.82rem;white-space:pre-line;"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a id="confirmWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open WhatsApp</a>
+          <a id="confirmMailLink" href="#" class="btn btn-secondary btn-sm">Open Email</a>
+        </div>
+      </div>
     </div>
-    <div>
-      <h4>Follow</h4>
-      <ul id="footerSocialLinks"></ul>
+
+    <div class="drawer-foot">
+      <div class="totals-box">
+        <div class="totals-row text-muted"><span>Subtotal</span><span id="basketSubtotal">KES 0</span></div>
+        <div class="totals-row text-muted"><span>Nairobi Cold-Chain (estimate)</span><span id="basketDelivery">KES 0</span></div>
+        <div class="totals-row totals-grand"><span>Total Estimate</span><span id="basketTotal">KES 0</span></div>
+      </div>
+
+      <form id="orderForm" style="display:grid;gap:10px;">
+        <input type="text" name="website" id="orderHoneypot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true" />
+        <div class="field">
+          <label for="orderName">Your Name <span class="req">*</span></label>
+          <input id="orderName" type="text" required autocomplete="name" class="input" placeholder="e.g. Wanjiku N." />
+        </div>
+        <div class="field">
+          <label for="orderContact">WhatsApp Phone or Email <span class="req">*</span></label>
+          <input id="orderContact" type="text" required autocomplete="tel" class="input" placeholder="+254 700 000 000" />
+        </div>
+        <div class="field">
+          <label for="orderNote">Delivery Area &amp; Cut Notes</label>
+          <textarea id="orderNote" rows="2" class="textarea" style="min-height:60px;" placeholder="Area, preferred trim, or delivery timing"></textarea>
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.76rem;color:var(--muted);">
+          <input type="checkbox" id="orderConsent" checked required style="margin-top:2px;" />
+          <span>I agree MtaaButchery may contact me to confirm this order request.</span>
+        </label>
+        <p id="orderError" class="field-err" role="alert" hidden></p>
+        <button type="submit" id="submitOrderBtn" class="btn btn-primary" style="width:100%;">Save &amp; Send Order</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="productModalBackdrop" class="overlay-backdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalProdTitle">
+      <div class="modal-product-grid">
+        <div id="modalProdArt" class="art-frame art-frame-beef" style="aspect-ratio:1/1;min-height:280px;"></div>
+        <div style="padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+              <span id="modalProdTag" class="mono-tag"></span>
+              <button type="button" id="closeProductModalBtn" class="icon-btn" style="min-width:36px;min-height:36px;" aria-label="Close product details">✕</button>
+            </div>
+            <h3 id="modalProdTitle" style="font-family:var(--font-heading);font-size:2rem;line-height:1.1;margin:0 0 8px;"></h3>
+            <p id="modalProdPrice" class="font-mono-num" style="font-size:1.35rem;font-weight:700;margin:0 0 12px;"></p>
+            <p id="modalProdDesc" class="muted-copy" style="font-size:0.9rem;margin-bottom:14px;"></p>
+            <div class="notice-box" style="font-size:0.8rem;">
+              <strong>Cut &amp; Prep Guide:</strong> Bring to cool room temperature 30 minutes before searing over glowing charcoal. Rest 8 minutes before slicing across the grain.
+            </div>
+            <p style="margin:10px 0 0;"><a id="modalProdLink" href="/#catalog" style="font-size:0.84rem;font-weight:700;color:var(--accent);text-decoration:none;">View full cut page →</a></p>
+          </div>
+          <div id="modalBuyControls" style="display:flex;gap:10px;align-items:center;">
+            <label for="modalQty" class="sr-only">Quantity</label>
+            <input id="modalQty" type="number" min="1" max="50" value="1" class="input font-mono-num" style="width:76px;" />
+            <button type="button" id="modalAddBtn" class="btn btn-primary" style="flex:1;">Add to Order</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="bb-footer-base">
-    <span>© <span id="footerYear">2026</span> MtaaButchery</span>
-    <span id="footerNotice">Offers are promotions; meat categories stay in the catalog.</span>
+
+  <!-- WEEKEND GRILL BOX CONFIGURATOR MODAL -->
+  <div id="boxModalBackdrop" class="overlay-backdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="boxModalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="boxModalTitle" style="font-family:var(--font-heading);font-size:1.85rem;margin:0;">Build Your Weekend Grill Box</h3>
+          <p class="muted-copy" style="font-size:0.8rem;">Pick 3 cuts and 2 spice blends to add directly to your order basket.</p>
+        </div>
+        <button type="button" id="closeBoxModalBtn" class="icon-btn" aria-label="Close configurator">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <strong style="display:block;font-size:0.85rem;margin-bottom:8px;">1. Select 3 Meat Cuts (<span id="boxCutCount">0</span>/3)</strong>
+          <div id="boxCutOptions" class="grid-2"></div>
+        </div>
+        <div>
+          <strong style="display:block;font-size:0.85rem;margin-bottom:8px;">2. Select 2 Spice Blends (<span id="boxRubCount">0</span>/2)</strong>
+          <div id="boxRubOptions" class="grid-2"></div>
+        </div>
+        <p id="boxError" class="field-err" hidden></p>
+      </div>
+      <div class="modal-foot">
+        <span class="font-mono-num" style="font-size:0.9rem;">Estimated Box: <strong id="boxEstimateTotal">KES 0</strong></span>
+        <button type="button" id="addBoxToBasketBtn" class="btn btn-primary">Add Box to Order</button>
+      </div>
+    </div>
   </div>
-</footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
-    const DAY_LABELS = { mon:'Mon', tue:'Tue', wed:'Wed', thu:'Thu', fri:'Fri', sat:'Sat', sun:'Sun' };
-    let site = null;
-    const basket = [];
-    const mediaMap = new Map();
+    const DAY_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+    const DAY_LABELS = { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' };
 
-    function addToQuote(prod) {
-      const qty = Math.max(1, Number(document.getElementById('qty-'+prod.id)?.value || 1));
-      const unitMinor = prod.onOffer && Number.isInteger(prod.offerPriceMinor) ? prod.offerPriceMinor : prod.priceMinor;
-      const ex = basket.find((x) => x.id === prod.id);
-      if (ex) ex.qty += qty; else basket.push({ id: prod.id, name: prod.name, qty, unit: prod.unit || 'Kgs', priceMinor: unitMinor });
-      document.getElementById('quoteCount').textContent = basket.reduce((s, x) => s + x.qty, 0);
-      document.getElementById('qMsg').value = 'Quote items: ' + basket.map((x) => `${x.name} (${x.qty} ${x.unit})`).join(', ');
+    const STATE = {
+      site: null,
+      mediaMap: new Map(),
+      basket: [],
+      activeCategory: 'all',
+      searchQuery: '',
+      activeModalProduct: null,
+      boxCuts: new Set(),
+      boxRubs: new Set(),
+      lastFocus: null
+    };
+
+    function esc(v) {
+      return String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
-    window.addQuoteItem = (id) => { const p = site?.products?.find((x) => x.id === id); if (p) addToQuote(p); };
 
-    function renderCard(p) {
-      const imgUrl = mediaMap.get(p.primaryMediaId || p.imageIds?.[0]);
-      const priceMinor = p.onOffer && Number.isInteger(p.offerPriceMinor) ? p.offerPriceMinor : p.priceMinor;
-      return `<article class="card">
-        ${imgUrl ? `<img src="${imgUrl}" alt="${p.name}" style="width:100%;height:180px;object-fit:cover;border-radius:6px;" />` : ''}
-        ${p.onOffer ? `<span class="offer-tag">Offer · Was KES ${(p.priceMinor/100).toFixed(0)}</span>` : ''}
-        <strong style="font-size:1.1rem;">${p.name}</strong>
-        <div style="font-weight:800;color:var(--accent);">KES ${(priceMinor/100).toFixed(0)} / ${p.unit || 'Kgs'}</div>
-        <p style="margin:0;color:var(--muted);font-size:14px;">${p.description || ''}</p>
-        <div style="display:flex;gap:8px;margin-top:auto;">
-          <input id="qty-${p.id}" type="number" min="1" value="1" style="width:74px;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:0 8px;" />
-          <button type="button" class="btn" style="flex:1;" onclick="addQuoteItem('${p.id}')">Add to quote</button>
+    function safeHref(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '#';
+      if ((s.startsWith('/') && !s.startsWith('//')) || s.startsWith('#')) return s;
+      try {
+        const u = new URL(s);
+        if (['http:', 'https:', 'mailto:', 'tel:'].includes(u.protocol)) return u.href;
+      } catch {
+        return '#';
+      }
+      return '#';
+    }
+
+    function fmtKES(minor, currency) {
+      const cur = currency || STATE.site?.commerce?.currency || 'KES';
+      const val = Number.isFinite(minor) ? Math.round(minor / 100) : 0;
+      return `${cur} ${val.toLocaleString('en-KE')}`;
+    }
+
+    function showToast(msg, kind) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast' + (kind === 'error' ? ' is-error' : kind === 'success' ? ' is-success' : '');
+      el.hidden = false;
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => { el.hidden = true; }, 3200);
+    }
+
+    function mediaUrl(id) {
+      const m = STATE.mediaMap.get(id);
+      if (!m) return '';
+      return m.url || (m.storageKey || m.key ? `/api/media/${m.storageKey || m.key}` : '');
+    }
+
+    function catArtClass(slug) {
+      if (/spice|rub/i.test(slug)) return 'art-frame-spice';
+      if (/chicken|poultry/i.test(slug)) return 'art-frame-chicken';
+      if (/lamb|mbuzi|goat/i.test(slug)) return 'art-frame-lamb';
+      if (/fish|sea/i.test(slug)) return 'art-frame-fish';
+      return 'art-frame-beef';
+    }
+
+    function categoryIconSvg(slug) {
+      if (/spice|rub/i.test(slug)) {
+        return '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3h6l1 4H8l1-4Z"/><rect x="7" y="7" width="10" height="14" rx="2"/><path d="M10 12h4M10 16h4"/></svg>';
+      }
+      if (/fish|sea/i.test(slug)) {
+        return '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 12c2.5-4.5 7-6 12.5-3-1 3-1 3 0 6-5.5 3-10 1.5-12.5-3Z"/><path d="M6.5 12L3 9v6l3.5-3Z"/><circle cx="14.5" cy="11" r="0.8" fill="currentColor"/></svg>';
+      }
+      if (/chicken|poultry/i.test(slug)) {
+        return '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c4 0 7 3.5 7 8 0 3-2 6-5 7H10c-3-1-5-4-5-7 0-4.5 3-8 7-8Z"/><path d="M9 21h6"/></svg>';
+      }
+      return '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.5 3.5L20.5 9.5L13 17L7 11L14.5 3.5Z"/><path d="M9.5 13.5L4 19"/><circle cx="16.5" cy="7.5" r="1" fill="currentColor"/></svg>';
+    }
+
+    function renderArtInner(imgId, label, slug) {
+      const m = STATE.mediaMap.get(imgId);
+      const url = mediaUrl(imgId);
+      if (url) {
+        const dims = (m && Number.isInteger(m.width) && m.width > 0 && Number.isInteger(m.height) && m.height > 0)
+          ? ` width="${m.width}" height="${m.height}"`
+          : '';
+        return `<img src="${esc(url)}" alt="${esc((m && m.alt) || label)}" loading="lazy"${dims} />`;
+      }
+      return `<div class="art-placeholder">${categoryIconSvg(slug || '')}<span>${esc(label)}</span></div>`;
+    }
+
+    function applyTheme(theme) {
+      if (!theme) return;
+      const r = document.documentElement.style;
+      const map = {
+        bg: '--bg', surface: '--surface', surfaceAlt: '--surface-alt',
+        text: '--text', muted: '--muted', primary: '--primary',
+        primaryInk: '--primary-ink', accent: '--accent', line: '--line', ring: '--ring'
+      };
+      for (const [k, cssVar] of Object.entries(map)) {
+        if (theme[k]) r.setProperty(cssVar, theme[k]);
+      }
+      if (theme.headingFont) r.setProperty('--font-heading', `'${theme.headingFont}', Georgia, serif`);
+      if (theme.bodyFont) r.setProperty('--font-body', `'${theme.bodyFont}', system-ui, sans-serif`);
+    }
+
+    function getCommerceEnabled() {
+      return STATE.site?.commerce?.enabled !== false;
+    }
+
+    function effectivePriceMinor(prod) {
+      if (prod.onOffer && Number.isInteger(prod.offerPriceMinor) && prod.offerPriceMinor >= 0) {
+        return prod.offerPriceMinor;
+      }
+      return Number.isInteger(prod.priceMinor) ? prod.priceMinor : 0;
+    }
+
+    function renderHeader() {
+      const s = STATE.site;
+      const siteName = s.branding?.siteName || 'MtaaButchery';
+      document.title = `${siteName} — ${s.branding?.tagline || 'Craft Kenyan Butchery & Spice Shop'}`;
+
+      const logoUrl = mediaUrl(s.branding?.logoMediaId);
+      const favUrl = mediaUrl(s.branding?.faviconMediaId);
+      if (logoUrl) {
+        const img = document.getElementById('brandLogoImg');
+        img.src = logoUrl;
+        img.alt = siteName;
+        img.hidden = false;
+        document.getElementById('brandMarkFallback').hidden = true;
+      }
+      if (favUrl) document.getElementById('siteFavicon').href = favUrl;
+
+      document.getElementById('brandWordmark').textContent = siteName;
+      document.getElementById('brandTagline').textContent = s.branding?.tagline || 'Craft Kenyan Cuts';
+
+      const blogOn = Boolean(s.settings?.blogEnabled);
+      document.getElementById('utilBlogLink').hidden = !blogOn;
+      document.getElementById('utilBlogSep').hidden = !blogOn;
+      document.getElementById('mobileBlogLink').hidden = !blogOn;
+      document.getElementById('journalSection').hidden = !blogOn;
+
+      const headerLinks = (s.menus?.header || []).slice(0, 5);
+      document.getElementById('headerDynamicLinks').innerHTML = headerLinks.map((m) => {
+        return `<a href="${esc(safeHref(m.href))}" class="nav-link">${esc(m.label)}</a>`;
+      }).join('');
+
+      const cats = (s.categories || []).filter((c) => c.showInNav !== false);
+      document.getElementById('megaCatList').innerHTML = cats.filter((c) => c.slug !== 'spices').map((c) => {
+        return `<li><a href="#catalog" data-cat-jump="${esc(c.id)}">${esc(c.name)}</a></li>`;
+      }).join('') || '<li><a href="#catalog">All Fresh Cuts</a></li>';
+
+      const spices = (s.products || []).filter((p) => p.categoryId === 'cat-spices').slice(0, 4);
+      document.getElementById('megaSpiceList').innerHTML = spices.map((p) => {
+        return `<li><a href="#seasonings">${esc(p.name)}</a></li>`;
+      }).join('') || '<li><a href="#seasonings">Signature Rubs</a></li>';
+
+      const sp = s.menus?.spotlight || {};
+      document.getElementById('megaSpotTitle').textContent = sp.title || 'Featured Butcher Cut';
+      document.getElementById('megaSpotPitch').textContent = sp.pitch || '';
+      const spotCta = document.getElementById('megaSpotCta');
+      spotCta.textContent = `${sp.ctaLabel || 'Explore'} →`;
+      spotCta.href = safeHref(sp.ctaHref || '#featured');
+      document.getElementById('megaSpotArt').innerHTML = renderArtInner(sp.mediaId, sp.title || 'Reserve Cut', 'beef');
+
+      const waNum = String(s.settings?.whatsapp || '254700000000').replace(/[^0-9]/g, '') || '254700000000';
+      document.getElementById('floatingWaDock').href = `https://wa.me/${waNum}?text=${encodeURIComponent(`Hello ${siteName}, I have an enquiry.`)}`;
+
+      const commerceOn = getCommerceEnabled();
+      document.getElementById('openBasketBtn').hidden = !commerceOn;
+      document.getElementById('bundle').hidden = !commerceOn;
+      document.getElementById('sampleNoticeTag').hidden = !commerceOn;
+
+      const sched = s.schedule || {};
+      const utilStatus = document.getElementById('utilityStatus');
+      if (sched.isClosedToday) {
+        utilStatus.textContent = `Closed now · ${sched.timezone || 'EAT'} ${sched.localTime || ''}`;
+        const cb = document.getElementById('closedBanner');
+        cb.textContent = `${sched.closedTickerMessage || 'Closed right now.'} (${sched.timezone || 'Africa/Nairobi'} ${sched.localTime || ''})`;
+        cb.hidden = false;
+      } else {
+        utilStatus.textContent = `Open today · ${sched.timezone || 'EAT'} ${sched.localTime || ''} · Free delivery over KES 5,000`;
+      }
+    }
+
+    function renderHero() {
+      const home = (STATE.site.pages || []).find((p) => p.slug === 'home') || (STATE.site.pages || [])[0];
+      const hero = home?.sections?.find((sec) => sec.type === 'hero' && sec.visible !== false);
+      if (hero) {
+        if (hero.eyebrow) document.getElementById('heroEyebrow').textContent = hero.eyebrow;
+        if (hero.heading) document.getElementById('heroHeading').textContent = hero.heading;
+        if (hero.body) document.getElementById('heroSubtitle').textContent = hero.body;
+        const heroUrl = mediaUrl(hero.imageMediaId);
+        const heroMedia = STATE.mediaMap.get(hero.imageMediaId);
+        if (heroUrl) {
+          const hDims = (heroMedia && Number.isInteger(heroMedia.width) && heroMedia.width > 0 && Number.isInteger(heroMedia.height) && heroMedia.height > 0)
+            ? ` width="${heroMedia.width}" height="${heroMedia.height}"`
+            : '';
+          document.getElementById('heroVisualBox').innerHTML = `<img src="${esc(heroUrl)}" alt="${esc(hero.alt || heroMedia?.alt || hero.heading || 'Hero cut')}"${hDims} />`;
+        }
+      }
+    }
+
+    function renderCategories() {
+      const cats = STATE.site.categories || [];
+      const host = document.getElementById('categoryGrid');
+      if (!cats.length) {
+        host.innerHTML = '<div class="empty-state-box"><p class="muted-copy">No categories published yet.</p></div>';
+        return;
+      }
+      host.innerHTML = cats.slice(0, 8).map((c) => {
+        const count = (STATE.site.products || []).filter((p) => p.categoryId === c.id).length;
+        return `<a href="#catalog" class="bb-cat-card card-interactive" data-cat-jump="${esc(c.id)}">
+          <div class="art-frame ${catArtClass(c.slug)}">${renderArtInner(c.imageMediaId, c.name, c.slug)}</div>
+          <div class="bb-cat-body">
+            <h3 class="bb-cat-title">${esc(c.name)}</h3>
+            <p class="bb-cat-desc">${esc(c.tagline || `${count} counter cut${count === 1 ? '' : 's'}`)}</p>
+            <span class="bb-cat-cta">Shop cuts ›</span>
+          </div>
+        </a>`;
+      }).join('');
+    }
+
+    function renderOfferPackages() {
+      const host = document.getElementById('offerPackagesHost');
+      const sec = document.getElementById('featured');
+      const pkgs = STATE.site.offerPackages || [];
+      if (!getCommerceEnabled() || pkgs.length === 0) {
+        sec.hidden = true;
+        return;
+      }
+      sec.hidden = false;
+      host.innerHTML = pkgs.map((pkg) => {
+        const bullets = (pkg.bullets || []).map((b) => `<li><span class="bullet-check" aria-hidden="true">✓</span><span>${esc(b)}</span></li>`).join('');
+        return `<div class="featured-split">
+          <div class="featured-media-wrap">
+            <div class="featured-media-card">
+              <div class="art-frame art-frame-beef" style="aspect-ratio:4/3;">${renderArtInner(pkg.imageMediaId, pkg.alt || pkg.name, 'beef')}</div>
+            </div>
+          </div>
+          <div>
+            <p class="eyebrow">${esc(pkg.eyebrow || 'Offer Package')}</p>
+            <h2 class="section-title" style="margin-bottom:14px;">${esc(pkg.name)}</h2>
+            <p class="muted-copy">${esc(pkg.description || '')}</p>
+            <ul class="featured-bullets">${bullets}</ul>
+            <div class="featured-buy-row">
+              <div>
+                <span class="price-big-label">${pkg.sample ? 'Sample Price' : 'Package Price'}</span>
+                <span class="price-big">${fmtKES(pkg.priceMinor, pkg.currency)}</span>
+              </div>
+              <button type="button" class="btn btn-primary" data-add-pkg="${esc(pkg.id)}">${esc(pkg.ctaLabel || 'Order')}</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderFilterTabs() {
+      const cats = STATE.site.categories || [];
+      const hasOffers = (STATE.site.offers || []).length > 0 && getCommerceEnabled();
+      const tabs = [
+        { id: 'all', label: 'All Cuts' },
+        ...cats.map((c) => ({ id: c.id, label: c.name })),
+        ...(hasOffers ? [{ id: 'offers', label: 'Offers' }] : [])
+      ];
+      document.getElementById('categoryFilterTabs').innerHTML = tabs.map((t) => {
+        const active = STATE.activeCategory === t.id;
+        return `<button type="button" role="tab" aria-selected="${active}" class="filter-tab${active ? ' active' : ''}" data-filter-tab="${esc(t.id)}">${esc(t.label)}</button>`;
+      }).join('');
+    }
+
+    function renderProductCard(p, slug) {
+      const commerceOn = getCommerceEnabled();
+      const priceMinor = effectivePriceMinor(p);
+      const isOffer = Boolean(p.onOffer && Number.isInteger(p.offerPriceMinor));
+      const cat = (STATE.site.categories || []).find((c) => c.id === p.categoryId);
+      const catSlug = slug || cat?.slug || 'beef';
+      const metaParts = [esc(cat?.name || 'Cut')];
+      if (p.tag) metaParts.push(esc(p.tag));
+      if (p.sample) metaParts.push('Sample');
+      return `<article class="card-ui card-interactive product-card">
+        <div class="art-frame ${catArtClass(catSlug)}" style="cursor:pointer;" data-view-prod="${esc(p.id)}">
+          ${renderArtInner(p.primaryMediaId || p.imageIds?.[0], p.name, catSlug)}
+        </div>
+        <div class="product-body">
+          <div class="product-meta">
+            <span>${metaParts.join(' · ')}</span>
+            ${isOffer ? '<span class="offer-inline">Offer</span>' : ''}
+          </div>
+          <h3 class="product-title"><a href="/products/${encodeURIComponent(p.slug || p.id)}" style="color:inherit;text-decoration:none;">${esc(p.name)}</a></h3>
+          <p class="product-desc">${esc(p.description || '')}</p>
+          <div class="product-foot">
+            ${commerceOn
+              ? `<div>${isOffer ? `<span class="product-strike">${fmtKES(p.priceMinor, p.currency)}</span>` : ''}<span class="product-price">${fmtKES(priceMinor, p.currency)}</span></div>
+                 <div style="display:flex;gap:6px;">
+                   <button type="button" class="btn btn-secondary btn-sm" data-view-prod="${esc(p.id)}">Details</button>
+                   <button type="button" class="btn btn-primary btn-sm" data-add-prod="${esc(p.id)}">Order</button>
+                 </div>`
+              : `<button type="button" class="btn btn-secondary btn-sm" data-view-prod="${esc(p.id)}" style="width:100%;">View Cut Details</button>`}
+          </div>
         </div>
       </article>`;
     }
 
-    async function boot() {
-      const res = await fetch('/api/site');
-      site = await res.json();
-      (site.media || []).forEach((m) => mediaMap.set(m.id, m.url));
-      const logoUrl = mediaMap.get(site.branding?.logoMediaId);
-      const favUrl = mediaMap.get(site.branding?.faviconMediaId);
-      if (logoUrl) { const el = document.getElementById('brandLogo'); el.src = logoUrl; el.style.display = 'block'; }
-      if (favUrl) document.getElementById('siteFavicon').href = favUrl;
-
-      document.getElementById('brandName').textContent = site.branding?.siteName || 'MtaaButchery';
-      document.getElementById('heroSub').textContent = site.branding?.offer || '';
-      document.getElementById('aboutCopy').textContent = site.branding?.offer || '';
-      document.getElementById('headerNav').innerHTML = (site.menus?.header || []).map((m) => `<a href="${m.href}">${m.label}</a>`).join('');
-      document.getElementById('footerLinks').innerHTML = (site.menus?.footer || []).map((m) => `<a href="${m.href}" style="color:var(--text);text-decoration:none;font-weight:700;">${m.label}</a>`).join('');
-      const soc = site.settings?.socials || {};
-      document.getElementById('footerSocials').innerHTML = Object.entries(soc).filter(([, v]) => v).map(([k, v]) => `<a href="${v}" target="_blank" rel="noopener" style="color:var(--accent);">${k}</a>`).join('');
-
-      if (site.schedule?.isClosedToday) {
-        const tk = document.getElementById('closedTicker');
-        tk.textContent = `${site.schedule.closedTickerMessage} (${site.schedule.timezone} ${site.schedule.localTime})`;
-        tk.hidden = false;
-        const bn = document.getElementById('closedOrderBanner');
-        bn.textContent = site.schedule.closedOrderMessage;
-        bn.hidden = false;
+    function renderCatalog() {
+      const q = STATE.searchQuery.trim().toLowerCase();
+      let items = STATE.site.products || [];
+      if (STATE.activeCategory === 'offers') {
+        items = items.filter((p) => Boolean(p.onOffer && Number.isInteger(p.offerPriceMinor)));
+      } else if (STATE.activeCategory !== 'all') {
+        items = items.filter((p) => p.categoryId === STATE.activeCategory);
       }
-
-      document.getElementById('tzLabel').textContent = `${site.schedule?.timezone || 'Africa/Nairobi'} · Local ${site.schedule?.localTime || ''}`;
-      const hrs = site.schedule?.hours || {};
-      document.getElementById('hoursStrip').innerHTML = Object.entries(DAY_LABELS).map(([k, lbl]) => {
-        const h = hrs[k] || {};
-        return `<div><strong>${lbl}</strong><div style="color:var(--muted);">${h.closed ? 'Closed' : `${h.open || '08:00'} – ${h.close || '19:00'}`}</div></div>`;
-      }).join('');
-
-      if (Array.isArray(site.offers) && site.offers.length > 0) {
-        document.getElementById('offersSection').hidden = false;
-        document.getElementById('offersGrid').innerHTML = site.offers.map(renderCard).join('');
+      if (q) {
+        items = items.filter((p) => `${p.name} ${p.description || ''} ${p.tag || ''}`.toLowerCase().includes(q));
       }
+      const host = document.getElementById('catalogGrid');
+      if (!items.length) {
+        host.innerHTML = '<div class="empty-state-box" style="grid-column:1/-1;"><p class="muted-copy">No cuts match your filter yet.</p><button type="button" class="btn btn-secondary" id="clearCatalogFilterBtn">Show all cuts</button></div>';
+        const clr = document.getElementById('clearCatalogFilterBtn');
+        if (clr) {
+          clr.onclick = () => {
+            STATE.activeCategory = 'all';
+            STATE.searchQuery = '';
+            document.getElementById('catalogSearchInput').value = '';
+            renderFilterTabs();
+            renderCatalog();
+          };
+        }
+        return;
+      }
+      host.innerHTML = items.map((p) => renderProductCard(p)).join('');
+    }
 
-      const cats = site.categories || [];
-      document.getElementById('categorySections').innerHTML = cats.map((c) => {
-        const items = (site.products || []).filter((p) => p.categoryId === c.id);
-        return `<div id="cat-${c.slug}" style="margin-bottom:32px;"><h3 style="margin:0 0 12px;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--accent);">${c.name}</h3><div class="grid-3">${items.map(renderCard).join('') || '<div class="card">No cuts in this category yet.</div>'}</div></div>`;
+    function renderSeasonings() {
+      const spices = (STATE.site.products || []).filter((p) => p.categoryId === 'cat-spices');
+      const sec = document.getElementById('seasonings');
+      if (!spices.length) { sec.hidden = true; return; }
+      sec.hidden = false;
+      document.getElementById('seasoningsGrid').innerHTML = spices.map((p) => renderProductCard(p, 'spices')).join('');
+    }
+
+    function renderHours() {
+      const sched = STATE.site.schedule || {};
+      const hours = sched.hours || {};
+      const todayKey = sched.day || 'mon';
+      document.getElementById('scheduleLiveLabel').textContent = `${sched.timezone || 'Africa/Nairobi'} · ${sched.localTime || ''} (${sched.isClosedToday ? 'Closed' : 'Open'})`;
+      document.getElementById('hoursGrid').innerHTML = DAY_ORDER.map((k) => {
+        const cfg = hours[k] || {};
+        const isToday = k === todayKey;
+        return `<div class="hour-tile${isToday ? ' is-today' : ''}">
+          <strong>${DAY_LABELS[k]}${isToday ? ' · Today' : ''}</strong>
+          <span>${cfg.closed ? 'Closed' : `${esc(cfg.open || '08:00')} – ${esc(cfg.close || '19:00')}`}</span>
+        </div>`;
       }).join('');
     }
 
-    document.getElementById('quoteBtn').onclick = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-    document.getElementById('quoteForm').onsubmit = async (e) => {
-      e.preventDefault();
-      const totalMinor = basket.reduce((s, x) => s + x.qty * x.priceMinor, 0);
-      const res = await fetch('/api/leads', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: document.getElementById('qName').value, contact: document.getElementById('qContact').value, message: document.getElementById('qMsg').value || 'Quote request', idempotencyKey: crypto.randomUUID(), basket, totalMinor })
-      });
-      const json = await res.json();
-      document.getElementById('qStatus').textContent = res.ok ? (json.closedMessage || 'Quote request received.') : (json.error || 'Could not submit.');
-    };
-    boot();
-  </script>
-<style id="bbStyles">
-.bb-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:20px 0}
-.bb-cat-card{background:#f5f0e6;color:#111;border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,.08);text-decoration:none;display:flex;flex-direction:column}
-.bb-cat-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.bb-cat-body{padding:16px}
-.bb-cat-title{font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:18px;margin:0 0 6px}
-.bb-cat-cta{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#991b1b}
-.bb-pkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;background:#141210;color:#f5f2eb;padding:28px;border-radius:16px;border:1px solid rgba(255,255,255,.12);margin:24px 0}
-.bb-pkg-eyebrow{display:inline-block;background:#991b1b;color:#fff;font-size:11px;font-weight:700;padding:4px 8px;letter-spacing:.08em;text-transform:uppercase}
-.bb-order-btn{background:#991b1b;color:#fff;border:0;padding:12px 22px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:6px;cursor:pointer}
-.bb-footer{position:relative;overflow:hidden;background:#0c0a09;color:#f5f2eb;padding:64px 24px 28px;border-top:2px solid #991b1b}
-.bb-footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:36px}
-.bb-footer h4{margin:0 0 14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#e7e5e4}
-.bb-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.bb-footer a{color:#d6d3d1;text-decoration:none;font-size:14px}
-.bb-footer a:hover{color:#fff;text-decoration:underline}
-.bb-news-row{display:flex;border:1px solid rgba(255,255,255,.22);border-radius:4px;overflow:hidden;margin-top:8px}
-.bb-news-row input{flex:1;background:transparent;border:0;color:#fff;padding:10px 12px}
-.bb-news-row button{background:#292524;color:#fff;border:0;padding:0 14px;cursor:pointer}
-.bb-footer-base{max-width:1200px;margin:40px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#a8a29e}
-</style>
-<script id="mtaaStorefrontHydrator">
-(async () => {
-  // Replace "Quote" labels with "Order" and remove quote-box prompts
-  document.querySelectorAll('button,a,label,h2,h3').forEach(el => {
-    if (/quote box/i.test(el.textContent || '')) el.remove();
-    if (el.children.length === 0 && /\bquote\b/i.test(el.textContent || '')) {
-      el.textContent = el.textContent.replace(/\bQuote\b/g, 'Order').replace(/\bquote\b/g, 'order');
+    function renderBlogPreview() {
+      if (!STATE.site.settings?.blogEnabled) return;
+      const posts = (STATE.site.posts || []).slice(0, 3);
+      const host = document.getElementById('journalPreviewGrid');
+      if (!posts.length) {
+        host.innerHTML = '<div class="empty-state-box" style="grid-column:1/-1;"><p class="muted-copy">No published guides yet.</p></div>';
+        return;
+      }
+      host.innerHTML = posts.map((p) => {
+        return `<article class="card-ui blog-card">
+          <p class="eyebrow">${esc(p.category || 'Guides')} · ${esc((p.publishAt || '').slice(0, 10))}</p>
+          <h2><a href="/blog/${encodeURIComponent(p.slug)}">${esc(p.title)}</a></h2>
+          <p class="muted-copy">${esc(p.excerpt || '')}</p>
+          <a href="/blog/${encodeURIComponent(p.slug)}" style="color:var(--accent);font-weight:700;text-decoration:none;">Read guide →</a>
+        </article>`;
+      }).join('');
     }
-  });
 
-  const res = await fetch('/api/site').catch(() => null);
-  if (!res || !res.ok) return;
-  const site = await res.json();
-  const mediaMap = new Map((site.media || []).map(m => [m.id, m]));
-  const imgUrl = (id) => {
-    const m = mediaMap.get(id);
-    return m?.key ? `/api/media/${m.key}` : '';
-  };
+    function renderFooter() {
+      const s = STATE.site;
+      const fc = s.footerConfig || {};
+      const cols = Array.isArray(fc.columns) && fc.columns.length > 0
+        ? fc.columns
+        : [
+            { title: 'Shop', links: (s.categories || []).map((c) => ({ label: c.name, href: '#catalog' })) },
+            { title: 'Counter', links: [{ label: 'Working Hours', href: '#hours' }, { label: 'Standards', href: '#promises' }] }
+          ];
+      const waNum = String(s.settings?.whatsapp || '254700000000').replace(/[^0-9]/g, '') || '254700000000';
+      const soc = s.settings?.socials || {};
+      const socialLinks = Object.entries(soc).filter(([, v]) => v).map(([k, v]) => {
+        return `<a href="${esc(safeHref(v))}" target="_blank" rel="noopener noreferrer">${esc(k.charAt(0).toUpperCase() + k.slice(1))}</a>`;
+      }).join('');
 
-  // Hydrate categories in Bearded Butchers card style
-  const catHost = document.querySelector('#categories, [data-categories], .categories-grid');
-  if (catHost && Array.isArray(site.categories)) {
-    const wrap = document.createElement('div');
-    wrap.className = 'bb-cats';
-    wrap.innerHTML = site.categories.map(c => {
-      const src = imgUrl(c.imageMediaId) || 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="%23292524"/></svg>';
-      return `<a class="bb-cat-card" href="#cat-${c.slug}"><img src="${src}" alt="${c.name}" loading="lazy"><div class="bb-cat-body"><div class="bb-cat-title">${c.name}</div><div class="bb-cat-cta">Shop cuts ›</div></div></a>`;
-    }).join('');
-    catHost.innerHTML = '';
-    catHost.appendChild(wrap);
-  }
-
-  // Hydrate Offer Packages (e.g. The 32" Butcher Board) with Order CTA
-  const pkgTarget = document.querySelector('#offer-packages, [data-offer-packages]') || document.querySelector('main');
-  if (pkgTarget && Array.isArray(site.offerPackages) && site.offerPackages.length) {
-    const sec = document.createElement('section');
-    sec.id = 'offer-packages';
-    sec.innerHTML = site.offerPackages.map(p => {
-      const src = imgUrl(p.imageMediaId) || 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="600" height="400" fill="%231c1917"/></svg>';
-      const price = `${p.currency || 'KES'} ${Math.round((p.priceMinor || 0) / 100).toLocaleString()}`;
-      const bullets = (p.bullets || []).map(b => `<li>${b}</li>`).join('');
-      return `<div class="bb-pkg"><img src="${src}" alt="${p.alt || p.name}" style="width:100%;border-radius:12px;object-fit:cover"><div><span class="bb-pkg-eyebrow">${p.eyebrow || 'OFFER PACKAGE'}</span><h2 style="margin:12px 0 8px">${p.name}</h2><p>${p.description || ''}</p><ul>${bullets}</ul><div style="display:flex;gap:14px;align-items:center;margin-top:16px"><strong>${price}</strong><button type="button" class="bb-order-btn" onclick="location.hash='#order'">Order</button></div></div></div>`;
-    }).join('');
-    pkgTarget.appendChild(sec);
-  }
-
-  // Hydrate Working Hours cleanly
-  const hoursHost = document.querySelector('#working-hours, [data-working-hours]');
-  if (hoursHost && site.schedule?.hours) {
-    const days = ['mon','tue','wed','thu','fri','sat','sun'];
-    hoursHost.innerHTML = days.map(d => {
-      const cfg = site.schedule.hours[d] || {};
-      return `<div><strong>${d.toUpperCase()}</strong>: ${cfg.closed ? 'Closed' : `${cfg.open || '08:00'} – ${cfg.close || '19:00'}`}</div>`;
-    }).join('');
-  }
-
-  // Hydrate Bearded Butchers 4-column footer
-  const fc = site.footerConfig || {};
-  const cols = fc.columns || [
-    { title: 'Shop', links: (site.categories || []).map(c => ({ label: c.name, href: `#cat-${c.slug}` })) },
-    { title: 'Counter', links: [{ label: 'Order Cuts', href: '#order' }, { label: 'Offers', href: '#offer-packages' }] },
-    { title: 'Policies', links: [{ label: 'Delivery Info', href: '#delivery' }, { label: 'Contact', href: '#contact' }] }
-  ];
-  const footerEl = document.querySelector('footer.bb-footer') || document.querySelector('footer');
-  if (footerEl) {
-    footerEl.className = 'bb-footer';
-    footerEl.innerHTML = `
-      <div class="bb-footer-grid">
-        ${cols.slice(0, 3).map(col => `<div><h4>${col.title || 'Links'}</h4><ul>${(col.links || []).map(l => `<li><a href="${l.href || '#'}">${l.label}</a></li>`).join('')}</ul></div>`).join('')}
+      document.getElementById('footerGrid').innerHTML = `
         <div>
-          <h4>${fc.newsletterTitle || 'NEWSLETTER SIGN-UP'}</h4>
-          <p style="font-size:14px;color:#d6d3d1">${fc.newsletterCopy || 'Subscribe for fresh cuts, bundle drops, and counter notes.'}</p>
-          <form class="bb-news-row" onsubmit="event.preventDefault();alert('Subscribed to counter updates.');">
-            <input type="email" required placeholder="${fc.newsletterPlaceholder || 'Enter your email'}">
-            <button type="submit">→</button>
+          <span style="font-family:var(--font-heading);font-size:1.75rem;display:block;margin-bottom:10px;">${esc(s.branding?.siteName || 'MtaaButchery')}</span>
+          <p style="font-size:0.86rem;color:#D6D3D1;line-height:1.6;margin:0 0 12px;">${esc(s.branding?.tagline || 'Craft Kenyan cuts & spice blends.')}</p>
+          <p class="font-mono-num" style="font-size:0.78rem;color:#D6D3D1;margin:0;line-height:1.6;">
+            ${esc(s.settings?.address || 'Nairobi, Kenya')}<br/>
+            <a href="tel:${esc(s.settings?.phone || '')}">${esc(s.settings?.phone || '+254 700 000 000')}</a><br/>
+            <a href="https://wa.me/${waNum}" target="_blank" rel="noopener noreferrer">WhatsApp Order Desk</a>
+          </p>
+          ${socialLinks ? `<div class="footer-socials">${socialLinks}</div>` : ''}
+        </div>
+        ${cols.slice(0, 2).map((col) => {
+          return `<div><h4>${esc(col.title)}</h4><ul>${(col.links || []).map((l) => `<li><a href="${esc(safeHref(l.href))}">${esc(l.label)}</a></li>`).join('')}</ul></div>`;
+        }).join('')}
+        <div>
+          <h4>${esc(fc.newsletterTitle || "Butcher's Dispatch")}</h4>
+          <p style="font-size:0.82rem;color:#D6D3D1;margin:0 0 12px;line-height:1.5;">${esc(fc.newsletterCopy || 'Weekly dry-aged drops and nyama choma tips.')}</p>
+          <form id="newsletterForm" style="display:grid;gap:8px;">
+            <input type="text" id="nlWebsite" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true" />
+            <div class="footer-news-row">
+              <label for="nlEmail" class="sr-only">Email address</label>
+              <input id="nlEmail" type="email" required placeholder="${esc(fc.newsletterPlaceholder || 'you@example.com')}" class="footer-news-input" />
+              <button type="submit" class="btn btn-primary btn-sm" style="min-height:44px;">Subscribe</button>
+            </div>
+            <p id="nlStatus" class="font-mono-num" style="font-size:0.75rem;color:#FCD34D;margin:0;" aria-live="polite"></p>
           </form>
         </div>
-      </div>
-      <div class="bb-footer-base">
-        <span>${fc.copyright || 'Copyright © 2026 MtaaButchery.'}</span>
-        <span>${fc.rightNote || 'Crafted for Nairobi counters'}</span>
-      </div>
-    `;
-  }
-})();
-</script>
+      `;
+
+      document.getElementById('footerCopyright').textContent = fc.copyright || '© 2026 MtaaButchery.';
+      document.getElementById('footerRightNote').textContent = fc.rightNote || '';
+
+      document.getElementById('newsletterForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const status = document.getElementById('nlStatus');
+        const email = document.getElementById('nlEmail').value.trim();
+        const website = document.getElementById('nlWebsite').value;
+        status.textContent = 'Saving...';
+        try {
+          const res = await fetch('/api/newsletter', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, website })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            status.textContent = data.error || 'Could not subscribe.';
+            return;
+          }
+          status.textContent = data.message || 'Subscribed!';
+          document.getElementById('nlEmail').value = '';
+        } catch {
+          status.textContent = 'Network error. Please try again.';
+        }
+      };
+    }
+
+    /* Basket (C1 integer minor-unit math) */
+    function addBasketItem(item, qty = 1) {
+      if (!getCommerceEnabled()) return;
+      const safeQty = Math.max(1, Math.min(50, Math.floor(Number(qty || 1))));
+      const unitMinor = Number.isInteger(item.priceMinor) ? item.priceMinor : 0;
+      const existing = STATE.basket.find((x) => x.id === item.id);
+      if (existing) existing.qty += safeQty;
+      else STATE.basket.push({ id: item.id, name: item.name, unit: item.unit || 'each', priceMinor: unitMinor, qty: safeQty });
+      document.getElementById('orderConfirmationBox').hidden = true;
+      updateBasketUI();
+      showToast(`Added ${item.name} to order basket`, 'success');
+    }
+
+    function updateBasketUI() {
+      const count = STATE.basket.reduce((s, x) => s + x.qty, 0);
+      document.getElementById('basketCountBadge').textContent = String(count);
+
+      const list = document.getElementById('basketItems');
+      if (!STATE.basket.length) {
+        list.innerHTML = '<div class="notice-box" style="text-align:center;">Your basket is empty. Pick cuts or spice blends to begin.</div>';
+      } else {
+        list.innerHTML = STATE.basket.map((it) => {
+          return `<div class="basket-item">
+            <div style="min-width:0;">
+              <strong style="display:block;font-size:0.9rem;">${esc(it.name)}</strong>
+              <span class="font-mono-num text-muted" style="font-size:0.75rem;">${fmtKES(it.priceMinor)} / ${esc(it.unit)}</span>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" data-qty-id="${esc(it.id)}" data-qty-delta="-1" aria-label="Decrease quantity">−</button>
+                <span class="font-mono-num" style="font-size:0.84rem;min-width:20px;text-align:center;">${it.qty}</span>
+                <button type="button" class="qty-btn" data-qty-id="${esc(it.id)}" data-qty-delta="1" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <strong class="font-mono-num" style="font-size:0.88rem;white-space:nowrap;">${fmtKES(it.priceMinor * it.qty)}</strong>
+          </div>`;
+        }).join('');
+      }
+
+      const subtotalMinor = STATE.basket.reduce((s, x) => s + (x.priceMinor * x.qty), 0);
+      const threshold = STATE.site?.commerce?.freeDeliveryThresholdMinor || 500000;
+      const stdFee = STATE.site?.commerce?.deliveryFeeMinor || 35000;
+      const deliveryMinor = subtotalMinor === 0 || subtotalMinor >= threshold ? 0 : stdFee;
+      const totalMinor = subtotalMinor + deliveryMinor;
+
+      document.getElementById('basketSubtotal').textContent = fmtKES(subtotalMinor);
+      document.getElementById('basketDelivery').textContent = subtotalMinor > 0 && deliveryMinor === 0 ? 'FREE' : fmtKES(deliveryMinor);
+      document.getElementById('basketTotal').textContent = fmtKES(totalMinor);
+    }
+
+    function openBasket() {
+      STATE.lastFocus = document.activeElement;
+      const closedNotice = document.getElementById('basketClosedNotice');
+      if (STATE.site?.schedule?.isClosedToday) {
+        closedNotice.textContent = STATE.site.schedule.closedOrderMessage || 'We are closed now; orders are saved for the next open day.';
+        closedNotice.hidden = false;
+      } else {
+        closedNotice.hidden = true;
+      }
+      document.getElementById('basketBackdrop').hidden = false;
+      document.getElementById('basketDrawer').hidden = false;
+      document.getElementById('closeBasketBtn').focus();
+    }
+
+    function closeBasket() {
+      document.getElementById('basketBackdrop').hidden = true;
+      document.getElementById('basketDrawer').hidden = true;
+      if (STATE.lastFocus && STATE.lastFocus.focus) STATE.lastFocus.focus();
+    }
+
+    function openProductModal(id) {
+      const p = (STATE.site.products || []).find((x) => x.id === id);
+      if (!p) return;
+      STATE.activeModalProduct = p;
+      STATE.lastFocus = document.activeElement;
+      const cat = (STATE.site.categories || []).find((c) => c.id === p.categoryId);
+      const artEl = document.getElementById('modalProdArt');
+      artEl.className = `art-frame ${catArtClass(cat?.slug || 'beef')}`;
+      artEl.innerHTML = renderArtInner(p.primaryMediaId || p.imageIds?.[0], p.name, cat?.slug || 'beef');
+      document.getElementById('modalProdTag').textContent = p.tag || cat?.name || 'Cut';
+      document.getElementById('modalProdTitle').textContent = p.name;
+      const commerceOn = getCommerceEnabled();
+      document.getElementById('modalProdPrice').textContent = commerceOn ? `${fmtKES(effectivePriceMinor(p), p.currency)} / ${p.unit || 'per kg'}` : 'Price on enquiry';
+      document.getElementById('modalProdDesc').textContent = p.description || '';
+      const linkEl = document.getElementById('modalProdLink');
+      if (linkEl) linkEl.href = `/products/${encodeURIComponent(p.slug || p.id)}`;
+      document.getElementById('modalBuyControls').hidden = !commerceOn;
+      document.getElementById('modalQty').value = '1';
+      document.getElementById('productModalBackdrop').hidden = false;
+      document.getElementById('closeProductModalBtn').focus();
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModalBackdrop').hidden = true;
+      STATE.activeModalProduct = null;
+      if (STATE.lastFocus && STATE.lastFocus.focus) STATE.lastFocus.focus();
+    }
+
+    /* Weekend Grill Box Configurator */
+    function renderBoxModal() {
+      const meats = (STATE.site.products || []).filter((p) => p.categoryId !== 'cat-spices');
+      const rubs = (STATE.site.products || []).filter((p) => p.categoryId === 'cat-spices');
+      document.getElementById('boxCutOptions').innerHTML = meats.map((m) => {
+        const picked = STATE.boxCuts.has(m.id);
+        return `<button type="button" class="btn ${picked ? 'btn-dark' : 'btn-secondary'}" style="justify-content:space-between;font-size:0.8rem;" data-box-cut="${esc(m.id)}">
+          <span>${esc(m.name)}</span>
+          <span class="font-mono-num">${fmtKES(effectivePriceMinor(m))}</span>
+        </button>`;
+      }).join('');
+      document.getElementById('boxRubOptions').innerHTML = rubs.map((r) => {
+        const picked = STATE.boxRubs.has(r.id);
+        return `<button type="button" class="btn ${picked ? 'btn-dark' : 'btn-secondary'}" style="justify-content:space-between;font-size:0.8rem;" data-box-rub="${esc(r.id)}">
+          <span>${esc(r.name)}</span>
+          <span class="font-mono-num">${fmtKES(effectivePriceMinor(r))}</span>
+        </button>`;
+      }).join('');
+      document.getElementById('boxCutCount').textContent = String(STATE.boxCuts.size);
+      document.getElementById('boxRubCount').textContent = String(STATE.boxRubs.size);
+      let est = 0;
+      for (const id of [...STATE.boxCuts, ...STATE.boxRubs]) {
+        const it = (STATE.site.products || []).find((x) => x.id === id);
+        if (it) est += effectivePriceMinor(it);
+      }
+      document.getElementById('boxEstimateTotal').textContent = fmtKES(est);
+    }
+
+    /* Calculator */
+    function updateCalculator() {
+      const kg = Math.max(0.5, parseFloat(document.getElementById('calcWeight').value) || 0.5);
+      const style = document.getElementById('calcStyle').value;
+      const ratios = {
+        choma: { total: 18, salt: 0.53, pepper: 0.27, arom: 0.20, liquid: 20 },
+        boerewors: { total: 28, salt: 0.45, pepper: 0.25, arom: 0.30, liquid: 80 },
+        brisket: { total: 22, salt: 0.45, pepper: 0.45, arom: 0.10, liquid: 15 },
+        burger: { total: 14, salt: 0.60, pepper: 0.25, arom: 0.15, liquid: 0 }
+      };
+      const r = ratios[style] || ratios.choma;
+      const total = Math.round(kg * r.total);
+      document.getElementById('calcWeightLabel').textContent = `${kg.toFixed(1)} kg meat`;
+      document.getElementById('calcTotalRub').textContent = `${total} g`;
+      document.getElementById('calcSalt').textContent = `${Math.round(total * r.salt)} g`;
+      document.getElementById('calcPepper').textContent = `${Math.round(total * r.pepper)} g`;
+      document.getElementById('calcAromatics').textContent = `${Math.round(total * r.arom)} g`;
+      document.getElementById('calcLiquid').textContent = `${Math.round(kg * r.liquid)} ml`;
+    }
+
+    /* Delegated Interactions */
+    document.addEventListener('click', (e) => {
+      const catJump = e.target.closest('[data-cat-jump]');
+      if (catJump) {
+        STATE.activeCategory = catJump.dataset.catJump;
+        renderFilterTabs();
+        renderCatalog();
+        document.getElementById('shopMegaPanel').classList.remove('is-open');
+        return;
+      }
+
+      const tabBtn = e.target.closest('[data-filter-tab]');
+      if (tabBtn) {
+        STATE.activeCategory = tabBtn.dataset.filterTab;
+        renderFilterTabs();
+        renderCatalog();
+        return;
+      }
+
+      const addProd = e.target.closest('[data-add-prod]');
+      if (addProd) {
+        const p = (STATE.site.products || []).find((x) => x.id === addProd.dataset.addProd);
+        if (p) addBasketItem({ id: p.id, name: p.name, unit: p.unit || 'per kg', priceMinor: effectivePriceMinor(p) }, 1);
+        return;
+      }
+
+      const addPkg = e.target.closest('[data-add-pkg]');
+      if (addPkg) {
+        const pkg = (STATE.site.offerPackages || []).find((x) => x.id === addPkg.dataset.addPkg);
+        if (pkg) {
+          addBasketItem({ id: pkg.id, name: pkg.name, unit: 'package', priceMinor: pkg.priceMinor }, 1);
+          openBasket();
+        }
+        return;
+      }
+
+      const viewProd = e.target.closest('[data-view-prod]');
+      if (viewProd) {
+        openProductModal(viewProd.dataset.viewProd);
+        return;
+      }
+
+      const qtyBtn = e.target.closest('[data-qty-id]');
+      if (qtyBtn) {
+        const id = qtyBtn.dataset.qtyId;
+        const delta = Number(qtyBtn.dataset.qtyDelta || 0);
+        const item = STATE.basket.find((x) => x.id === id);
+        if (item) {
+          item.qty += delta;
+          if (item.qty <= 0) STATE.basket = STATE.basket.filter((x) => x.id !== id);
+          updateBasketUI();
+        }
+        return;
+      }
+
+      const boxCut = e.target.closest('[data-box-cut]');
+      if (boxCut) {
+        const id = boxCut.dataset.boxCut;
+        if (STATE.boxCuts.has(id)) STATE.boxCuts.delete(id);
+        else if (STATE.boxCuts.size < 3) STATE.boxCuts.add(id);
+        renderBoxModal();
+        return;
+      }
+
+      const boxRub = e.target.closest('[data-box-rub]');
+      if (boxRub) {
+        const id = boxRub.dataset.boxRub;
+        if (STATE.boxRubs.has(id)) STATE.boxRubs.delete(id);
+        else if (STATE.boxRubs.size < 2) STATE.boxRubs.add(id);
+        renderBoxModal();
+      }
+    });
+
+    document.getElementById('openBasketBtn').addEventListener('click', openBasket);
+    document.getElementById('closeBasketBtn').addEventListener('click', closeBasket);
+    document.getElementById('basketBackdrop').addEventListener('click', closeBasket);
+    document.getElementById('closeProductModalBtn').addEventListener('click', closeProductModal);
+    document.getElementById('productModalBackdrop').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeProductModal();
+    });
+    document.getElementById('modalAddBtn').addEventListener('click', () => {
+      if (!STATE.activeModalProduct) return;
+      const p = STATE.activeModalProduct;
+      const qty = Math.max(1, Number(document.getElementById('modalQty').value || 1));
+      addBasketItem({ id: p.id, name: p.name, unit: p.unit || 'per kg', priceMinor: effectivePriceMinor(p) }, qty);
+      closeProductModal();
+    });
+
+    document.getElementById('openBoxBuilderBtn').addEventListener('click', () => {
+      STATE.lastFocus = document.activeElement;
+      renderBoxModal();
+      document.getElementById('boxError').hidden = true;
+      document.getElementById('boxModalBackdrop').hidden = false;
+    });
+    document.getElementById('closeBoxModalBtn').addEventListener('click', () => {
+      document.getElementById('boxModalBackdrop').hidden = true;
+    });
+    document.getElementById('boxModalBackdrop').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) document.getElementById('boxModalBackdrop').hidden = true;
+    });
+    document.getElementById('addBoxToBasketBtn').addEventListener('click', () => {
+      const err = document.getElementById('boxError');
+      if (STATE.boxCuts.size === 0 && STATE.boxRubs.size === 0) {
+        err.textContent = 'Select at least one cut or spice blend.';
+        err.hidden = false;
+        return;
+      }
+      for (const id of [...STATE.boxCuts, ...STATE.boxRubs]) {
+        const p = (STATE.site.products || []).find((x) => x.id === id);
+        if (p) addBasketItem({ id: p.id, name: p.name, unit: p.unit || 'each', priceMinor: effectivePriceMinor(p) }, 1);
+      }
+      STATE.boxCuts.clear();
+      STATE.boxRubs.clear();
+      document.getElementById('boxModalBackdrop').hidden = true;
+      openBasket();
+    });
+
+    document.getElementById('tickerToggleBtn').addEventListener('click', (e) => {
+      const vp = document.getElementById('tickerViewport');
+      const paused = vp.classList.toggle('is-paused');
+      e.currentTarget.setAttribute('aria-pressed', String(paused));
+      document.getElementById('tickerToggleIcon').textContent = paused ? '▶' : '❚❚';
+      document.getElementById('tickerToggleLabel').textContent = paused ? 'Play' : 'Pause';
+    });
+
+    document.getElementById('searchToggleBtn').addEventListener('click', () => {
+      const bar = document.getElementById('searchBar');
+      bar.hidden = !bar.hidden;
+      if (!bar.hidden) document.getElementById('globalSearchInput').focus();
+    });
+    document.getElementById('closeSearchBtn').addEventListener('click', () => {
+      document.getElementById('searchBar').hidden = true;
+    });
+    let searchTimer = null;
+    function handleSearch(val) {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        STATE.searchQuery = val;
+        document.getElementById('catalogSearchInput').value = val;
+        document.getElementById('globalSearchInput').value = val;
+        renderCatalog();
+      }, 150);
+    }
+    document.getElementById('catalogSearchInput').addEventListener('input', (e) => { handleSearch(e.target.value); });
+    document.getElementById('globalSearchInput').addEventListener('input', (e) => { handleSearch(e.target.value); });
+    document.getElementById('globalSearchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        document.getElementById('searchBar').hidden = true;
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', (e) => {
+      const panel = document.getElementById('mobileMenu');
+      panel.hidden = !panel.hidden;
+      e.currentTarget.setAttribute('aria-expanded', String(!panel.hidden));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeBasket();
+        closeProductModal();
+        document.getElementById('boxModalBackdrop').hidden = true;
+        document.getElementById('shopMegaPanel').classList.remove('is-open');
+        document.getElementById('searchBar').hidden = true;
+      }
+    });
+
+    document.getElementById('calcWeight').addEventListener('input', updateCalculator);
+    document.getElementById('calcStyle').addEventListener('change', updateCalculator);
+
+    /* C1 Server-First Order Submission */
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('orderError');
+      errEl.hidden = true;
+      const btn = document.getElementById('submitOrderBtn');
+      const name = document.getElementById('orderName').value.trim();
+      const contact = document.getElementById('orderContact').value.trim();
+      const note = document.getElementById('orderNote').value.trim();
+      const consent = document.getElementById('orderConsent').checked;
+      const website = document.getElementById('orderHoneypot').value;
+
+      if (!STATE.basket.length && !note) {
+        errEl.textContent = 'Add at least one cut or enter an enquiry note.';
+        errEl.hidden = false;
+        return;
+      }
+
+      btn.disabled = true;
+      const prevLabel = btn.textContent;
+      btn.textContent = 'Saving order...';
+      try {
+        const message = note || `Order with ${STATE.basket.reduce((s, x) => s + x.qty, 0)} item(s)`;
+        const res = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            contact,
+            message,
+            consent,
+            website,
+            channel: 'whatsapp',
+            idempotencyKey: crypto.randomUUID(),
+            basket: STATE.basket
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (res.status === 409 && Array.isArray(data.unavailable) && data.unavailable.length) {
+            const names = data.unavailable.map((u) => u.name || u.id).join(', ');
+            errEl.textContent = `Some items are no longer available: ${names}. Please remove them from your basket and try again.`;
+          } else {
+            errEl.textContent = data.error || 'Could not save order. Please check your details.';
+          }
+          errEl.hidden = false;
+          return;
+        }
+        document.getElementById('confirmTitle').textContent = `Order saved — Ref: ${data.reference}`;
+        document.getElementById('confirmSummary').textContent = data.closedMessage
+          ? `${data.closedMessage}\n\n${data.handoffText}`
+          : data.handoffText;
+        document.getElementById('confirmWaLink').href = data.whatsappUrl || '#';
+        document.getElementById('confirmMailLink').href = data.mailtoUrl || '#';
+        document.getElementById('orderConfirmationBox').hidden = false;
+        STATE.basket = [];
+        updateBasketUI();
+        document.getElementById('orderNote').value = '';
+        showToast(`Order ${data.reference} saved`, 'success');
+      } catch {
+        errEl.textContent = 'Network error. Please try again.';
+        errEl.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevLabel;
+      }
+    });
+
+    async function boot() {
+      try {
+        const res = await fetch('/api/site');
+        if (!res.ok) throw new Error('Could not load storefront data.');
+        STATE.site = await res.json();
+        STATE.mediaMap = new Map((STATE.site.media || []).map((m) => [m.id, m]));
+        applyTheme(STATE.site.theme);
+        renderHeader();
+        renderHero();
+        renderCategories();
+        renderOfferPackages();
+        renderFilterTabs();
+        renderCatalog();
+        renderSeasonings();
+        renderHours();
+        renderBlogPreview();
+        renderFooter();
+        updateBasketUI();
+        updateCalculator();
+        const params = new URLSearchParams(window.location.search);
+        const itemParam = params.get('item');
+        if (itemParam) {
+          const foundProd = (STATE.site.products || []).find((x) => x.id === itemParam || x.slug === itemParam);
+          const foundPkg = !foundProd ? (STATE.site.offerPackages || []).find((x) => x.id === itemParam) : null;
+          if (foundProd) {
+            openProductModal(foundProd.id);
+          } else if (foundPkg) {
+            addBasketItem({ id: foundPkg.id, name: foundPkg.name, unit: 'package', priceMinor: foundPkg.priceMinor }, 1);
+            openBasket();
+          }
+        }
+      } catch (err) {
+        console.error('[storefront]', err);
+        showToast('Unable to load live counter data.', 'error');
+      }
+    }
+
+    boot();
+  </script>
 </body>
 </html>
-
-
