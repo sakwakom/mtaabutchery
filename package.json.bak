@@ -1,0 +1,10 @@
+﻿{
+  "name": "mtaabutchery",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.0.0" },
+  "scripts": {
+    "check": "node --check server.js lib/store.js lib/rules.js lib/security.js lib/media.js api/healthz.js api/site.js api/login.js api/logout.js api/leads.js api/admin/content.js api/admin/theme.js api/admin/leads.js api/admin/products.js api/admin/upload.js api/admin/media.js scripts/strip-legacy-exif.mjs"
+  }
+}

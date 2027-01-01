@@ -1,0 +1,180 @@
+﻿import { getScheduleStatus, isBusinessClosedNow } from './domain.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { THEME_PRESETS } from './rules.js';
+
+const DATA_FILE = path.join(process.cwd(), 'data.json');
+const STORE_MODE = process.env.STORE_MODE === 'file' ? 'file' : 'memory';
+
+export function defaultHoursMap() {
+  return {
+    mon: { closed: false, open: '08:00', close: '19:00' },
+    tue: { closed: false, open: '08:00', close: '19:00' },
+    wed: { closed: false, open: '08:00', close: '19:00' },
+    thu: { closed: false, open: '08:00', close: '19:00' },
+    fri: { closed: false, open: '08:00', close: '20:00' },
+    sat: { closed: false, open: '08:00', close: '20:00' },
+    sun: { closed: true,  open: '09:00', close: '16:00' }
+  };
+}
+
+export function defaultData() {
+  return {
+    version: 6,
+    updatedAt: new Date().toISOString(),
+    theme: {
+      ...(THEME_PRESETS.modernCharcoal || THEME_PRESETS.editorialWarm),
+      primaryInk: '#0A0A0A'
+    },
+    draftTheme: null,
+    branding: {
+      siteName: 'MtaaButchery',
+      tagline: 'Craft cuts, smoke & counter-ready blends',
+      offer: 'Freshly trimmed beef, chicken & goat/lamb cuts delivered across Nairobi',
+      logoMediaId: null,
+      faviconMediaId: null
+    },
+    settings: {
+      email: 'orders@mtaabutchery.example',
+      whatsapp: '254700000000',
+      phone: '+254700000000',
+      address: 'Nairobi, Kenya',
+      blogEnabled: true,
+      portfolioEnabled: true,
+      socials: { facebook: '', x: '', instagram: '', linkedin: '', youtube: '', tiktok: '' }
+    },
+    schedule: {
+      timezone: 'Africa/Nairobi',
+      hours: defaultHoursMap(),
+      closedTickerMessage: 'Counter closed right now — Quote requests are queued for our next open shift.',
+      closedOrderMessage: 'Our butchery counter is currently closed. Your quote request is saved and our team will confirm when we reopen.'
+    },
+    menus: {
+      header: [
+        { id: 'm-offers', label: 'Offers', href: '#offers' },
+        { id: 'm-beef', label: 'Beef', href: '#cat-beef' },
+        { id: 'm-chicken', label: 'Chicken', href: '#cat-chicken' },
+        { id: 'm-goat-lamb', label: 'Goat / Lamb', href: '#cat-goat-lamb' },
+        { id: 'm-blog', label: 'Blog', href: '/blog' }
+      ],
+      footer: [
+        { id: 'f-about', label: 'About', href: '#about' },
+        { id: 'f-contact', label: 'Contact', href: '#contact' },
+        { id: 'f-blog', label: 'Blog', href: '/blog' }
+      ],
+      spotlight: {
+        title: 'Approved Butcher Cuts',
+        pitch: 'Beef, chicken, and goat/lamb trimmed fresh to order.',
+        ctaLabel: 'Shop cuts',
+        ctaHref: '#products',
+        mediaId: null
+      }
+    },
+    categories: [
+      { id: 'cat-beef', name: 'Beef', slug: 'beef', sortOrder: 0, showInNav: true, archived: false },
+      { id: 'cat-chicken', name: 'Chicken', slug: 'chicken', sortOrder: 1, showInNav: true, archived: false },
+      { id: 'cat-goat-lamb', name: 'Goat / Lamb', slug: 'goat-lamb', sortOrder: 2, showInNav: true, archived: false }
+    ],
+    users: [
+      { id: 'usr-owner', email: process.env.ADMIN_EMAIL || 'owner@mtaabutchery.com', role: 'owner', status: 'active' }
+    ],
+    pages: [
+      {
+        id: 'pg-home', slug: 'home', title: 'Home', status: 'published', archived: false,
+        metaTitle: 'MtaaButchery — Craft Cuts', metaDescription: 'Fresh beef, chicken, and goat/lamb cuts.', noindex: false,
+        sections: [{ id: 'sec-hero', type: 'hero', visible: true, heading: 'Real meat. Zero shortcuts.', body: 'Butcher-trimmed cuts from approved catalog pricing.', imageMediaId: null, alt: '' }]
+      }
+    ],
+    posts: [
+      {
+        id: 'post-1', slug: 'trimming-for-sear', title: 'How to Dry-Pat & Sear Counter Steaks', status: 'published', archived: false,
+        publishAt: '2026-01-01T00:00:00.000Z', category: 'Guides', tags: ['steak', 'sear'], author: 'Mtaa Counter',
+        featured: true, heroMediaId: null, heroAlt: '', noindex: false, oldSlugs: [],
+        blocks: [{ id: 'b-1', type: 'paragraph', text: 'Pat steaks dry and read **our counter notes** at [Shop Cuts](#products).' }]
+      }
+    ],
+    redirects: [],
+    media: [],
+    leads: [],
+    products: [
+      { id: 'beef-cubes', categoryId: 'cat-beef', name: 'Beef Cubes', description: 'Trimmed stewing cubes cut fresh to order.', priceMinor: 85000, offerPriceMinor: 78000, onOffer: true, currency: 'KES', unit: 'Kgs', sortOrder: 0, archived: false, sample: false, priceStatus: 'approved', sourceRef: 'savory.ke', imageIds: [], primaryMediaId: null },
+      { id: 'beef-steak', categoryId: 'cat-beef', name: 'Beef Steak', description: 'Center-cut grilling steak with balanced marbling.', priceMinor: 80000, offerPriceMinor: null, onOffer: false, currency: 'KES', unit: 'Kgs', sortOrder: 1, archived: false, sample: false, priceStatus: 'approved', sourceRef: 'savory.ke', imageIds: [], primaryMediaId: null },
+      { id: 'blade-gishiri', categoryId: 'cat-beef', name: 'Blade (Gishiri)', description: 'Flavorful shoulder cut ideal for slow braises.', priceMinor: 70000, offerPriceMinor: null, onOffer: false, currency: 'KES', unit: 'Kgs', sortOrder: 2, archived: false, sample: false, priceStatus: 'approved', sourceRef: 'savory.ke', imageIds: [], primaryMediaId: null },
+      { id: 'chicken-breasts', categoryId: 'cat-chicken', name: 'Chicken Breasts', description: 'Boneless skinless breasts trimmed clean.', priceMinor: 65000, offerPriceMinor: 59000, onOffer: true, currency: 'KES', unit: 'Kgs', sortOrder: 0, archived: false, sample: false, priceStatus: 'approved', sourceRef: 'savory.ke', imageIds: [], primaryMediaId: null },
+      { id: 'goat-ribs', categoryId: 'cat-goat-lamb', name: 'Goat / Lamb Ribs', description: 'Meaty ribs ready for roasting or choma.', priceMinor: 78000, offerPriceMinor: null, onOffer: false, currency: 'KES', unit: 'Kgs', sortOrder: 0, archived: false, sample: false, priceStatus: 'approved', sourceRef: 'savory.ke', imageIds: [], primaryMediaId: null }
+    ]
+  };
+}
+
+let memoryState = defaultData();
+
+function normalize(parsed) {
+  const base = defaultData();
+  const out = { ...base, ...(parsed || {}) };
+  out.branding = { ...base.branding, ...(parsed?.branding || {}) };
+  out.settings = { ...base.settings, ...(parsed?.settings || {}), socials: { ...base.settings.socials, ...(parsed?.settings?.socials || {}) } };
+  out.schedule = { ...base.schedule, ...(parsed?.schedule || {}), hours: { ...base.schedule.hours, ...(parsed?.schedule?.hours || {}) } };
+  out.menus = { ...base.menus, ...(parsed?.menus || {}), spotlight: { ...base.menus.spotlight, ...(parsed?.menus?.spotlight || {}) } };
+  out.menus.header = Array.isArray(out.menus.header) ? out.menus.header : base.menus.header;
+  out.menus.footer = Array.isArray(out.menus.footer) ? out.menus.footer : base.menus.footer;
+  out.theme = { ...base.theme, ...(parsed?.theme || {}) };
+  for (const key of ['categories', 'pages', 'posts', 'redirects', 'media', 'leads', 'products', 'users']) {
+    out[key] = Array.isArray(parsed?.[key]) ? parsed[key] : base[key];
+  }
+  return out;
+}
+
+
+
+let cachedFile = { mtimeMs: -1, size: -1, data: null };
+let memoryVersion = 0;
+let cachedMemorySnapshot = null;
+let cachedMemoryVersion = -1;
+
+export function readStore() {
+  if (STORE_MODE === 'memory') {
+    if (cachedMemorySnapshot && cachedMemoryVersion === memoryVersion) {
+      return { ok: true, data: cachedMemorySnapshot };
+    }
+    cachedMemorySnapshot = normalize(structuredClone(memoryState));
+    cachedMemoryVersion = memoryVersion;
+    return { ok: true, data: cachedMemorySnapshot };
+  }
+  try {
+    if (!fs.existsSync(DATA_FILE)) return { ok: true, data: defaultData() };
+    const stat = fs.statSync(DATA_FILE);
+    if (cachedFile.data && cachedFile.mtimeMs === stat.mtimeMs && cachedFile.size === stat.size) {
+      return { ok: true, data: cachedFile.data };
+    }
+    const parsed = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+    const normalized = normalize(parsed);
+    cachedFile = { mtimeMs: stat.mtimeMs, size: stat.size, data: normalized };
+    return { ok: true, data: normalized };
+  } catch (err) {
+    return { ok: false, error: `Corrupt or unreadable data file: ${err.message}` };
+  }
+}
+
+export function writeStore(nextData) {
+  const clean = normalize(nextData);
+  clean.updatedAt = new Date().toISOString();
+  if (STORE_MODE === 'memory') {
+    memoryState = structuredClone(clean);
+    memoryVersion += 1;
+    cachedMemorySnapshot = null;
+    return { ok: true };
+  }
+  const tmpFile = `${DATA_FILE}.tmp`;
+  try {
+    fs.writeFileSync(tmpFile, JSON.stringify(clean, null, 2), 'utf8');
+    fs.renameSync(tmpFile, DATA_FILE);
+    const stat = fs.statSync(DATA_FILE);
+    cachedFile = { mtimeMs: stat.mtimeMs, size: stat.size, data: clean };
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: `Atomic write failed: ${err.message}` };
+  }
+}
+
+export { getScheduleStatus, isBusinessClosedNow };
+

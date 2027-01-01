@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-31T04:40:08.300Z",
+  "theme": {
+    "id": "modernCharcoal",
+    "label": "Modern Charcoal",
+    "bg": "#F5F9F6",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#E8F1EC",
+    "text": "#0E1F17",
+    "muted": "#3F594C",
+    "primary": "#0E4F34",
+    "accent": "#0E4F34",
+    "line": "#CFE0D6",
+    "ring": "#0E4F34",
+    "headingFont": "Instrument Serif",
+    "bodyFont": "Plus Jakarta Sans",
+    "primaryInk": "#0A0A0A"
+  },
+  "draftTheme": null,
+  "branding": {
+    "siteName": "MtaaButchery",
+    "tagline": "Craft cuts & counter-ready blends",
+    "offer": "Freshly trimmed cuts & seasonings delivered",
+    "logoMediaId": null,
+    "faviconMediaId": null
+  },
+  "settings": {
+    "email": "orders@mtaabutchery.example",
+    "whatsapp": "254700000000",
+    "phone": "+254700000000",
+    "address": "Nairobi, Kenya",
+    "blogEnabled": false,
+    "portfolioEnabled": true,
+    "socials": {
+      "facebook": "",
+      "x": "",
+      "instagram": "",
+      "linkedin": "",
+      "youtube": "",
+      "tiktok": ""
+    }
+  },
+  "schedule": {
+    "timezone": "Africa/Nairobi",
+    "hours": {
+      "mon": {
+        "closed": false,
+        "open": "08:00",
+        "close": "19:00"
+      },
+      "tue": {
+        "closed": false,
+        "open": "08:00",
+        "close": "19:00"
+      },
+      "wed": {
+        "closed": false,
+        "open": "08:00",
+        "close": "19:00"
+      },
+      "thu": {
+        "closed": false,
+        "open": "08:00",
+        "close": "19:00"
+      },
+      "fri": {
+        "closed": false,
+        "open": "08:00",
+        "close": "20:00"
+      },
+      "sat": {
+        "closed": false,
+        "open": "08:00",
+        "close": "20:00"
+      },
+      "sun": {
+        "closed": true,
+        "open": "09:00",
+        "close": "16:00"
+      }
+    },
+    "closedTickerMessage": "Closed on Sundays — Orders placed today will be queued for our next open day.",
+    "closedOrderMessage": "We are currently closed. Your quote request is saved and our counter team will confirm on the next open day.",
+    "openDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat"
+    ],
+    "closedDays": [
+      "sun"
+    ]
+  },
+  "menus": {
+    "header": [
+      {
+        "id": "m-home",
+        "label": "Home",
+        "href": "#top"
+      },
+      {
+        "id": "m-offers",
+        "label": "Offers",
+        "href": "#offers"
+      },
+      {
+        "id": "m-cuts",
+        "label": "Cuts",
+        "href": "#products"
+      },
+      {
+        "id": "m-blog",
+        "label": "Blog",
+        "href": "/blog"
+      },
+      {
+        "id": "m-cat-lamb",
+        "label": "Lamb",
+        "href": "#cat-lamb"
+      },
+      {
+        "id": "m-cat-fish",
+        "label": "Fish",
+        "href": "#cat-fish"
+      }
+    ],
+    "footer": [
+      {
+        "id": "f-about",
+        "label": "About",
+        "href": "#about"
+      },
+      {
+        "id": "f-contact",
+        "label": "Contact",
+        "href": "#contact"
+      },
+      {
+        "id": "f-blog",
+        "label": "Blog",
+        "href": "/blog"
+      }
+    ],
+    "spotlight": {
+      "title": "Approved Butcher Cuts",
+      "pitch": "Beef cubes, steak, blade & chicken breasts ready for pickup.",
+      "ctaLabel": "Shop cuts",
+      "ctaHref": "#products",
+      "mediaId": null
+    }
+  },
+  "categories": [
+    {
+      "id": "cat-beef",
+      "name": "Beef",
+      "slug": "beef",
+      "sortOrder": 0,
+      "showInNav": true,
+      "archived": false
+    },
+    {
+      "id": "cat-chicken",
+      "name": "Chicken",
+      "slug": "chicken",
+      "sortOrder": 1,
+      "showInNav": true,
+      "archived": false
+    },
+    {
+      "id": "cat-treats",
+      "name": "Lamb",
+      "slug": "lamb",
+      "sortOrder": 2,
+      "showInNav": true,
+      "archived": false
+    },
+    {
+      "id": "cat-f95a40",
+      "name": "Fish",
+      "slug": "fish",
+      "sortOrder": 3,
+      "showInNav": true,
+      "archived": false
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-owner",
+      "email": "owner@mtaabutchery.com",
+      "role": "owner",
+      "status": "active"
+    }
+  ],
+  "pages": [
+    {
+      "id": "pg-home",
+      "slug": "home",
+      "title": "Home",
+      "status": "published",
+      "archived": false,
+      "metaTitle": "MtaaButchery — Craft Cuts",
+      "metaDescription": "Fresh beef and chicken cuts.",
+      "noindex": false,
+      "sections": [
+        {
+          "id": "sec-hero",
+          "type": "hero",
+          "visible": true,
+          "heading": "Elevate the meat experience.",
+          "body": "Butcher-selected cuts from approved catalog pricing.",
+          "imageMediaId": null,
+          "alt": ""
+        }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "id": "post-1",
+      "slug": "trimming-for-sear",
+      "title": "How to Dry-Pat & Sear Counter Steaks",
+      "status": "published",
+      "archived": false,
+      "publishAt": "2026-01-01T00:00:00.000Z",
+      "category": "Guides",
+      "tags": [
+        "steak",
+        "sear"
+      ],
+      "author": "Mtaa Counter",
+      "featured": true,
+      "heroMediaId": null,
+      "heroAlt": "",
+      "noindex": false,
+      "oldSlugs": [],
+      "blocks": [
+        {
+          "id": "b-1",
+          "type": "paragraph",
+          "text": "Pat steaks dry and read **our counter notes** at [Shop Cuts](#products)."
+        }
+      ]
+    }
+  ],
+  "redirects": [],
+  "media": [],
+  "leads": [],
+  "products": [
+    {
+      "id": "cut-tomahawk",
+      "name": "21-Day Dry-Aged Tomahawk",
+      "priceMinor": 420000,
+      "currency": "KES",
+      "unit": "per kg",
+      "sample": true
+    },
+    {
+      "id": "rub-spgb",
+      "name": "SPG&B All-Purpose Rub",
+      "priceMinor": 85000,
+      "currency": "KES",
+      "unit": "10 oz shaker",
+      "sample": true
+    },
+    {
+      "id": "rub-original",
+      "name": "Mtaa Blend Original",
+      "priceMinor": 75000,
+      "currency": "KES",
+      "unit": "6 oz shaker",
+      "sample": true
+    },
+    {
+      "id": "rub-bold",
+      "name": "Mtaa Bold Blend",
+      "priceMinor": 75000,
+      "currency": "KES",
+      "unit": "6 oz shaker",
+      "sample": true
+    }
+  ]
+}
