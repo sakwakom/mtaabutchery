@@ -1,36 +1,58 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-31T04:40:08.300Z",
+  "version": 8,
+  "updatedAt": "2027-01-02T09:35:33.265Z",
   "theme": {
-    "id": "modernCharcoal",
-    "label": "Modern Charcoal",
-    "bg": "#F5F9F6",
+    "id": "editorialWarm",
+    "label": "Editorial Warm",
+    "description": "Default craft Kenyan butchery theme",
+    "bg": "#FBF9F4",
     "surface": "#FFFFFF",
-    "surfaceAlt": "#E8F1EC",
-    "text": "#0E1F17",
-    "muted": "#3F594C",
-    "primary": "#0E4F34",
-    "accent": "#0E4F34",
-    "line": "#CFE0D6",
-    "ring": "#0E4F34",
+    "surfaceAlt": "#F4EFE6",
+    "text": "#1C1917",
+    "muted": "#574F45",
+    "primary": "#1C1917",
+    "primaryInk": "#FFFFFF",
+    "accent": "#C2410C",
+    "line": "#E5DED3",
+    "ring": "#C2410C",
     "headingFont": "Instrument Serif",
-    "bodyFont": "Plus Jakarta Sans",
-    "primaryInk": "#0A0A0A"
+    "bodyFont": "Plus Jakarta Sans"
   },
   "draftTheme": null,
+  "adminAuth": null,
   "branding": {
     "siteName": "MtaaButchery",
-    "tagline": "Craft cuts & counter-ready blends",
-    "offer": "Freshly trimmed cuts & seasonings delivered",
+    "tagline": "Craft Kenyan Cuts",
+    "offer": "Pasture-raised Laikipia beef, dry-aged steaks, prime nyama choma cuts, heritage lamb & mbuzi, and small-batch Kenyan spice blends — cut to order and delivered chilled across Nairobi.",
     "logoMediaId": null,
     "faviconMediaId": null
   },
+  "siteWording": {
+    "heroEyebrow": "Grass-Fed Kenyan Heritage Butchery",
+    "heroHeading": "Elevate Your Meat Experience.",
+    "heroSubtitle": "Pasture-raised Laikipia beef, dry-aged steaks, prime nyama choma cuts, heritage lamb & mbuzi, and small-batch Kenyan spice blends — cut to order and delivered chilled across Nairobi.",
+    "heroPrimaryCta": "Shop Fresh Cuts",
+    "heroSecondaryCta": "Recipes & Calculators",
+    "categoriesEyebrow": "Shop By Cook",
+    "categoriesHeading": "What are you making?",
+    "categoriesNote": "Every cut trimmed by our master butchers and vacuum-sealed for maximum freshness.",
+    "seasoningsEyebrow": "Small-Batch Spices",
+    "seasoningsHeading": "Use It On Everything®",
+    "seasoningsNote": "Zero anti-caking fillers. Freshly cracked Kenyan peppercorns, sea salt, garlic, and smoked paprika.",
+    "catalogEyebrow": "Approved Counter Catalog",
+    "catalogHeading": "Fresh Cuts & Offers",
+    "searchPlaceholder": "Search nyama choma, ribeye, boerewors, rub...",
+    "basketTitle": "Your Enquiry Basket",
+    "orderButtonLabel": "Save & Send Order",
+    "backToTopLabel": "Back to top"
+  },
   "settings": {
-    "email": "orders@mtaabutchery.example",
+    "email": "hello@mtaabutchery.co.ke",
     "whatsapp": "254700000000",
-    "phone": "+254700000000",
-    "address": "Nairobi, Kenya",
+    "phone": "+254 700 000 000",
+    "address": "Nkaimoronya / Nairobi, Kenya",
     "blogEnabled": false,
+    "commerceEnabled": true,
     "portfolioEnabled": true,
     "socials": {
       "facebook": "",
@@ -45,7 +67,7 @@
     "timezone": "Africa/Nairobi",
     "hours": {
       "mon": {
-        "closed": false,
+        "closed": true,
         "open": "08:00",
         "close": "19:00"
       },
@@ -67,133 +89,670 @@
       "fri": {
         "closed": false,
         "open": "08:00",
-        "close": "20:00"
+        "close": "19:00"
       },
       "sat": {
         "closed": false,
         "open": "08:00",
-        "close": "20:00"
+        "close": "19:00"
       },
       "sun": {
-        "closed": true,
-        "open": "09:00",
-        "close": "16:00"
+        "closed": false,
+        "open": "08:00",
+        "close": "19:00"
       }
     },
-    "closedTickerMessage": "Closed on Sundays — Orders placed today will be queued for our next open day.",
-    "closedOrderMessage": "We are currently closed. Your quote request is saved and our counter team will confirm on the next open day.",
-    "openDays": [
-      "mon",
-      "tue",
-      "wed",
-      "thu",
-      "fri",
-      "sat"
-    ],
-    "closedDays": [
-      "sun"
-    ]
+    "closedTickerMessage": "Closed right now — Orders placed today are saved and queued for our next open day.",
+    "closedOrderMessage": "We are currently closed. Your order request is saved and our counter team will confirm on the next open day."
   },
   "menus": {
     "header": [
       {
-        "id": "m-home",
-        "label": "Home",
-        "href": "#top"
-      },
-      {
-        "id": "m-offers",
-        "label": "Offers",
-        "href": "#offers"
+        "id": "m-calc",
+        "label": "DIY Calculator",
+        "href": "#calculator",
+        "children": []
       },
       {
         "id": "m-cuts",
-        "label": "Cuts",
-        "href": "#products"
+        "label": "Cuts & Bundles",
+        "href": "#bundle",
+        "children": []
       },
       {
-        "id": "m-blog",
-        "label": "Blog",
-        "href": "/blog"
+        "id": "m-spices",
+        "label": "Spices & Rubs",
+        "href": "#seasonings",
+        "children": []
       },
       {
-        "id": "m-cat-lamb",
-        "label": "Lamb",
-        "href": "#cat-lamb"
-      },
-      {
-        "id": "m-cat-fish",
-        "label": "Fish",
-        "href": "#cat-fish"
+        "id": "m-about",
+        "label": "About",
+        "href": "#promises",
+        "children": []
       }
     ],
     "footer": [
       {
-        "id": "f-about",
-        "label": "About",
-        "href": "#about"
+        "id": "f-cuts",
+        "label": "Fresh Cuts",
+        "href": "#categories",
+        "children": []
       },
       {
-        "id": "f-contact",
-        "label": "Contact",
-        "href": "#contact"
+        "id": "f-spices",
+        "label": "Spice Blends",
+        "href": "#seasonings",
+        "children": []
       },
       {
-        "id": "f-blog",
-        "label": "Blog",
-        "href": "/blog"
+        "id": "f-box",
+        "label": "Weekend Boxes",
+        "href": "#bundle",
+        "children": []
+      },
+      {
+        "id": "f-calc",
+        "label": "DIY Calculator",
+        "href": "#calculator",
+        "children": []
       }
     ],
     "spotlight": {
-      "title": "Approved Butcher Cuts",
-      "pitch": "Beef cubes, steak, blade & chicken breasts ready for pickup.",
-      "ctaLabel": "Shop cuts",
-      "ctaHref": "#products",
+      "title": "21-Day Dry-Aged Tomahawk",
+      "pitch": "Pasture-raised Laikipia beef, bone-in for deep charcoal flavour.",
+      "ctaLabel": "Explore Featured Cut",
+      "ctaHref": "#featured",
+      "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
       "mediaId": null
     }
   },
+  "footerConfig": {
+    "columns": [
+      {
+        "title": "Shop",
+        "links": [
+          {
+            "label": "Fresh Cuts",
+            "href": "#categories"
+          },
+          {
+            "label": "Spice Blends",
+            "href": "#seasonings"
+          },
+          {
+            "label": "Weekend Boxes",
+            "href": "#bundle"
+          },
+          {
+            "label": "DIY Calculator",
+            "href": "#calculator"
+          }
+        ]
+      },
+      {
+        "title": "Contact",
+        "links": [
+          {
+            "label": "Working Hours",
+            "href": "#hours"
+          },
+          {
+            "label": "Mtaa Rewards",
+            "href": "#rewards"
+          },
+          {
+            "label": "Our Standards",
+            "href": "#promises"
+          }
+        ]
+      }
+    ],
+    "newsletterTitle": "Butcher's Dispatch Newsletter",
+    "newsletterCopy": "Weekly dry-aged drop alerts and nyama choma tips straight from our counter.",
+    "newsletterPlaceholder": "you@example.com",
+    "copyright": "© 2026 MtaaButchery. All rights reserved.",
+    "rightNote": "Sample prices shown pending live inventory confirmation.",
+    "showWatermark": false
+  },
   "categories": [
     {
-      "id": "cat-beef",
-      "name": "Beef",
-      "slug": "beef",
+      "id": "cat-choma",
+      "name": "Nyama Choma",
+      "slug": "nyama-choma",
+      "tagline": "Tender ribs & charcoal classics",
       "sortOrder": 0,
       "showInNav": true,
-      "archived": false
+      "archived": false,
+      "promoOnly": false,
+      "imageMediaId": null,
+      "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "cat-chicken",
-      "name": "Chicken",
-      "slug": "chicken",
+      "id": "cat-steaks",
+      "name": "Ribeye & Steaks",
+      "slug": "ribeye-steaks",
+      "tagline": "Dry-aged Laikipia reserve cuts",
       "sortOrder": 1,
       "showInNav": true,
-      "archived": false
+      "archived": false,
+      "promoOnly": false,
+      "imageMediaId": null,
+      "imageUrl": "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "cat-treats",
-      "name": "Lamb",
-      "slug": "lamb",
+      "id": "cat-brisket",
+      "name": "Slow-Cook Brisket",
+      "slug": "slow-cook-brisket",
+      "tagline": "Smoker-ready flat & point cuts",
       "sortOrder": 2,
       "showInNav": true,
-      "archived": false
+      "archived": false,
+      "promoOnly": false,
+      "imageMediaId": null,
+      "imageUrl": "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80"
     },
     {
-      "id": "cat-f95a40",
-      "name": "Fish",
-      "slug": "fish",
+      "id": "cat-sausage",
+      "name": "Homemade Sausages",
+      "slug": "homemade-sausages",
+      "tagline": "Coarse boerewors in natural casings",
       "sortOrder": 3,
       "showInNav": true,
-      "archived": false
+      "archived": false,
+      "promoOnly": false,
+      "imageMediaId": null,
+      "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "cat-burgers",
+      "name": "Burgers & Mince",
+      "slug": "burgers-mince",
+      "tagline": "Fresh daily 80/20 chuck blend",
+      "sortOrder": 4,
+      "showInNav": true,
+      "archived": false,
+      "promoOnly": false,
+      "imageMediaId": null,
+      "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "cat-lamb",
+      "name": "Lamb & Mbuzi",
+      "slug": "lamb-mbuzi",
+      "tagline": "Highland racks & heritage goat",
+      "sortOrder": 5,
+      "showInNav": true,
+      "archived": false,
+      "promoOnly": false,
+      "imageMediaId": null,
+      "imageUrl": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "cat-spices",
+      "name": "Spice Blends",
+      "slug": "spices",
+      "tagline": "Small-batch Kenyan shaker rubs",
+      "sortOrder": 6,
+      "showInNav": true,
+      "archived": false,
+      "promoOnly": false,
+      "imageMediaId": null,
+      "imageUrl": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "cat-boards",
+      "name": "Cutlery & Boards",
+      "slug": "cutlery-boards",
+      "tagline": "Solid acacia carving boards",
+      "sortOrder": 7,
+      "showInNav": true,
+      "archived": false,
+      "promoOnly": false,
+      "imageMediaId": null,
+      "imageUrl": "https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "cat-promo-empty",
+      "name": "Seasonal Drops",
+      "slug": "seasonal-drops",
+      "tagline": "Limited campaign bundles",
+      "sortOrder": 8,
+      "showInNav": true,
+      "archived": false,
+      "promoOnly": true,
+      "imageMediaId": null,
+      "imageUrl": ""
     }
   ],
+  "products": [
+    {
+      "id": "cat-choma-ribs",
+      "slug": "mbuzi-choma-ribs",
+      "categoryId": "cat-choma",
+      "name": "Mbuzi Choma Ribs",
+      "description": "Tender pasture-raised goat ribs, trimmed for slow charcoal roasting.",
+      "unit": "per kg",
+      "tag": "Best Seller",
+      "priceMinor": 185000,
+      "offerPriceMinor": null,
+      "onOffer": false,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "",
+      "variantLabel": "",
+      "isAlcoholic": false,
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 0,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    },
+    {
+      "id": "tomahawk-reserve",
+      "slug": "21-day-dry-aged-tomahawk",
+      "categoryId": "cat-steaks",
+      "name": "21-Day Dry-Aged Tomahawk",
+      "description": "1.2kg bone-in Laikipia ribeye steak aged 21 days for deep nutty flavour.",
+      "unit": "1.2kg cut",
+      "tag": "Reserve",
+      "priceMinor": 485000,
+      "offerPriceMinor": null,
+      "onOffer": false,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "tomahawk-21d",
+      "variantLabel": "1.2kg Bone-In",
+      "isAlcoholic": false,
+      "featured": true,
+      "imageUrl": "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1000&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 1,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    },
+    {
+      "id": "tomahawk-reserve-xl",
+      "slug": "21-day-dry-aged-tomahawk-1-6kg",
+      "categoryId": "cat-steaks",
+      "name": "21-Day Dry-Aged Tomahawk",
+      "description": "1.6kg sharing bone-in Laikipia ribeye steak aged 21 days over Himalayan salt.",
+      "unit": "1.6kg cut",
+      "tag": "Reserve",
+      "priceMinor": 615000,
+      "offerPriceMinor": null,
+      "onOffer": false,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "tomahawk-21d",
+      "variantLabel": "1.6kg Sharing",
+      "isAlcoholic": false,
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1000&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 2,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    },
+    {
+      "id": "cat-brisket-whole",
+      "slug": "whole-packer-brisket",
+      "categoryId": "cat-brisket",
+      "name": "Whole Packer Brisket",
+      "description": "Well-marbled beef brisket flat & point ideal for 12-hour low smoke.",
+      "unit": "per kg",
+      "tag": "Smoker Cut",
+      "priceMinor": 320000,
+      "offerPriceMinor": 285000,
+      "onOffer": true,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "",
+      "variantLabel": "",
+      "isAlcoholic": false,
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 3,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    },
+    {
+      "id": "cat-sausage-coil",
+      "slug": "heritage-boerewors-coil",
+      "categoryId": "cat-sausage",
+      "name": "Heritage Boerewors Coil",
+      "description": "Coarse-ground beef & coriander coil stuffed in natural casings.",
+      "unit": "per kg",
+      "tag": "House-Made",
+      "priceMinor": 125000,
+      "offerPriceMinor": null,
+      "onOffer": false,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "",
+      "variantLabel": "",
+      "isAlcoholic": false,
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 4,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    },
+    {
+      "id": "cat-burger-patties",
+      "slug": "wagyu-style-smash-patties",
+      "categoryId": "cat-burgers",
+      "name": "Wagyu-Style Smash Patties",
+      "description": "Four 180g chuck-and-brisket patties ground fresh every morning.",
+      "unit": "pack of 4",
+      "tag": "80/20 Blend",
+      "priceMinor": 140000,
+      "offerPriceMinor": null,
+      "onOffer": false,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "",
+      "variantLabel": "",
+      "isAlcoholic": false,
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 5,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    },
+    {
+      "id": "cat-lamb-rack",
+      "slug": "rack-of-highland-lamb",
+      "categoryId": "cat-lamb",
+      "name": "Rack of Highland Lamb",
+      "description": "Frenched 8-bone rack ready for rosemary garlic crusting.",
+      "unit": "per rack",
+      "tag": "Premium",
+      "priceMinor": 265000,
+      "offerPriceMinor": null,
+      "onOffer": false,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "",
+      "variantLabel": "",
+      "isAlcoholic": false,
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=600&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 6,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    },
+    {
+      "id": "cat-spices-box",
+      "slug": "weekend-choma-box",
+      "categoryId": "cat-spices",
+      "name": "Weekend Choma Box",
+      "description": "3kg mixed heritage cuts paired with 2 full-size shaker rubs.",
+      "unit": "3kg box",
+      "tag": "Save 12%",
+      "priceMinor": 590000,
+      "offerPriceMinor": null,
+      "onOffer": false,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "",
+      "variantLabel": "",
+      "isAlcoholic": false,
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 7,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    },
+    {
+      "id": "cat-boards-acacia",
+      "slug": "32-inch-acacia-choma-board",
+      "categoryId": "cat-boards",
+      "name": "32\" Acacia Choma Board",
+      "description": "Hand-oiled solid acacia carving board with deep juice moat.",
+      "unit": "each",
+      "tag": "Heirloom",
+      "priceMinor": 420000,
+      "offerPriceMinor": null,
+      "onOffer": false,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "",
+      "variantLabel": "",
+      "isAlcoholic": false,
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?auto=format&fit=crop&w=600&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 8,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    },
+    {
+      "id": "rub-choma",
+      "slug": "nyama-choma-rub",
+      "categoryId": "cat-spices",
+      "name": "Nyama Choma Rub",
+      "description": "Cracked coriander, roasted garlic, sea salt & bird’s eye warmth.",
+      "unit": "180g shaker",
+      "tag": "4.9 (142)",
+      "priceMinor": 65000,
+      "offerPriceMinor": null,
+      "onOffer": false,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "choma-rub",
+      "variantLabel": "180g Shaker",
+      "isAlcoholic": false,
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=500&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 9,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    },
+    {
+      "id": "rub-choma-refill",
+      "slug": "nyama-choma-rub-refill",
+      "categoryId": "cat-spices",
+      "name": "Nyama Choma Rub",
+      "description": "Pantry refill pouch of cracked coriander, roasted garlic, sea salt & bird’s eye chilli.",
+      "unit": "400g refill",
+      "tag": "Value Pack",
+      "priceMinor": 115000,
+      "offerPriceMinor": null,
+      "onOffer": false,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "choma-rub",
+      "variantLabel": "400g Refill",
+      "isAlcoholic": false,
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=500&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 10,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    },
+    {
+      "id": "rub-spgb",
+      "slug": "classic-spgb",
+      "categoryId": "cat-spices",
+      "name": "Classic SPG&B",
+      "description": "Balanced salt, coarse pepper, garlic & butter powder for steaks.",
+      "unit": "180g shaker",
+      "tag": "4.8 (98)",
+      "priceMinor": 55000,
+      "offerPriceMinor": null,
+      "onOffer": false,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "",
+      "variantLabel": "",
+      "isAlcoholic": false,
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=500&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 11,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    },
+    {
+      "id": "rub-rift",
+      "slug": "bold-rift-valley-pepper",
+      "categoryId": "cat-spices",
+      "name": "Bold Rift Valley Pepper",
+      "description": "Coarse highland black peppercorn blend built for brisket bark.",
+      "unit": "180g shaker",
+      "tag": "4.9 (76)",
+      "priceMinor": 70000,
+      "offerPriceMinor": null,
+      "onOffer": false,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "",
+      "variantLabel": "",
+      "isAlcoholic": false,
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=500&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 12,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    },
+    {
+      "id": "rub-smoke",
+      "slug": "smokehouse-black",
+      "categoryId": "cat-spices",
+      "name": "Smokehouse Black",
+      "description": "Activated charcoal, smoked paprika & espresso dust.",
+      "unit": "180g shaker",
+      "tag": "5.0 (64)",
+      "priceMinor": 75000,
+      "offerPriceMinor": null,
+      "onOffer": false,
+      "currency": "KES",
+      "stockStatus": "in_stock",
+      "groupKey": "",
+      "variantLabel": "",
+      "isAlcoholic": false,
+      "featured": false,
+      "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=500&q=80",
+      "imageIds": [],
+      "primaryMediaId": null,
+      "sortOrder": 13,
+      "archived": false,
+      "sample": true,
+      "priceStatus": "sample",
+      "sourceRef": "reference-html"
+    }
+  ],
+  "offerPackages": [
+    {
+      "id": "pkg-weekend-choma",
+      "eyebrow": "Butcher's Reserve Flagship",
+      "name": "The 21-Day Dry-Aged Tomahawk & Choma Board",
+      "description": "A show-stopping 1.2kg bone-in ribeye steak carved from grass-fed highland cattle, paired with our solid acacia 32\" Mtaa Carving Board with deep juice channels.",
+      "bullets": [
+        "Rich, nutty marbling developed over 21 days in our climate-controlled locker.",
+        "Hand-trimmed to 2 inches thick — ideal for reverse-sear or open charcoal.",
+        "Delivered chilled at 0–4°C with complimentary Nyama Choma seasoning sample."
+      ],
+      "priceMinor": 485000,
+      "currency": "KES",
+      "ctaLabel": "Add to Basket",
+      "imageMediaId": null,
+      "imageUrl": "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1000&q=80",
+      "alt": "21-Day Dry-Aged Tomahawk and Carving Board",
+      "startsAt": null,
+      "endsAt": null,
+      "active": true,
+      "sortOrder": 0,
+      "sample": true
+    }
+  ],
+  "offers": [
+    {
+      "id": "off-brisket-weekend",
+      "title": "Weekend Smoker Brisket Special",
+      "description": "Save KES 350/kg on Whole Packer Brisket when ordering for your weekend cook.",
+      "discountType": "fixed",
+      "discountValueMinor": 35000,
+      "targetType": "product",
+      "targetId": "cat-brisket-whole",
+      "startsAt": null,
+      "endsAt": null,
+      "active": true,
+      "sortOrder": 0
+    }
+  ],
+  "branches": [
+    {
+      "id": "br-nairobi-hq",
+      "name": "Nairobi Flagship Counter (Nkaimoronya)",
+      "address": "Nkaimoronya / Nairobi, Kenya",
+      "phone": "+254700000000",
+      "lat": -1.3917,
+      "lng": 36.7586,
+      "radiusKm": 25,
+      "active": true,
+      "sortOrder": 0
+    }
+  ],
+  "holidays": [],
   "users": [
     {
       "id": "usr-owner",
-      "email": "owner@mtaabutchery.com",
+      "email": "owner@mtaabutchery.co.ke",
       "role": "owner",
       "status": "active"
     }
   ],
+  "invites": [],
   "pages": [
     {
       "id": "pg-home",
@@ -201,46 +760,65 @@
       "title": "Home",
       "status": "published",
       "archived": false,
-      "metaTitle": "MtaaButchery — Craft Cuts",
-      "metaDescription": "Fresh beef and chicken cuts.",
+      "metaTitle": "MtaaButchery — Craft Kenyan Butchery & Spice Shop",
+      "metaDescription": "Grass-fed Kenyan beef, dry-aged steaks, nyama choma cuts, heritage lamb & mbuzi, and signature spice blends. Cold-chain Nairobi delivery.",
       "noindex": false,
       "sections": [
         {
           "id": "sec-hero",
           "type": "hero",
           "visible": true,
-          "heading": "Elevate the meat experience.",
-          "body": "Butcher-selected cuts from approved catalog pricing.",
+          "eyebrow": "Grass-Fed Kenyan Heritage Butchery",
+          "heading": "Elevate Your Meat Experience.",
+          "body": "Pasture-raised Laikipia beef, dry-aged steaks, prime nyama choma cuts, heritage lamb & mbuzi, and small-batch Kenyan spice blends — cut to order and delivered chilled across Nairobi.",
+          "ctaLabel": "Shop Fresh Cuts",
+          "ctaHref": "#categories",
+          "mediaPosition": "background",
+          "imageUrl": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1800&q=85",
           "imageMediaId": null,
-          "alt": ""
+          "alt": "Freshly grilled prime steak over glowing embers"
         }
       ]
     }
   ],
   "posts": [
     {
-      "id": "post-1",
+      "id": "post-trimming-sear",
       "slug": "trimming-for-sear",
       "title": "How to Dry-Pat & Sear Counter Steaks",
       "status": "published",
       "archived": false,
       "publishAt": "2026-01-01T00:00:00.000Z",
+      "excerpt": "Pat steaks bone dry, salt 45 minutes ahead, and let your charcoal settle into glowing white embers.",
       "category": "Guides",
       "tags": [
         "steak",
-        "sear"
+        "sear",
+        "choma"
       ],
       "author": "Mtaa Counter",
       "featured": true,
       "heroMediaId": null,
       "heroAlt": "",
       "noindex": false,
+      "sample": true,
       "oldSlugs": [],
       "blocks": [
         {
           "id": "b-1",
           "type": "paragraph",
-          "text": "Pat steaks dry and read **our counter notes** at [Shop Cuts](#products)."
+          "text": "Moisture is the enemy of a good crust. Always pat your steak dry and read **our counter notes** before firing the jiko."
+        },
+        {
+          "id": "b-2",
+          "type": "heading",
+          "level": 2,
+          "text": "Timing your salt"
+        },
+        {
+          "id": "b-3",
+          "type": "paragraph",
+          "text": "Salt draws moisture up in the first ten minutes, then reabsorbs into the fibres. Season **45 minutes prior** for a deep, even sear."
         }
       ]
     }
@@ -248,38 +826,7 @@
   "redirects": [],
   "media": [],
   "leads": [],
-  "products": [
-    {
-      "id": "cut-tomahawk",
-      "name": "21-Day Dry-Aged Tomahawk",
-      "priceMinor": 420000,
-      "currency": "KES",
-      "unit": "per kg",
-      "sample": true
-    },
-    {
-      "id": "rub-spgb",
-      "name": "SPG&B All-Purpose Rub",
-      "priceMinor": 85000,
-      "currency": "KES",
-      "unit": "10 oz shaker",
-      "sample": true
-    },
-    {
-      "id": "rub-original",
-      "name": "Mtaa Blend Original",
-      "priceMinor": 75000,
-      "currency": "KES",
-      "unit": "6 oz shaker",
-      "sample": true
-    },
-    {
-      "id": "rub-bold",
-      "name": "Mtaa Bold Blend",
-      "priceMinor": 75000,
-      "currency": "KES",
-      "unit": "6 oz shaker",
-      "sample": true
-    }
-  ]
+  "newsletter": [],
+  "activityLog": [],
+  "sectionTemplates": []
 }

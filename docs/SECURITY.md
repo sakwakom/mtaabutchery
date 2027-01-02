@@ -16,7 +16,7 @@
    - Accepts only JPG and PNG verified by magic bytes (size capped at 5 MB).
    - Strips EXIF/APP/COM metadata before saving and computes SHA-256 + image `width`/`height` dimensions.
    - Media in use across products, categories, pages, posts, branding, or spotlight returns `409` on delete.
-5. **Rendering & Injection Safety (`lib/render.js`, `public/index.html`, `public/admin.html`):**
+5. **Rendering & Injection Safety (`lib/render.js`, `public/index.html`, `views/admin.html`):**
    - HTML escaping (`esc()`), URL allowlist (`safeUrl()`), and JSON-LD `<` escaping (`\u003c`).
    - CSP `frame-ancestors 'self'` in `vercel.json` and zero `alert()`/`confirm()`/`prompt()`/`window.open()`.
 6. **Commerce Integrity (`api/leads.js`, `lib/rules.js`):**

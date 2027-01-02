@@ -1,7 +1,7 @@
 # MtaaButchery — Agent & Maintenance Guide
 
 - **Runtime**: Node.js `>=20` ES modules (`"type": "module"`), single HTTP entry point `server.js` binding `0.0.0.0:${PORT:-3000}`.
-- **Admin URL**: `/bone` (`public/admin.html`), never linked on the public storefront, `robots.txt`, or `sitemap.xml`. `/admin` and `/admin/*` return custom `404`.
+- **Admin URL**: `/bone` (`views/admin.html`), never linked on the public storefront, `robots.txt`, or `sitemap.xml`. `/admin`, `/admin/*`, and `/admin.html` return custom `404`.
 - **Shared Theme & Chrome**: `public/styles.css` defines Editorial Warm semantic tokens (`--bg`, `--surface`, `--surface-alt`, `--text`, `--muted`, `--primary`, `--primary-ink`, `--accent`, `--line`, `--ring`) shared by storefront, `/bone`, `/blog`, `/p/:slug`, and `404`.
 - **Data & Persistence**:
   - Uses PostgreSQL via `pg` when `DATABASE_URL` is configured (`readStoreAsync`/`writeStoreAsync` in `lib/store.js`).
@@ -26,5 +26,5 @@
 - **Verification**:
   - Run `npm run check` / `npm run lint` to syntax-check server/lib/handlers/scripts and scan secrets/dialogs.
   - Run `npm test` (`node --test tests/properties.test.mjs`) for DB-free unit, template, and property checks.
-  - Always syntax-check extracted `<script>` blocks in `public/index.html` and `public/admin.html` after editing.
+  - Always syntax-check extracted `<script>` blocks in `public/index.html` and `views/admin.html` after editing.
   - Append new bug root causes and rules to `docs/lessons.md` (append-only).

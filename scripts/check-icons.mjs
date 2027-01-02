@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const FILES = ['public/index.html', 'public/admin.html'];
+const FILES = ['public/index.html', 'views/admin.html'];
 const FORBIDDEN_CALLS = [
   { name: 'window.alert / alert()', re: /\b(?:window\.)?alert\s*\(/ },
   { name: 'window.confirm / confirm()', re: /\b(?:window\.)?confirm\s*\(/ },

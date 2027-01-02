@@ -2,7 +2,7 @@
   "version": 2,
   "functions": {
     "api/index.js": {
-      "includeFiles": "public/{index,admin}.html",
+      "includeFiles": "views/**",
       "maxDuration": 15
     }
   },
