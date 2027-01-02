@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getScheduleStatus, isBusinessClosedNow, normalize, computeOverviewAnalytics } from '../lib/store.js';
 import { stripChannelBinding } from '../lib/pg.js';
+import { resolveRequestPath } from '../lib/router.js';
 import {
   THEME_PRESETS,
   validateTheme,
@@ -469,4 +470,13 @@ test('render: variant pills, 18+ badge, CMS page, and 404 render cleanly', () =>
 
   const cmsHtml = renderCmsPageHtml({ title: 'About Us', slug: 'about', sections: [{ type: 'hero', heading: 'Our Craft', body: 'Pasture raised.' }] }, data, 'https://mtaabutchery.vercel.app');
   assert.ok(cmsHtml.includes('Our Craft'));
+});
+
+test('router: resolveRequestPath recovers original route across Vercel rewrites', () => {
+  assert.equal(resolveRequestPath({ url: '/api/index?__path=/bone', headers: { host: 'x.vercel.app' } }), '/bone');
+  assert.equal(resolveRequestPath({ url: '/api/index?__path=/api/index&__path=/bone', headers: { host: 'x.vercel.app' } }), '/bone');
+  assert.equal(resolveRequestPath({ url: '/api/index', query: { __path: '/products/21-day-dry-aged-tomahawk/' }, headers: { host: 'x.vercel.app' } }), '/products/21-day-dry-aged-tomahawk');
+  assert.equal(resolveRequestPath({ url: '/api/index', headers: { host: 'x.vercel.app', 'x-vercel-original-url': '/readyz?foo=1' } }), '/readyz');
+  assert.equal(resolveRequestPath({ url: '/api/index', headers: { host: 'x.vercel.app', 'x-matched-path': '/item/tomahawk-reserve' } }), '/item/tomahawk-reserve');
+  assert.equal(resolveRequestPath({ url: '/api/site', headers: { host: 'x.vercel.app' } }), '/api/site');
 });
