@@ -1,18 +1,21 @@
 import { readStoreAsync, writeStoreAsync } from '../../lib/store.js';
-import { verifySessionCookie, isSameOrigin } from '../../lib/security.js';
+import { verifySessionCookie, isSameOrigin, allowed } from '../../lib/security.js';
 import { findMediaUsage, deleteMediaBytesAsync } from '../../lib/media.js';
+import { nonNilArray } from '../../lib/domain.js';
 
 export default async function handler(req, res) {
   const session = verifySessionCookie(req);
   if (!session) return res.status(401).json({ error: 'Unauthorized. Please sign in again.' });
+  const role = session.role || 'owner';
   const store = await readStoreAsync();
   if (!store.ok) return res.status(503).json({ error: store.error });
-  store.data.media = Array.isArray(store.data.media) ? store.data.media : [];
+  store.data.media = nonNilArray(store.data.media);
 
   if (req.method === 'GET') {
+    if (!allowed(role, 'content:read')) return res.status(403).json({ error: 'Insufficient permissions.' });
     return res.status(200).json({
       media: store.data.media.map((m) => {
-        const usedIn = findMediaUsage(store.data, m.id);
+        const usedIn = nonNilArray(findMediaUsage(store.data, m.id));
         return { ...m, inUse: usedIn.length > 0, usedIn };
       })
     });
@@ -20,6 +23,7 @@ export default async function handler(req, res) {
 
   if (req.method === 'DELETE') {
     if (!isSameOrigin(req)) return res.status(403).json({ error: 'Blocked by CSRF origin check.' });
+    if (!allowed(role, 'media:delete')) return res.status(403).json({ error: 'Insufficient permissions.' });
     const bulkUnused = Boolean(req.body?.bulkUnused);
     if (bulkUnused) {
       const kept = [];

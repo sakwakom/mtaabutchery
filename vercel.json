@@ -2,7 +2,7 @@
   "version": 2,
   "functions": {
     "api/index.js": {
-      "includeFiles": "public/admin.html",
+      "includeFiles": "public/{index,admin}.html",
       "maxDuration": 15
     }
   },
@@ -32,6 +32,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/", "destination": "/api/index?__path=/" },
     { "source": "/healthz", "destination": "/api/index?__path=/healthz" },
     { "source": "/readyz", "destination": "/api/index?__path=/readyz" },
     { "source": "/sitemap.xml", "destination": "/api/index?__path=/sitemap.xml" },
@@ -40,6 +41,7 @@
     { "source": "/admin.html", "destination": "/api/index?__path=/admin" },
     { "source": "/admin/(.*)", "destination": "/api/index?__path=/admin/$1" },
     { "source": "/products/(.*)", "destination": "/api/index?__path=/products/$1" },
+    { "source": "/item/(.*)", "destination": "/api/index?__path=/item/$1" },
     { "source": "/p/(.*)", "destination": "/api/index?__path=/p/$1" },
     { "source": "/blog", "destination": "/api/index?__path=/blog" },
     { "source": "/blog/(.*)", "destination": "/api/index?__path=/blog/$1" },

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getScheduleStatus, isBusinessClosedNow, normalize } from '../lib/store.js';
+import { getScheduleStatus, isBusinessClosedNow, normalize, computeOverviewAnalytics } from '../lib/store.js';
+import { stripChannelBinding } from '../lib/pg.js';
 import {
   THEME_PRESETS,
   validateTheme,
@@ -20,7 +21,20 @@ import {
   safeUrl,
   slugify,
   isPostPublic,
-  readingTimeMinutes
+  readingTimeMinutes,
+  nonNilArray,
+  normalizePhone,
+  normalizeCustomerKey,
+  isSocialKey,
+  socialShort,
+  heroSplit,
+  shortRange,
+  isHolidayClosedNow,
+  isOfferActiveNow,
+  isCategoryVisible,
+  groupProductVariants,
+  fuzzyScore,
+  checkBranchDelivery
 } from '../lib/domain.js';
 import {
   hashPassword,
@@ -28,12 +42,16 @@ import {
   safeEqual,
   createSessionToken,
   verifySessionCookie,
-  revokeSessionCookie
+  revokeSessionCookie,
+  allowed
 } from '../lib/security.js';
 import {
   renderProductPageHtml,
   renderBlogPostHtml,
-  render500Page
+  render500Page,
+  render404Page,
+  renderCmsPageHtml,
+  injectHomeMetaHtml
 } from '../lib/render.js';
 
 // Bug 1: Unbraced arrow body / malformed input should never throw or corrupt state.
@@ -273,4 +291,182 @@ test('render: product, blog, and 500 renderers escape untrusted HTML and JSON-LD
 
   const errHtml = render500Page(data.theme, 'MtaaButchery');
   assert.ok(errHtml.includes('Temporarily unable to load this page.'));
+});
+
+// Regression 16: Full OpenGraph & Twitter card tags with absolute URLs and 1200x630 fallback.
+test('seo: homepage, product, and blog emit complete absolute OG and Twitter share cards', () => {
+  const siteUrl = 'https://mtaabutchery.vercel.app';
+  const data = normalize({
+    branding: { siteName: 'MtaaButchery', tagline: 'Craft Kenyan Cuts', offer: 'Dry-aged Laikipia beef and spice blends.' },
+    settings: { blogEnabled: true, commerceEnabled: true },
+    categories: [{ id: 'cat-beef', name: 'Beef', slug: 'beef' }],
+    products: [{ id: 'p1', slug: 'ribeye-steak', categoryId: 'cat-beef', name: 'Ribeye Steak', description: 'Grass-fed cut', priceMinor: 185000, currency: 'KES' }],
+    posts: [{ id: 'pt1', slug: 'dry-aging-guide', status: 'published', title: 'Dry-Aging Guide', category: 'Guides', excerpt: 'How we age beef.', publishAt: '2026-12-01T00:00:00.000Z', blocks: [] }]
+  });
+
+  const homeHtml = injectHomeMetaHtml('<html><head><!-- OG_START --><title>old</title><!-- OG_END --></head></html>', data, siteUrl);
+  assert.ok(homeHtml.includes(`property="og:url" content="${siteUrl}/"`));
+  assert.ok(homeHtml.includes(`property="og:image" content="${siteUrl}/og-default.jpg"`));
+  assert.ok(homeHtml.includes(`property="og:image:secure_url" content="${siteUrl}/og-default.jpg"`));
+  assert.ok(homeHtml.includes('property="og:image:width" content="1200"'));
+  assert.ok(homeHtml.includes('property="og:image:height" content="630"'));
+  assert.ok(homeHtml.includes('name="twitter:card" content="summary_large_image"'));
+  assert.ok(homeHtml.includes(`name="twitter:image" content="${siteUrl}/og-default.jpg"`));
+
+  const prodHtml = renderProductPageHtml(data.products[0], data, siteUrl);
+  assert.ok(prodHtml.includes('property="og:type" content="product"'));
+  assert.ok(prodHtml.includes(`property="og:image" content="${siteUrl}/og-default.jpg"`));
+  assert.ok(prodHtml.includes('property="product:price:amount" content="1850.00"'));
+  assert.ok(prodHtml.includes('property="product:price:currency" content="KES"'));
+
+  const postHtml = renderBlogPostHtml(data.posts[0], data.posts, data, siteUrl);
+  assert.ok(postHtml.includes('property="og:type" content="article"'));
+  assert.ok(postHtml.includes('property="article:published_time" content="2026-12-01T00:00:00.000Z"'));
+  assert.ok(postHtml.includes(`property="og:image" content="${siteUrl}/og-default.jpg"`));
+});
+
+// Rule #1: Safe social key helpers never crash on short keys.
+test('rule1: isSocialKey and socialShort handle short keys safely', () => {
+  assert.equal(isSocialKey('blog'), false);
+  assert.equal(isSocialKey('logo'), false);
+  assert.equal(isSocialKey(''), false);
+  assert.equal(isSocialKey('social_'), false);
+  assert.equal(isSocialKey('social_ig'), true);
+  assert.equal(isSocialKey('social_youtube'), true);
+  assert.equal(socialShort('social_ig'), 'IG');
+  assert.equal(socialShort('social_youtube'), 'YT');
+  assert.equal(socialShort('blog'), '');
+  assert.equal(socialShort('x'), '');
+});
+
+// Rule #6: Phone normalization on write and wa.me/ output.
+test('rule6: normalizePhone converts local KE numbers to international digits-only format', () => {
+  assert.equal(normalizePhone('0712 345 678'), '254712345678');
+  assert.equal(normalizePhone('+254 712-345-678'), '254712345678');
+  assert.equal(normalizePhone('00254712345678'), '254712345678');
+  assert.equal(normalizePhone('712345678'), '254712345678');
+  assert.equal(normalizePhone('customer@example.com'), '');
+  assert.equal(normalizeCustomerKey('0712 345 678'), '254712345678');
+  assert.equal(normalizeCustomerKey('USER@Example.com'), 'user@example.com');
+});
+
+// Neon Postgres helper: stripChannelBinding removes channel_binding param cleanly.
+test('pg: stripChannelBinding strips channel_binding without mangling other params', () => {
+  const neon = 'postgresql://ep-cool.neon.tech/neondb?sslmode=require&channel_binding=require';
+  assert.equal(stripChannelBinding(neon), 'postgresql://ep-cool.neon.tech/neondb?sslmode=require');
+  const plain = 'postgresql://localhost:5432/mtaa?sslmode=require';
+  assert.equal(stripChannelBinding(plain), plain);
+  assert.equal(stripChannelBinding(''), '');
+});
+
+// RBAC matrix: owner > manager > editor > viewer > public.
+test('security: allowed RBAC matrix enforces strict least privilege', () => {
+  assert.equal(allowed('owner', 'users:manage'), true);
+  assert.equal(allowed('owner', 'media:delete'), true);
+  assert.equal(allowed('manager', 'content:write'), true);
+  assert.equal(allowed('manager', 'offers:write'), true);
+  assert.equal(allowed('manager', 'users:manage'), false);
+  assert.equal(allowed('editor', 'content:write'), true);
+  assert.equal(allowed('editor', 'media:delete'), false);
+  assert.equal(allowed('viewer', 'content:read'), true);
+  assert.equal(allowed('viewer', 'content:write'), false);
+  assert.equal(allowed('public', 'content:read'), false);
+});
+
+// Rule #9: shortRange restricts Range trimming to video MIME types only.
+test('rule9: shortRange ignores images and parses valid video byte ranges', () => {
+  assert.equal(shortRange('bytes=0-100', 5000, 'image/jpeg'), null);
+  assert.equal(shortRange('bytes=0-100', 5000, 'image/png'), null);
+  assert.deepEqual(shortRange('bytes=0-99', 5000, 'video/mp4'), { start: 0, end: 99, length: 100 });
+  assert.deepEqual(shortRange('bytes=0-', 5000, 'video/webm'), { start: 0, end: 4999, length: 5000 });
+  assert.equal(shortRange('bytes=6000-7000', 5000, 'video/mp4'), null);
+});
+
+// Rule #2, #3, #7: nonNilArray, promoOnly auto-hide, variant grouping, heroSplit.
+test('rules2_3_7: nonNilArray, promoOnly category hiding, variant families, and heroSplit', () => {
+  assert.deepEqual(nonNilArray(null), []);
+  assert.deepEqual(nonNilArray(undefined), []);
+  assert.deepEqual(heroSplit('Elevate Your Meat Experience.'), {
+    lead: 'Elevate Your',
+    rest: 'Meat Experience.'
+  });
+
+  const now = Date.parse('2027-01-02T10:00:00.000Z');
+  const activeOffer = { active: true, startsAt: '2027-01-01T00:00:00Z', endsAt: '2027-01-10T00:00:00Z' };
+  const expiredOffer = { active: true, startsAt: '2026-01-01T00:00:00Z', endsAt: '2026-02-01T00:00:00Z' };
+  assert.equal(isOfferActiveNow(activeOffer, now), true);
+  assert.equal(isOfferActiveNow(expiredOffer, now), false);
+
+  const prods = [
+    { id: 't1', categoryId: 'cat-steaks', groupKey: 'tomahawk', variantLabel: '1.2kg', name: 'Tomahawk', priceMinor: 280000 },
+    { id: 't2', categoryId: 'cat-steaks', groupKey: 'tomahawk', variantLabel: '1.6kg', name: 'Tomahawk', priceMinor: 360000 },
+    { id: 't3', categoryId: 'cat-choma', groupKey: 'tomahawk', variantLabel: 'Box', name: 'Tomahawk Box', priceMinor: 400000 },
+    { id: 'r1', categoryId: 'cat-steaks', groupKey: null, name: 'Ribeye', priceMinor: 185000 }
+  ];
+  assert.equal(isCategoryVisible({ id: 'cat-promo', promoOnly: true, archived: false }, prods, now), false);
+  assert.equal(isCategoryVisible({ id: 'cat-steaks', promoOnly: true, archived: false }, prods, now), true);
+  assert.equal(isCategoryVisible({ id: 'cat-regular', promoOnly: false, archived: false }, prods, now), true);
+
+  const groups = groupProductVariants(prods);
+  assert.equal(groups.length, 3);
+  const steakFam = groups.find((g) => g.groupKey === 'tomahawk' && g.categoryId === 'cat-steaks');
+  assert.ok(steakFam && steakFam.variants.length === 2);
+});
+
+// v2.9 helpers: fuzzyScore, holidays, branch delivery pin check, analytics.
+test('v29: fuzzyScore, holiday closures, branch delivery check, and overview analytics', () => {
+  const sampleItem = { name: 'Ribeye Steak', description: 'Grass-fed Laikipia cut', tag: 'Dry-Aged' };
+  assert.ok(fuzzyScore(sampleItem, 'rib', 'beef') > 0);
+  assert.ok(fuzzyScore(sampleItem, 'rybey', 'beef') > 0 || fuzzyScore(sampleItem, 'ribey', 'beef') > 0);
+  assert.equal(fuzzyScore(sampleItem, 'zzzzqqq', 'beef'), 0);
+
+  const hol = [{ date: '2027-01-01', name: 'New Year' }];
+  assert.equal(isHolidayClosedNow(hol, { timezone: 'Africa/Nairobi' }, new Date('2027-01-01T09:00:00Z')).holiday?.name, 'New Year');
+  assert.equal(isHolidayClosedNow(hol, { timezone: 'Africa/Nairobi' }, new Date('2027-01-02T09:00:00Z')).isHolidayClosed, false);
+
+  const noCoords = checkBranchDelivery({ id: 'b1', name: 'NoPin' }, { lat: -1.29, lng: 36.82 });
+  assert.equal(noCoords.allowed, false);
+  const hq = { id: 'br-hq', name: 'Westlands HQ', lat: -1.2647, lng: 36.8049, radiusKm: 15 };
+  assert.equal(checkBranchDelivery(hq, { lat: -1.28, lng: 36.82 }).allowed, true);
+  assert.equal(checkBranchDelivery(hq, { lat: -4.04, lng: 39.66 }).allowed, false); // Mombasa ~440km away
+
+  const data = normalize({
+    categories: [{ id: 'cat-steaks', name: 'Steaks' }],
+    products: [{ id: 'p1', categoryId: 'cat-steaks', name: 'Ribeye' }],
+    leads: [
+      { id: 'l1', name: 'Amina', contact: '0712345678', totalMinor: 250000, createdAt: '2027-01-02T08:00:00Z', basket: [{ id: 'p1', name: 'Ribeye', qty: 2 }] },
+      { id: 'l2', name: 'Amina', contact: '+254712345678', totalMinor: 150000, createdAt: '2027-01-01T08:00:00Z', basket: [{ id: 'p1', name: 'Ribeye', qty: 1 }] }
+    ]
+  });
+  const an = computeOverviewAnalytics(data, Date.parse('2027-01-02T12:00:00Z'));
+  assert.equal(an.totalOrders, 2);
+  assert.equal(an.totalValueMinor, 400000);
+  assert.equal(an.customers.length, 1);
+  assert.equal(an.customers[0].orders, 2);
+  assert.equal(an.topItems[0].qty, 3);
+  assert.equal(an.last7Days.length, 7);
+});
+
+// Template SSR smoke test for variant pills, 18+ badge, CMS page, and 404.
+test('render: variant pills, 18+ badge, CMS page, and 404 render cleanly', () => {
+  const data = normalize({
+    branding: { siteName: 'MtaaButchery' },
+    settings: { whatsapp: '0712345678', commerceEnabled: true },
+    categories: [{ id: 'cat-steaks', name: 'Steaks', slug: 'steaks' }],
+    products: [
+      { id: 't1', slug: 'tomahawk-12', categoryId: 'cat-steaks', groupKey: 'tomahawk', variantLabel: '1.2kg', name: 'Tomahawk', priceMinor: 280000, currency: 'KES', isAlcoholic: true },
+      { id: 't2', slug: 'tomahawk-16', categoryId: 'cat-steaks', groupKey: 'tomahawk', variantLabel: '1.6kg', name: 'Tomahawk', priceMinor: 360000, currency: 'KES' }
+    ]
+  });
+  const prodHtml = renderProductPageHtml(data.products[0], data, 'https://mtaabutchery.vercel.app');
+  assert.ok(prodHtml.includes('18+'));
+  assert.ok(prodHtml.includes('1.6kg'));
+  assert.ok(prodHtml.includes('https://wa.me/254712345678'));
+  assert.ok(prodHtml.includes('Back to top ↑'));
+
+  const notFound = render404Page(data.theme, 'MtaaButchery', false);
+  assert.ok(notFound.includes('Page Not Found'));
+
+  const cmsHtml = renderCmsPageHtml({ title: 'About Us', slug: 'about', sections: [{ type: 'hero', heading: 'Our Craft', body: 'Pasture raised.' }] }, data, 'https://mtaabutchery.vercel.app');
+  assert.ok(cmsHtml.includes('Our Craft'));
 });

@@ -10,7 +10,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "npm run check",
-    "check": "node --check server.js api/index.js lib/router.js lib/domain.js lib/pg.js lib/store.js lib/rules.js lib/security.js lib/media.js lib/render.js handlers/healthz.js handlers/readyz.js handlers/site.js handlers/sitemap.js handlers/login.js handlers/logout.js handlers/leads.js handlers/newsletter.js handlers/media/key.js handlers/admin/content.js handlers/admin/section.js handlers/admin/upload.js handlers/admin/media.js handlers/admin/activity.js handlers/admin/flags.js handlers/admin/profile.js handlers/admin/preview.js scripts/strip-legacy-exif.mjs scripts/secret-scan.mjs scripts/check-icons.mjs",
+    "check": "node --check server.js api/index.js lib/router.js lib/domain.js lib/pg.js lib/store.js lib/rules.js lib/security.js lib/media.js lib/render.js handlers/healthz.js handlers/readyz.js handlers/site.js handlers/search.js handlers/sitemap.js handlers/login.js handlers/logout.js handlers/leads.js handlers/newsletter.js handlers/media/key.js handlers/admin/content.js handlers/admin/section.js handlers/admin/upload.js handlers/admin/media.js handlers/admin/activity.js handlers/admin/flags.js handlers/admin/profile.js handlers/admin/preview.js scripts/strip-legacy-exif.mjs scripts/secret-scan.mjs scripts/check-icons.mjs scripts/backup-pg.mjs scripts/restore-pg.mjs",
     "lint": "npm run check && node scripts/secret-scan.mjs && node scripts/check-icons.mjs",
     "test": "node --test tests/properties.test.mjs"
   },

@@ -208,6 +208,7 @@
         profile: null,
         data: null,
         counts: {},
+        analytics: null,
         flags: { blogEnabled: false, commerceEnabled: true, portfolioEnabled: true },
         storage: { mode: 'memory', pgConfigured: false },
         rules: { presets: [], fonts: [], fields: [] },
@@ -217,6 +218,7 @@
         showArchivedPages: false,
         showArchivedCatalog: false,
         leadFilter: 'all',
+        leadView: 'orders',
         leadQuery: '',
         prodCategoryFilter: 'all',
         prodOfferFilter: 'all',
@@ -242,7 +244,7 @@
           items: [
             { id: 'categories', label: 'Categories', badgeKey: 'categories' },
             { id: 'products', label: 'Inventory', badgeKey: 'products' },
-            { id: 'packages', label: 'Offer Packages', badgeKey: 'offerPackages' }
+            { id: 'packages', label: 'Offers & Packages', badgeKey: 'offerPackages' }
           ]
         },
         {
@@ -250,6 +252,7 @@
           label: 'Content & Site',
           items: [
             { id: 'pages', label: 'Pages & Templates', badgeKey: 'pages' },
+            { id: 'wording', label: 'Site Wording' },
             { id: 'blog', label: 'Blog & Journal', badgeKey: 'posts', flag: 'blogEnabled' },
             { id: 'media', label: 'Media Library', badgeKey: 'media' },
             { id: 'menus', label: 'Menus & Spotlights' },
@@ -262,6 +265,7 @@
           items: [
             { id: 'branding', label: 'Branding' },
             { id: 'schedule', label: 'Hours & Schedule' },
+            { id: 'branches', label: 'Branches & Holidays', badgeKey: 'branches' },
             { id: 'appearance', label: 'Theme Studio' },
             { id: 'users', label: 'Users & Invites' },
             { id: 'settings', label: 'Settings' }
@@ -530,6 +534,7 @@
         if (refreshed.ok && refreshed.data && refreshed.data.data) {
           state.data = refreshed.data.data;
           state.counts = refreshed.data.counts || {};
+          state.analytics = refreshed.data.analytics || state.analytics;
           state.flags = refreshed.data.flags || state.flags;
           state.storage = refreshed.data.storage || state.storage;
         } else if (res.data.data) {
@@ -851,6 +856,7 @@
         state.data = payload.data;
         state.profile = payload.profile || { email: 'owner', role: 'owner' };
         state.counts = payload.counts || {};
+        state.analytics = payload.analytics || null;
         state.flags = payload.flags || { blogEnabled: false, commerceEnabled: true, portfolioEnabled: true };
         state.storage = payload.storage || { mode: 'memory', pgConfigured: false };
         state.rules = payload.rules || { presets: [], fonts: [], fields: [] };
@@ -859,9 +865,16 @@
         $('sessionBanner').hidden = true;
         $('authGate').hidden = true;
         $('studioApp').hidden = false;
+        // Rule #8: Use URLSearchParams (never regex) for active sidebar state
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('msg')) {
+          urlParams.delete('msg');
+          const cleanQs = urlParams.toString();
+          history.replaceState(null, '', window.location.pathname + (cleanQs ? '?' + cleanQs : ''));
+        }
+        const initialTab = urlParams.get('tab') || state.activeTab || 'overview';
         applyStudioFavicon();
-        renderSidebar();
-        setActiveTab(state.activeTab || 'overview');
+        setActiveTab(initialTab);
       }
 
       $('pwToggleBtn').addEventListener('click', () => {
@@ -1010,7 +1023,20 @@
 
       function setActiveTab(tabId) {
         if (tabId === 'blog' && !state.flags.blogEnabled) tabId = 'overview';
+        const validTabs = new Set(['overview', 'leads', 'newsletter', 'categories', 'products', 'packages', 'pages', 'wording', 'blog', 'media', 'menus', 'footer', 'branding', 'schedule', 'branches', 'appearance', 'users', 'settings']);
+        if (!validTabs.has(tabId)) tabId = 'overview';
         state.activeTab = tabId;
+        // Keep the active group open without collapsing other open groups (Rule #8)
+        for (const grp of NAV_GROUPS) {
+          if (grp.items.some((it) => it.id === tabId)) {
+            state.collapsedGroups[grp.id] = false;
+          }
+        }
+        const params = new URLSearchParams(window.location.search);
+        params.delete('msg');
+        params.set('tab', tabId);
+        history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
+
         renderSidebar();
         $('panelActions').innerHTML = '';
         const renderers = {
@@ -1021,12 +1047,14 @@
           products: renderProducts,
           packages: renderPackages,
           pages: renderPages,
+          wording: renderWording,
           blog: renderBlog,
           media: renderMedia,
           menus: renderMenus,
           footer: renderFooterConfig,
           branding: renderBranding,
           schedule: renderSchedule,
+          branches: renderBranches,
           appearance: renderAppearance,
           users: renderUsers,
           settings: renderSettings
@@ -1057,6 +1085,31 @@
           ? `<div class="notice-box notice-error"><strong>Persistence notice:</strong> <code>DATABASE_URL</code> is not configured. Changes are running in <strong>${esc(state.storage.mode)}</strong> mode and will reset on server restart if in-memory. Connect PostgreSQL before production launch.</div>`
           : `<div class="notice-box notice-success"><strong>PostgreSQL connected:</strong> Data is persisted transactionally in your database.</div>`;
 
+        const an = state.analytics || {};
+        const last7 = Array.isArray(an.last7Days) ? an.last7Days : [];
+        const maxDayCount = Math.max(1, ...last7.map((d) => Number(d.orders || 0)));
+        const barW = last7.length ? Math.floor(320 / last7.length) - 10 : 32;
+        const barsSvg = last7.length
+          ? `<svg class="bar-chart-svg" viewBox="0 0 360 190" role="img" aria-label="Last 7 days order activity">
+              ${last7.map((d, i) => {
+                const cnt = Number(d.orders || 0);
+                const h = Math.max(cnt > 0 ? 12 : 3, Math.round((cnt / maxDayCount) * 126));
+                const x = 20 + i * (barW + 10);
+                const y = 148 - h;
+                return `<g>
+                  <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${cnt > 0 ? '#C2410C' : '#E5DED3'}" />
+                  <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="11" font-family="monospace" fill="#1C1917">${cnt}</text>
+                  <text x="${x + barW / 2}" y="170" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#574F45">${esc(String(d.date || '').slice(5))}</text>
+                </g>`;
+              }).join('')}
+            </svg>`
+          : `<p class="field-hint" style="margin:0">No order activity yet.</p>`;
+
+        const catShare = Array.isArray(an.categoryShare) ? an.categoryShare : [];
+        const totalCatItems = Math.max(1, catShare.reduce((s, c) => s + Number(c.count || 0), 0));
+        const topItems = Array.isArray(an.topItems) ? an.topItems : [];
+        const recentOrders = Array.isArray(an.recentOrders) ? an.recentOrders : [];
+
         $('panelBody').innerHTML = `
           ${pgAlert}
           <div class="admin-cards-4">
@@ -1065,31 +1118,81 @@
               <div class="kpi-val">${esc(state.counts.unreadLeads || 0)}</div>
             </div>
             <div class="admin-card">
-              <div class="field-hint">Active Cuts & Spices</div>
+              <div class="field-hint">Active Cuts &amp; Spices</div>
               <div class="kpi-val">${esc(state.counts.products || 0)}</div>
             </div>
             <div class="admin-card">
-              <div class="field-hint">Categories</div>
-              <div class="kpi-val">${esc(state.counts.categories || 0)}</div>
+              <div class="field-hint">Total Orders</div>
+              <div class="kpi-val">${esc(an.totalOrders || 0)}</div>
             </div>
             <div class="admin-card">
-              <div class="field-hint">Media Assets</div>
-              <div class="kpi-val">${esc(state.counts.media || 0)}</div>
+              <div class="field-hint">Unique Customers</div>
+              <div class="kpi-val">${esc(Array.isArray(an.customers) ? an.customers.length : 0)}</div>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="admin-card admin-stack-sm">
+              <div class="admin-between">
+                <h2 class="font-heading" style="margin:0;font-size:1.45rem">7-Day Order Activity</h2>
+                <span class="field-hint font-mono-num">Value: ${esc(formatMoney(an.totalValueMinor || 0, 'KES'))}</span>
+              </div>
+              ${barsSvg}
+            </div>
+            <div class="admin-card admin-stack-sm">
+              <h2 class="font-heading" style="margin:0;font-size:1.45rem">Category Share</h2>
+              ${catShare.length
+                ? `<div class="share-list">
+                    ${catShare.slice(0, 8).map((c) => {
+                      const pct = Math.round((Number(c.count || 0) / totalCatItems) * 100);
+                      return `<div class="share-row">
+                        <div class="share-head"><span>${esc(c.name)}</span><span class="font-mono-num">${c.count} (${pct}%)</span></div>
+                        <div class="share-track"><div class="share-fill" style="width:${pct}%"></div></div>
+                      </div>`;
+                    }).join('')}
+                  </div>`
+                : `<p class="field-hint" style="margin:0">No active categories yet.</p>`}
             </div>
           </div>
 
           <div class="admin-grid-2">
             <div class="admin-card admin-stack-sm">
-              <h2 class="font-heading" style="margin:0;font-size:1.5rem">Quick Actions</h2>
+              <h2 class="font-heading" style="margin:0;font-size:1.45rem">Top Ordered Items</h2>
+              ${topItems.length
+                ? `<div class="share-list">${topItems.slice(0, 5).map((it) => `
+                    <div class="admin-between" style="padding:6px 0;border-bottom:1px solid var(--line)">
+                      <span><strong>${esc(it.name)}</strong></span>
+                      <span class="font-mono-num field-hint">${esc(it.qty)} ordered</span>
+                    </div>`).join('')}</div>`
+                : `<p class="field-hint" style="margin:0">No saved orders yet. Real customer orders will rank top cuts here.</p>`}
+            </div>
+            <div class="admin-card admin-stack-sm">
+              <h2 class="font-heading" style="margin:0;font-size:1.45rem">Recent Orders</h2>
+              ${recentOrders.length
+                ? `<div class="admin-table-wrap"><table class="recent-orders-table"><thead><tr><th>Ref</th><th>Customer</th><th>Status</th><th>Total</th></tr></thead><tbody>
+                    ${recentOrders.slice(0, 5).map((o) => `<tr>
+                      <td class="font-mono-num">${esc(o.reference || '—')}</td>
+                      <td>${esc(o.name || 'Customer')}</td>
+                      <td><span class="mono-tag">${esc(o.status || 'pending')}</span></td>
+                      <td class="font-mono-num">${esc(formatMoney(o.totalMinor || 0, 'KES'))}</td>
+                    </tr>`).join('')}
+                  </tbody></table></div>`
+                : `<p class="field-hint" style="margin:0">No saved orders yet.</p>`}
+            </div>
+          </div>
+
+          <div class="admin-grid-2">
+            <div class="admin-card admin-stack-sm">
+              <h2 class="font-heading" style="margin:0;font-size:1.45rem">Quick Actions</h2>
               <div class="admin-row">
                 <button type="button" class="btn btn-primary btn-sm" data-go="products">Manage Inventory</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-go="leads">Review Orders</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-go="pages">Edit Pages</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-go="appearance">Theme Studio</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-go="packages">Offers &amp; Packages</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-go="wording">Edit Site Wording</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-go="branches">Branches &amp; Holidays</button>
               </div>
             </div>
             <div class="admin-card admin-stack-sm">
-              <h2 class="font-heading" style="margin:0;font-size:1.5rem">Store Status</h2>
+              <h2 class="font-heading" style="margin:0;font-size:1.45rem">Store Status</h2>
               <div class="field-hint">Storage mode: <strong>${esc(modeLabel)}</strong></div>
               <div class="field-hint">Commerce &amp; Offers: <strong>${state.flags.commerceEnabled ? 'Enabled' : 'Hidden'}</strong></div>
               <div class="field-hint">Blog / Journal: <strong>${state.flags.blogEnabled ? 'Enabled' : 'Hidden (toggle in Settings)'}</strong></div>
@@ -1099,7 +1202,7 @@
 
           <div class="admin-card admin-stack-sm">
             <div class="admin-between">
-              <h2 class="font-heading" style="margin:0;font-size:1.5rem">Recent Activity</h2>
+              <h2 class="font-heading" style="margin:0;font-size:1.45rem">Recent Activity</h2>
               <span class="field-hint">Last 10 admin changes</span>
             </div>
             ${Array.isArray(state.data.activityLog) && state.data.activityLog.length > 0
@@ -1123,7 +1226,31 @@
 
       // ---------- 2. Orders & Enquiries (Inbox) ----------
       function renderLeads() {
-        setHeader('Workspace', 'Orders & Enquiries', '');
+        setHeader('Workspace', 'Orders & Customers', `
+          <div class="filter-tabs">
+            <button type="button" class="filter-tab ${state.leadView !== 'customers' ? 'active' : ''}" id="viewOrdersBtn">Orders</button>
+            <button type="button" class="filter-tab ${state.leadView === 'customers' ? 'active' : ''}" id="viewCustomersBtn">Customers</button>
+          </div>
+        `);
+        $('viewOrdersBtn').addEventListener('click', () => { state.leadView = 'orders'; renderLeads(); });
+        $('viewCustomersBtn').addEventListener('click', () => { state.leadView = 'customers'; renderLeads(); });
+
+        if (state.leadView === 'customers') {
+          const customers = Array.isArray(state.analytics?.customers) ? state.analytics.customers : [];
+          $('panelBody').innerHTML = customers.length === 0
+            ? `<div class="empty-state-box"><p class="muted-copy">No repeat customers yet. Saved orders group automatically by normalized phone number or email.</p></div>`
+            : `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Customer</th><th>Normalized Contact</th><th>Orders</th><th>Total Value</th><th>Last Order</th></tr></thead><tbody>
+                ${customers.map((c) => `<tr>
+                  <td><strong>${esc(c.name || 'Customer')}</strong></td>
+                  <td class="font-mono-num">${esc(c.contact || c.key)}</td>
+                  <td class="font-mono-num">${esc(c.orders)}</td>
+                  <td class="font-mono-num">${esc(formatMoney(c.totalMinor ?? c.totalSpentMinor ?? 0, 'KES'))}</td>
+                  <td class="field-hint">${esc(formatDate(c.lastOrderAt))}</td>
+                </tr>`).join('')}
+              </tbody></table></div>`;
+          return;
+        }
+
         const leads = Array.isArray(state.data.leads) ? state.data.leads : [];
         const q = state.leadQuery.trim().toLowerCase();
         const filtered = leads.filter((l) => {
@@ -1132,7 +1259,7 @@
           if (state.leadFilter === 'pending' && l.status !== 'pending') return false;
           if (state.leadFilter === 'handled' && l.status !== 'handled' && l.status !== 'confirmed') return false;
           if (q) {
-            const hay = `${l.name || ''} ${l.reference || ''} ${l.contact || ''} ${l.phone || ''} ${l.email || ''} ${l.message || ''}`.toLowerCase();
+            const hay = `${l.name || ''} ${l.reference || ''} ${l.contact || ''} ${l.contactNormalized || ''} ${l.phone || ''} ${l.email || ''} ${l.message || ''}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -1398,7 +1525,12 @@
                 <label for="catTagline">Tagline</label>
                 <input id="catTagline" name="tagline" class="input" value="${esc(cat ? cat.tagline : '')}" placeholder="Short line shown on category card" />
               </div>
+              <div class="field">
+                <label for="catImageUrl">Fallback Photo URL (optional)</label>
+                <input id="catImageUrl" name="imageUrl" class="input" value="${esc(cat ? (cat.imageUrl || '') : '')}" placeholder="https://..." />
+              </div>
               ${renderSwitch('catShowNavSw', 'Show in Storefront Navigation', 'Include this category in header dropdowns and category strips.', cat ? cat.showInNav !== false : true, 'showInNav')}
+              ${renderSwitch('catPromoOnlySw', 'Promo-Only Category (Auto-hide when empty)', 'Automatically hides from storefront nav, strips, and search when zero active items exist.', cat ? Boolean(cat.promoOnly) : false, 'promoOnly')}
               ${renderAssetTriplet('imageMediaId', cat ? cat.imageMediaId : null, 'Category Photo')}
             </form>
           `,
@@ -1417,7 +1549,9 @@
                 name: form.name.value.trim(),
                 slug: form.slug.value.trim() || slugify(form.name.value),
                 tagline: form.tagline.value.trim(),
+                imageUrl: form.imageUrl.value.trim(),
                 showInNav: form.querySelector('#catShowNavSw').getAttribute('aria-checked') === 'true',
+                promoOnly: form.querySelector('#catPromoOnlySw').getAttribute('aria-checked') === 'true',
                 imageMediaId: form.imageMediaId.value || null,
                 archived: cat ? Boolean(cat.archived) : false
               };
@@ -1475,13 +1609,15 @@
             ? `<div class="empty-state-box"><p class="muted-copy">No products match this view.</p></div>`
             : `<div class="admin-cards-3">
               ${prods.map((p) => {
-                const img = mediaUrl(p.primaryMediaId || p.imageMediaId);
+                const img = mediaUrl(p.primaryMediaId || p.imageMediaId) || p.imageUrl || '';
                 return `
                   <div class="admin-item-card">
                     <div class="admin-item-media">${img ? `<img src="${esc(img)}" alt="${esc(p.name)}" />` : `<span>No photo</span>`}</div>
                     <div class="admin-item-body">
                       <div class="chip-row">
                         <span class="mono-tag">${esc(catMap.get(p.categoryId) || 'Uncategorized')}</span>
+                        ${p.variantLabel ? `<span class="mono-tag">${esc(p.variantLabel)}</span>` : ''}
+                        ${p.isAlcoholic ? `<span class="mono-tag mono-tag-offer">18+</span>` : ''}
                         ${p.onOffer ? `<span class="mono-tag mono-tag-offer">Offer</span>` : ''}
                         ${p.sample ? `<span class="mono-tag mono-tag-draft">Sample</span>` : ''}
                       </div>
@@ -1603,6 +1739,20 @@
                   <textarea id="prodSpecs" name="specsText" class="textarea" style="min-height:68px" placeholder="Origin: Laikipia&#10;Aging: 21-day dry-aged">${esc(prod && Array.isArray(prod.specs) ? prod.specs.map((sp) => `${sp.label}: ${sp.value}`).join('\n') : '')}</textarea>
                 </div>
               </div>
+              <div class="admin-grid-2">
+                <div class="field">
+                  <label for="prodGroupKey">Variant Family Key (optional)</label>
+                  <input id="prodGroupKey" name="groupKey" class="input font-mono-num" value="${esc(prod ? (prod.groupKey || '') : '')}" placeholder="e.g. tomahawk-21d" />
+                </div>
+                <div class="field">
+                  <label for="prodVariantLabel">Variant Pill Label</label>
+                  <input id="prodVariantLabel" name="variantLabel" class="input" value="${esc(prod ? (prod.variantLabel || '') : '')}" placeholder="e.g. 1.2kg, 180g Jar" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="prodImageUrl">Fallback Photo URL (optional)</label>
+                <input id="prodImageUrl" name="imageUrl" class="input" value="${esc(prod ? (prod.imageUrl || '') : '')}" placeholder="https://..." />
+              </div>
               <div class="field">
                 <label for="prodDesc">Description</label>
                 <textarea id="prodDesc" name="description" class="textarea">${esc(prod ? prod.description : '')}</textarea>
@@ -1613,6 +1763,8 @@
                 <input id="prodOfferPrice" name="offerPriceMinor" class="input font-mono-num" type="number" step="0.01" min="0" value="${esc(prod && prod.offerPriceMinor !== null ? minorToKesInput(prod.offerPriceMinor) : '')}" />
                 <p class="field-err" data-err-for="offerPriceMinor" hidden></p>
               </div>
+              ${renderSwitch('prodFeaturedSw', 'Featured Cut', 'Highlight in featured storefront positions.', prod ? Boolean(prod.featured) : false, 'featured')}
+              ${renderSwitch('prodAlcoholSw', 'Contains Alcohol (18+ badge)', 'Explicit flag — never inferred from category name.', prod ? Boolean(prod.isAlcoholic) : false, 'isAlcoholic')}
               ${renderSwitch('prodSampleSw', 'Label as Sample Item', 'Keep turned on while using placeholder catalog data.', prod ? Boolean(prod.sample) : false, 'sample')}
               ${renderAssetTriplet('primaryMediaId', prod ? (prod.primaryMediaId || prod.imageMediaId) : null, 'Primary Photo')}
             </form>
@@ -1653,6 +1805,9 @@
                 name: form.name.value.trim(),
                 slug: slugify(form.slug.value || form.name.value),
                 categoryId: form.categoryId.value,
+                groupKey: form.groupKey.value.trim() || null,
+                variantLabel: form.variantLabel.value.trim() || null,
+                imageUrl: form.imageUrl.value.trim(),
                 priceMinor,
                 onOffer,
                 offerPriceMinor,
@@ -1661,6 +1816,8 @@
                 stockStatus: form.stockStatus.value,
                 specs,
                 description: form.description.value.trim(),
+                featured: form.querySelector('#prodFeaturedSw').getAttribute('aria-checked') === 'true',
+                isAlcoholic: form.querySelector('#prodAlcoholSw').getAttribute('aria-checked') === 'true',
                 sample: form.querySelector('#prodSampleSw').getAttribute('aria-checked') === 'true',
                 primaryMediaId: form.primaryMediaId.value || null,
                 currency: prod ? (prod.currency || 'KES') : 'KES',
@@ -1680,36 +1837,66 @@
         });
       }
 
-      // ---------- 6. Offer Packages ----------
+      // ---------- 6. Offers & Packages (Combined Screen per v2.9) ----------
       function renderPackages() {
-        setHeader('Catalog & Offers', 'Offer Packages', `<button type="button" class="btn btn-primary btn-sm" id="addPkgBtn">+ New Offer Package</button>`);
+        setHeader('Catalog & Offers', 'Offers & Packages', `
+          <div class="admin-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="addDatedOfferBtn">+ New Dated Offer</button>
+            <button type="button" class="btn btn-primary btn-sm" id="addPkgBtn">+ New Offer Package</button>
+          </div>
+        `);
         $('addPkgBtn').addEventListener('click', () => { openPackageModal(null); });
+        $('addDatedOfferBtn').addEventListener('click', () => { openDatedOfferModal(null); });
         const list = Array.isArray(state.data.offerPackages) ? state.data.offerPackages : [];
-        $('panelBody').innerHTML = list.length === 0
-          ? `<div class="empty-state-box"><p class="muted-copy">No featured offer packages yet.</p></div>`
-          : `<div class="admin-cards-3">
-            ${list.map((pkg) => {
-              const img = mediaUrl(pkg.imageMediaId);
-              return `
-                <div class="admin-item-card">
-                  <div class="admin-item-media">${img ? `<img src="${esc(img)}" alt="${esc(pkg.alt || pkg.name)}" />` : `<span>No photo</span>`}</div>
-                  <div class="admin-item-body">
-                    <div class="chip-row">
-                      <span class="mono-tag mono-tag-offer">${esc(pkg.eyebrow || 'OFFER PACKAGE')}</span>
-                      <span class="mono-tag ${pkg.active !== false ? 'mono-tag-live' : ''}">${pkg.active !== false ? 'Active' : 'Hidden'}</span>
+        const dated = Array.isArray(state.data.offers) ? state.data.offers : [];
+        $('panelBody').innerHTML = `
+          <div class="admin-stack-sm">
+            <h2 class="font-heading" style="margin:0;font-size:1.45rem">Featured Offer Packages</h2>
+            ${list.length === 0
+              ? `<div class="empty-state-box"><p class="muted-copy">No featured offer packages yet.</p></div>`
+              : `<div class="admin-cards-3">
+                ${list.map((pkg) => {
+                  const img = mediaUrl(pkg.imageMediaId) || pkg.imageUrl || '';
+                  return `
+                    <div class="admin-item-card">
+                      <div class="admin-item-media">${img ? `<img src="${esc(img)}" alt="${esc(pkg.alt || pkg.name)}" />` : `<span>No photo</span>`}</div>
+                      <div class="admin-item-body">
+                        <div class="chip-row">
+                          <span class="mono-tag mono-tag-offer">${esc(pkg.eyebrow || 'OFFER PACKAGE')}</span>
+                          <span class="mono-tag ${pkg.active !== false ? 'mono-tag-live' : ''}">${pkg.active !== false ? 'Active' : 'Hidden'}</span>
+                        </div>
+                        <strong style="font-size:1.05rem">${esc(pkg.name)}</strong>
+                        <div class="font-mono-num" style="font-weight:700">${esc(formatMoney(pkg.priceMinor, pkg.currency || 'KES'))}</div>
+                        ${(pkg.startsAt || pkg.endsAt) ? `<div class="field-hint font-mono-num">${esc((pkg.startsAt || 'Now').slice(0, 10))} → ${esc((pkg.endsAt || 'Open').slice(0, 10))}</div>` : ''}
+                        <p class="field-hint">${esc(pkg.description || '')}</p>
+                        <div class="admin-item-foot">
+                          <button type="button" class="btn btn-secondary btn-sm" data-pkgedit="${esc(pkg.id)}">Edit</button>
+                          <button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger)" data-pkgdel="${esc(pkg.id)}">Delete</button>
+                        </div>
+                      </div>
                     </div>
-                    <strong style="font-size:1.05rem">${esc(pkg.name)}</strong>
-                    <div class="font-mono-num" style="font-weight:700">${esc(formatMoney(pkg.priceMinor, pkg.currency || 'KES'))}</div>
-                    <p class="field-hint">${esc(pkg.description || '')}</p>
-                    <div class="admin-item-foot">
-                      <button type="button" class="btn btn-secondary btn-sm" data-pkgedit="${esc(pkg.id)}">Edit</button>
-                      <button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger)" data-pkgdel="${esc(pkg.id)}">Delete</button>
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>`;
+                  `;
+                }).join('')}
+              </div>`}
+          </div>
+
+          <div class="admin-stack-sm" style="margin-top:28px;">
+            <h2 class="font-heading" style="margin:0;font-size:1.45rem">Dated Promotions</h2>
+            ${dated.length === 0
+              ? `<div class="empty-state-box"><p class="muted-copy">No dated offers configured yet.</p></div>`
+              : `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Title</th><th>Window</th><th>Status</th><th></th></tr></thead><tbody>
+                  ${dated.map((o) => `<tr>
+                    <td><strong>${esc(o.title)}</strong><div class="field-hint">${esc(o.description || o.summary || '')}</div></td>
+                    <td class="font-mono-num">${esc((o.startsAt || 'Always').slice(0, 10))} → ${esc((o.endsAt || 'Open').slice(0, 10))}</td>
+                    <td><span class="mono-tag ${o.active !== false ? 'mono-tag-live' : ''}">${o.active !== false ? 'Active' : 'Paused'}</span></td>
+                    <td style="text-align:right;white-space:nowrap">
+                      <button type="button" class="btn btn-secondary btn-sm" data-oedit="${esc(o.id)}">Edit</button>
+                      <button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger)" data-odel="${esc(o.id)}">Delete</button>
+                    </td>
+                  </tr>`).join('')}
+                </tbody></table></div>`}
+          </div>
+        `;
 
         $('panelBody').querySelectorAll('[data-pkgedit]').forEach((b) => {
           b.addEventListener('click', () => {
@@ -1731,6 +1918,83 @@
               }
             });
           });
+        });
+        $('panelBody').querySelectorAll('[data-oedit]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const o = dated.find((x) => x.id === b.getAttribute('data-oedit'));
+            if (o) openDatedOfferModal(o);
+          });
+        });
+        $('panelBody').querySelectorAll('[data-odel]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const id = b.getAttribute('data-odel');
+            openConfirm({
+              title: 'Delete dated offer?',
+              message: 'This removes the scheduled promotion.',
+              confirmLabel: 'Delete',
+              danger: true,
+              onConfirm: async () => {
+                const res = await saveSection('offers', 'delete', { id });
+                if (res.ok) { showToast('Offer deleted.', 'success'); renderPackages(); }
+              }
+            });
+          });
+        });
+      }
+
+      function openDatedOfferModal(offer) {
+        openModal({
+          title: offer ? `Edit ${offer.title}` : 'New Dated Offer',
+          bodyHtml: `
+            <form id="offerForm" class="admin-stack-sm" novalidate>
+              <div class="field">
+                <label for="offTitle">Title <span class="req">*</span></label>
+                <input id="offTitle" name="title" class="input" value="${esc(offer ? offer.title : '')}" required />
+              </div>
+              <div class="field">
+                <label for="offSummary">Summary</label>
+                <textarea id="offSummary" name="summary" class="textarea">${esc(offer ? (offer.description || offer.summary || '') : '')}</textarea>
+              </div>
+              <div class="admin-grid-2">
+                <div class="field">
+                  <label for="offStart">Starts At</label>
+                  <input id="offStart" name="startsAt" type="date" class="input" value="${esc(offer && offer.startsAt ? String(offer.startsAt).slice(0, 10) : '')}" />
+                </div>
+                <div class="field">
+                  <label for="offEnd">Ends At</label>
+                  <input id="offEnd" name="endsAt" type="date" class="input" value="${esc(offer && offer.endsAt ? String(offer.endsAt).slice(0, 10) : '')}" />
+                </div>
+              </div>
+              ${renderSwitch('offActiveSw', 'Active Offer', 'Only active in-date offers display on the storefront.', offer ? offer.active !== false : true, 'active')}
+            </form>
+          `,
+          footHtml: `
+            <button type="button" class="btn btn-secondary" data-act="cancel">Cancel</button>
+            <button type="button" class="btn btn-primary" data-act="save">Save Offer</button>
+          `,
+          onMount: (body, foot) => {
+            const form = body.querySelector('#offerForm');
+            wireSwitches(form);
+            foot.querySelector('[data-act="cancel"]').addEventListener('click', () => { closeModal(); });
+            foot.querySelector('[data-act="save"]').addEventListener('click', async () => {
+              const payload = {
+                id: offer ? offer.id : undefined,
+                title: form.title.value.trim(),
+                description: form.summary.value.trim(),
+                startsAt: form.startsAt.value ? `${form.startsAt.value}T00:00:00Z` : null,
+                endsAt: form.endsAt.value ? `${form.endsAt.value}T23:59:59Z` : null,
+                active: form.querySelector('#offActiveSw').getAttribute('aria-checked') === 'true'
+              };
+              const res = await saveSection('offers', 'save', payload, true);
+              if (!res.ok) {
+                showToast((res.data && res.data.error) || 'Could not save offer.', 'error');
+                return;
+              }
+              closeModal();
+              showToast('Dated offer saved.', 'success');
+              renderPackages();
+            });
+          }
         });
       }
 
@@ -1761,6 +2025,20 @@
                   <input id="pkgCta" name="ctaLabel" class="input" value="${esc(pkg ? pkg.ctaLabel : 'Order')}" />
                 </div>
               </div>
+              <div class="admin-grid-2">
+                <div class="field">
+                  <label for="pkgStart">Starts At (optional)</label>
+                  <input id="pkgStart" name="startsAt" type="date" class="input" value="${esc(pkg && pkg.startsAt ? String(pkg.startsAt).slice(0, 10) : '')}" />
+                </div>
+                <div class="field">
+                  <label for="pkgEnd">Ends At (optional)</label>
+                  <input id="pkgEnd" name="endsAt" type="date" class="input" value="${esc(pkg && pkg.endsAt ? String(pkg.endsAt).slice(0, 10) : '')}" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="pkgImageUrl">Fallback Photo URL (optional)</label>
+                <input id="pkgImageUrl" name="imageUrl" class="input" value="${esc(pkg ? (pkg.imageUrl || '') : '')}" placeholder="https://..." />
+              </div>
               <div class="field">
                 <label for="pkgDesc">Description</label>
                 <textarea id="pkgDesc" name="description" class="textarea">${esc(pkg ? pkg.description : '')}</textarea>
@@ -1790,6 +2068,9 @@
                 eyebrow: form.eyebrow.value.trim() || 'OFFER PACKAGE',
                 priceMinor: kesInputToMinor(form.priceMinor.value),
                 ctaLabel: form.ctaLabel.value.trim() || 'Order',
+                startsAt: form.startsAt.value ? `${form.startsAt.value}T00:00:00Z` : null,
+                endsAt: form.endsAt.value ? `${form.endsAt.value}T23:59:59Z` : null,
+                imageUrl: form.imageUrl.value.trim(),
                 description: form.description.value.trim(),
                 bulletsText: form.bulletsText.value,
                 active: form.querySelector('#pkgActiveSw').getAttribute('aria-checked') === 'true',
@@ -1807,6 +2088,193 @@
               closeModal();
               showToast('Offer package saved.', 'success');
               renderPackages();
+            });
+          }
+        });
+      }
+
+      // ---------- 6b. Site Wording ----------
+      function renderWording() {
+        setHeader('Content & Site', 'Site Wording', `<button type="button" class="btn btn-primary btn-sm" id="saveWordingBtn">Save Wording</button>`);
+        const w = state.data.siteWording || {};
+        const fields = [
+          { key: 'heroEyebrow', label: 'Hero Eyebrow' },
+          { key: 'heroHeading', label: 'Hero Heading' },
+          { key: 'heroSubtitle', label: 'Hero Subtitle', multi: true },
+          { key: 'heroPrimaryCta', label: 'Hero Primary Button' },
+          { key: 'heroSecondaryCta', label: 'Hero Secondary Button' },
+          { key: 'categoriesHeading', label: 'Categories Section Heading' },
+          { key: 'categoriesNote', label: 'Categories Section Note', multi: true },
+          { key: 'catalogHeading', label: 'Catalog Section Heading' },
+          { key: 'seasoningsHeading', label: 'Seasonings Section Heading' },
+          { key: 'seasoningsNote', label: 'Seasonings Section Note', multi: true },
+          { key: 'searchPlaceholder', label: 'Search Placeholder' },
+          { key: 'basketButtonLabel', label: 'Order Submit Button Label' },
+          { key: 'backToTopLabel', label: 'Back to Top Label' }
+        ];
+        $('panelBody').innerHTML = `
+          <form id="wordingForm" class="admin-card admin-stack-sm">
+            <p class="field-hint" style="margin:0">Edit public storefront labels without touching code.</p>
+            <div class="admin-grid-2">
+              ${fields.map((f) => `<div class="field">
+                <label for="wd_${f.key}">${esc(f.label)}</label>
+                ${f.multi
+                  ? `<textarea id="wd_${f.key}" name="${f.key}" class="textarea" style="min-height:70px">${esc(w[f.key] || '')}</textarea>`
+                  : `<input id="wd_${f.key}" name="${f.key}" class="input" value="${esc(w[f.key] || '')}" />`}
+              </div>`).join('')}
+            </div>
+          </form>
+        `;
+        $('saveWordingBtn').addEventListener('click', async () => {
+          const form = $('wordingForm');
+          const siteWording = {};
+          for (const f of fields) siteWording[f.key] = form[f.key].value.trim();
+          const res = await saveSection('site_wording', 'save', siteWording);
+          if (res.ok) showToast('Site wording saved.', 'success');
+        });
+      }
+
+      // ---------- 6c. Branches & Holidays ----------
+      function renderBranches() {
+        setHeader('Store & System', 'Branches & Holidays', `
+          <div class="admin-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="addHolidayBtn">+ Add Holiday</button>
+            <button type="button" class="btn btn-primary btn-sm" id="addBranchBtn">+ Add Branch</button>
+          </div>
+        `);
+        const branches = Array.isArray(state.data.branches) ? state.data.branches : [];
+        const holidays = Array.isArray(state.data.holidays) ? state.data.holidays : [];
+        $('panelBody').innerHTML = `
+          <div class="admin-stack-sm">
+            <h2 class="font-heading" style="margin:0;font-size:1.45rem">Branches &amp; Delivery Radius</h2>
+            ${branches.length === 0
+              ? `<div class="empty-state-box"><p class="muted-copy">No branches configured yet.</p></div>`
+              : `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Address / Phone</th><th>Pin &amp; Radius</th><th>Status</th><th></th></tr></thead><tbody>
+                  ${branches.map((b) => `<tr>
+                    <td><strong>${esc(b.name)}</strong></td>
+                    <td><div>${esc(b.address || '—')}</div><div class="field-hint font-mono-num">${esc(b.phone || '')}</div></td>
+                    <td class="font-mono-num">${(b.lat != null && b.lng != null) ? `${esc(b.lat)}, ${esc(b.lng)} · ${esc(b.radiusKm ?? b.deliveryRadiusKm ?? 0)} km` : 'No coordinates'}</td>
+                    <td><span class="mono-tag ${b.active !== false ? 'mono-tag-live' : ''}">${b.active !== false ? 'Active' : 'Inactive'}</span></td>
+                    <td style="text-align:right;white-space:nowrap">
+                      <button type="button" class="btn btn-secondary btn-sm" data-bedit="${esc(b.id)}">Edit</button>
+                      <button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger)" data-bdel="${esc(b.id)}">Delete</button>
+                    </td>
+                  </tr>`).join('')}
+                </tbody></table></div>`}
+          </div>
+
+          <div class="admin-stack-sm" style="margin-top:28px;">
+            <h2 class="font-heading" style="margin:0;font-size:1.45rem">Dated Holidays &amp; Closures</h2>
+            ${holidays.length === 0
+              ? `<div class="empty-state-box"><p class="muted-copy">No holidays scheduled yet. Weekly opening hours apply normally.</p></div>`
+              : `<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Date</th><th>Holiday</th><th>Message</th><th></th></tr></thead><tbody>
+                  ${holidays.map((h) => `<tr>
+                    <td class="font-mono-num">${esc(h.date)}</td>
+                    <td><strong>${esc(h.label || h.name)}</strong></td>
+                    <td class="field-hint">${esc(h.closedMessage || 'Closed for holiday')}</td>
+                    <td style="text-align:right">
+                      <button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger)" data-hdel="${esc(h.id)}">Delete</button>
+                    </td>
+                  </tr>`).join('')}
+                </tbody></table></div>`}
+          </div>
+        `;
+        $('addBranchBtn').addEventListener('click', () => { openBranchModal(null); });
+        $('addHolidayBtn').addEventListener('click', () => { openHolidayModal(); });
+        $('panelBody').querySelectorAll('[data-bedit]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const b = branches.find((x) => x.id === btn.getAttribute('data-bedit'));
+            if (b) openBranchModal(b);
+          });
+        });
+        $('panelBody').querySelectorAll('[data-bdel]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const res = await saveSection('branches', 'delete', { id: btn.getAttribute('data-bdel') });
+            if (res.ok) { showToast('Branch deleted.', 'success'); renderBranches(); }
+          });
+        });
+        $('panelBody').querySelectorAll('[data-hdel]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const res = await saveSection('holidays', 'delete', { id: btn.getAttribute('data-hdel') });
+            if (res.ok) { showToast('Holiday deleted.', 'success'); renderBranches(); }
+          });
+        });
+      }
+
+      function openBranchModal(branch) {
+        openModal({
+          title: branch ? `Edit ${branch.name}` : 'Add Branch',
+          bodyHtml: `
+            <form id="branchForm" class="admin-stack-sm" novalidate>
+              <div class="field">
+                <label for="brName">Branch Name <span class="req">*</span></label>
+                <input id="brName" name="name" class="input" value="${esc(branch ? branch.name : '')}" required />
+              </div>
+              <div class="admin-grid-2">
+                <div class="field"><label for="brAddress">Address</label><input id="brAddress" name="address" class="input" value="${esc(branch ? (branch.address || '') : '')}" /></div>
+                <div class="field"><label for="brPhone">Phone</label><input id="brPhone" name="phone" class="input" value="${esc(branch ? (branch.phone || '') : '')}" /></div>
+              </div>
+              <div class="admin-grid-3">
+                <div class="field"><label for="brLat">Latitude</label><input id="brLat" name="lat" type="number" step="any" class="input font-mono-num" value="${esc(branch && branch.lat != null ? branch.lat : '')}" /></div>
+                <div class="field"><label for="brLng">Longitude</label><input id="brLng" name="lng" type="number" step="any" class="input font-mono-num" value="${esc(branch && branch.lng != null ? branch.lng : '')}" /></div>
+                <div class="field"><label for="brRad">Radius (km)</label><input id="brRad" name="radiusKm" type="number" step="0.5" min="0" class="input font-mono-num" value="${esc(branch ? (branch.radiusKm ?? branch.deliveryRadiusKm ?? 0) : 15)}" /></div>
+              </div>
+              ${renderSwitch('brActiveSw', 'Active Branch', 'Allow customer orders against this branch.', branch ? branch.active !== false : true, 'active')}
+            </form>
+          `,
+          footHtml: `<button type="button" class="btn btn-secondary" data-act="cancel">Cancel</button><button type="button" class="btn btn-primary" data-act="save">Save Branch</button>`,
+          onMount: (body, foot) => {
+            const form = body.querySelector('#branchForm');
+            wireSwitches(form);
+            foot.querySelector('[data-act="cancel"]').addEventListener('click', () => { closeModal(); });
+            foot.querySelector('[data-act="save"]').addEventListener('click', async () => {
+              const payload = {
+                id: branch ? branch.id : undefined,
+                name: form.name.value.trim(),
+                address: form.address.value.trim(),
+                phone: form.phone.value.trim(),
+                lat: form.lat.value !== '' ? Number(form.lat.value) : null,
+                lng: form.lng.value !== '' ? Number(form.lng.value) : null,
+                radiusKm: form.radiusKm.value !== '' ? Number(form.radiusKm.value) : null,
+                active: form.querySelector('#brActiveSw').getAttribute('aria-checked') === 'true'
+              };
+              const res = await saveSection('branches', 'save', payload, true);
+              if (!res.ok) { showToast((res.data && res.data.error) || 'Could not save branch.', 'error'); return; }
+              closeModal();
+              showToast('Branch saved.', 'success');
+              renderBranches();
+            });
+          }
+        });
+      }
+
+      function openHolidayModal() {
+        openModal({
+          title: 'Add Holiday Closure',
+          bodyHtml: `
+            <form id="holForm" class="admin-stack-sm" novalidate>
+              <div class="admin-grid-2">
+                <div class="field"><label for="holDate">Date <span class="req">*</span></label><input id="holDate" name="date" type="date" class="input" required /></div>
+                <div class="field"><label for="holName">Holiday Name <span class="req">*</span></label><input id="holName" name="name" class="input" placeholder="e.g. Jamhuri Day" required /></div>
+              </div>
+              <div class="field"><label for="holMsg">Closed Notice Message</label><input id="holMsg" name="closedMessage" class="input" placeholder="Closed for the holiday — orders queued for next open day." /></div>
+            </form>
+          `,
+          footHtml: `<button type="button" class="btn btn-secondary" data-act="cancel">Cancel</button><button type="button" class="btn btn-primary" data-act="save">Save Holiday</button>`,
+          onMount: (body, foot) => {
+            const form = body.querySelector('#holForm');
+            foot.querySelector('[data-act="cancel"]').addEventListener('click', () => { closeModal(); });
+            foot.querySelector('[data-act="save"]').addEventListener('click', async () => {
+              const payload = {
+                date: form.date.value,
+                label: form.name.value.trim(),
+                closedMessage: form.closedMessage.value.trim()
+              };
+              const res = await saveSection('holidays', 'save', payload, true);
+              if (!res.ok) { showToast((res.data && res.data.error) || 'Could not save holiday.', 'error'); return; }
+              closeModal();
+              showToast('Holiday saved.', 'success');
+              renderBranches();
             });
           }
         });

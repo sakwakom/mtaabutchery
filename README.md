@@ -23,7 +23,7 @@ Lightweight, production-structured storefront and CMS dashboard for **MtaaButche
    node scripts/migrate-pg.mjs
    node scripts/import-json-to-pg.mjs
    ```
-   *(You can also run migrations `001`–`004` directly inside Neon's SQL Editor in order.)*
+   *(You can also run migrations `001`–`005` directly inside Neon's SQL Editor in order.)*
 
 ### 2. Deploy to Vercel
 1. Push your repo to GitHub and import it in **Vercel** (`Framework Preset: Other`, `Build Command: npm run check`, `Output Directory: public`).
@@ -43,15 +43,23 @@ Lightweight, production-structured storefront and CMS dashboard for **MtaaButche
 3. Deploy! Then verify:
    - `GET /readyz` returns `200` (`Neon` connected)
    - `GET /` loads the storefront
+   - `GET /api/search?q=ribeye` returns fuzzy matches (`[]` on empty)
+   - `GET /item/tomahawk-reserve` & `GET /products/21-day-dry-aged-tomahawk` render item pages
    - `GET /bone` opens the Admin Studio
    - `GET /admin` returns `404`
    - `GET /sitemap.xml` returns XML without `/bone` or `/admin`
+
+## Backup & Restore
+```bash
+node scripts/backup-pg.mjs backup.json
+DATABASE_URL="postgresql://..." STORE_MODE=postgres node scripts/restore-pg.mjs backup.json
+```
 
 ## Verification Commands
 ```bash
 npm run check   # Node syntax check across server, router, api/index, lib, handlers, scripts
 npm run lint    # Syntax check + secret scan + SVG viewBox & dialog safety check
-npm test        # Property & unit tests (tests/properties.test.mjs)
+npm test        # Property, template, & unit tests (tests/properties.test.mjs)
 ```
 
 ## Commerce Ceiling (C1)

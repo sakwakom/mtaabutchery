@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
 import { readStoreAsync, writeStoreAsync, recordActivity } from '../../lib/store.js';
-import { verifySessionCookie, isSameOrigin } from '../../lib/security.js';
+import { verifySessionCookie, isSameOrigin, allowed } from '../../lib/security.js';
 import { THEME_PRESETS, validateTheme, validatePostBlocks, buildOrderLinks } from '../../lib/rules.js';
-import { safeUrl } from '../../lib/domain.js';
+import { safeUrl, nonNilArray, normalizePhone } from '../../lib/domain.js';
 
 function slugify(s) {
   return String(s || '')
@@ -53,6 +53,22 @@ export default async function handler(req, res) {
   const section = String(body.section || body.type || '').trim();
   const op = String(body.op || 'save').trim();
   const payload = body.payload ?? body;
+
+  const actionBySection = {
+    theme: 'theme:write',
+    settings: 'settings:write',
+    invites: 'users:manage',
+    leads: op === 'delete' ? 'leads:delete' : 'leads:write',
+    offers: 'offers:write',
+    offer_packages: 'offers:write',
+    branches: 'branches:write',
+    holidays: 'holidays:write',
+    site_wording: 'wording:write'
+  };
+  const requiredAction = actionBySection[section] || 'content:write';
+  if (!allowed(session.role || 'owner', requiredAction)) {
+    return res.status(403).json({ error: `Role "${session.role || 'public'}" is not permitted to perform "${requiredAction}".` });
+  }
 
   const store = await readStoreAsync();
   if (!store.ok) return res.status(503).json({ error: store.error });
@@ -107,7 +123,7 @@ export default async function handler(req, res) {
       d.settings = {
         ...d.settings,
         email: String(payload?.email ?? d.settings?.email ?? '').trim().slice(0, 160),
-        whatsapp: String(payload?.whatsapp ?? d.settings?.whatsapp ?? '').replace(/[^0-9+]/g, '').slice(0, 24),
+        whatsapp: normalizePhone(payload?.whatsapp ?? d.settings?.whatsapp ?? '') || String(payload?.whatsapp ?? d.settings?.whatsapp ?? '').replace(/[^0-9]/g, '').slice(0, 20),
         phone: String(payload?.phone ?? d.settings?.phone ?? '').trim().slice(0, 40),
         address: String(payload?.address ?? d.settings?.address ?? '').trim().slice(0, 200),
         blogEnabled: payload?.blogEnabled !== undefined ? Boolean(payload.blogEnabled) : Boolean(d.settings?.blogEnabled),
@@ -251,8 +267,10 @@ export default async function handler(req, res) {
         tagline: String(catInput?.tagline || '').trim().slice(0, 120),
         sortOrder: idx >= 0 ? d.categories[idx].sortOrder : d.categories.length,
         showInNav: catInput?.showInNav !== false,
+        promoOnly: Boolean(catInput?.promoOnly),
         archived: Boolean(catInput?.archived),
-        imageMediaId: catInput?.imageMediaId !== undefined ? (catInput.imageMediaId || null) : (idx >= 0 ? d.categories[idx].imageMediaId : null)
+        imageMediaId: catInput?.imageMediaId !== undefined ? (catInput.imageMediaId || null) : (idx >= 0 ? d.categories[idx].imageMediaId : null),
+        imageUrl: catInput?.imageUrl !== undefined ? safeUrl(catInput.imageUrl, '') : (idx >= 0 ? (d.categories[idx].imageUrl || '') : '')
       };
       if (idx >= 0) d.categories[idx] = nextCat;
       else d.categories.push(nextCat);
@@ -302,7 +320,10 @@ export default async function handler(req, res) {
 
       const id = String(pInput?.id || `prod-${slugify(name).slice(0, 18)}-${crypto.randomUUID().slice(0, 4)}`);
       const idx = d.products.findIndex((p) => p.id === id);
-      const categoryId = String(pInput?.categoryId || d.categories[0]?.id || 'cat-beef');
+      const categoryId = String(pInput?.categoryId || d.categories[0]?.id || '');
+      if (categoryId && !d.categories.some((c) => c.id === categoryId)) {
+        return res.status(422).json({ error: `Category "${categoryId}" does not exist.`, errors: [{ path: 'categoryId', label: 'Category', message: 'Choose a valid existing category.' }] });
+      }
       const primaryMediaId = pInput?.primaryMediaId || pInput?.imageMediaId || null;
       const imageIds = Array.isArray(pInput?.imageIds)
         ? pInput.imageIds.filter(Boolean)
@@ -316,6 +337,11 @@ export default async function handler(req, res) {
         description: String(pInput?.description || '').trim().slice(0, 800),
         unit: String(pInput?.unit || 'per kg').trim().slice(0, 40),
         tag: String(pInput?.tag || '').trim().slice(0, 40),
+        groupKey: String(pInput?.groupKey ?? (idx >= 0 ? d.products[idx].groupKey : '') ?? '').trim().slice(0, 60),
+        variantLabel: String(pInput?.variantLabel ?? (idx >= 0 ? d.products[idx].variantLabel : '') ?? '').trim().slice(0, 40),
+        isAlcoholic: pInput?.isAlcoholic !== undefined ? Boolean(pInput.isAlcoholic) : Boolean(idx >= 0 ? d.products[idx].isAlcoholic : false),
+        featured: pInput?.featured !== undefined ? Boolean(pInput.featured) : Boolean(idx >= 0 ? d.products[idx].featured : false),
+        imageUrl: pInput?.imageUrl !== undefined ? safeUrl(pInput.imageUrl, '') : (idx >= 0 ? (d.products[idx].imageUrl || '') : ''),
         priceMinor,
         offerPriceMinor,
         onOffer,
@@ -564,7 +590,10 @@ export default async function handler(req, res) {
         currency: String(pkg?.currency || 'KES').trim() || 'KES',
         ctaLabel: String(pkg?.ctaLabel || 'Order').trim().slice(0, 40) || 'Order',
         imageMediaId: pkg?.imageMediaId || null,
+        imageUrl: pkg?.imageUrl !== undefined ? safeUrl(pkg.imageUrl, '') : '',
         alt: String(pkg?.alt || name).trim().slice(0, 240),
+        startsAt: pkg?.startsAt ? new Date(pkg.startsAt).toISOString() : null,
+        endsAt: pkg?.endsAt ? new Date(pkg.endsAt).toISOString() : null,
         active: pkg?.active !== false,
         sample: Boolean(pkg?.sample)
       };
@@ -651,6 +680,104 @@ export default async function handler(req, res) {
         mailtoHref: `mailto:${email}?subject=${subject}&body=${encodeURIComponent(bodyText)}`,
         copyText: `Invite: ${email} (${role}) -> ${studioUrl} [Email service not configured — no account was created automatically]`
       };
+      break;
+    }
+
+    case 'offers': {
+      d.offers = nonNilArray(d.offers);
+      if (op === 'delete') {
+        d.offers = d.offers.filter((o) => o.id !== payload?.id);
+        break;
+      }
+      const title = String(payload?.title || '').trim();
+      if (title.length < 2) {
+        return res.status(422).json({ error: 'Offer title is required (2+ characters).' });
+      }
+      const nextOffer = {
+        id: String(payload?.id || `off-${crypto.randomUUID().slice(0, 8)}`),
+        title: title.slice(0, 120),
+        description: String(payload?.description || '').trim().slice(0, 400),
+        discountType: ['percent', 'fixed'].includes(payload?.discountType) ? payload.discountType : 'fixed',
+        discountValueMinor: Math.max(0, Math.round(Number(payload?.discountValueMinor || 0))),
+        targetType: ['all', 'category', 'product'].includes(payload?.targetType) ? payload.targetType : 'all',
+        targetId: payload?.targetId ? String(payload.targetId).trim() : null,
+        startsAt: payload?.startsAt ? new Date(payload.startsAt).toISOString() : null,
+        endsAt: payload?.endsAt ? new Date(payload.endsAt).toISOString() : null,
+        active: payload?.active !== false,
+        sortOrder: Number.isFinite(Number(payload?.sortOrder)) ? Number(payload.sortOrder) : 0
+      };
+      const idx = d.offers.findIndex((o) => o.id === nextOffer.id);
+      if (idx >= 0) d.offers[idx] = nextOffer;
+      else d.offers.unshift(nextOffer);
+      meta = { offer: nextOffer };
+      break;
+    }
+
+    case 'branches': {
+      d.branches = nonNilArray(d.branches);
+      if (op === 'delete') {
+        d.branches = d.branches.filter((b) => b.id !== payload?.id);
+        break;
+      }
+      const name = String(payload?.name || '').trim();
+      if (name.length < 2) {
+        return res.status(422).json({ error: 'Branch name is required.' });
+      }
+      const rawLat = payload?.lat;
+      const rawLng = payload?.lng;
+      const rawRadius = payload?.radiusKm;
+      const nextBranch = {
+        id: String(payload?.id || `br-${crypto.randomUUID().slice(0, 8)}`),
+        name: name.slice(0, 100),
+        address: String(payload?.address || '').trim().slice(0, 200),
+        phone: normalizePhone(payload?.phone || '') || String(payload?.phone || '').trim().slice(0, 30),
+        lat: rawLat === '' || rawLat === null || rawLat === undefined ? null : Number(rawLat),
+        lng: rawLng === '' || rawLng === null || rawLng === undefined ? null : Number(rawLng),
+        radiusKm: rawRadius === '' || rawRadius === null || rawRadius === undefined ? null : Number(rawRadius),
+        active: payload?.active !== false,
+        sortOrder: d.branches.length
+      };
+      const idx = d.branches.findIndex((b) => b.id === nextBranch.id);
+      if (idx >= 0) d.branches[idx] = nextBranch;
+      else d.branches.push(nextBranch);
+      meta = { branch: nextBranch };
+      break;
+    }
+
+    case 'holidays': {
+      d.holidays = nonNilArray(d.holidays);
+      if (op === 'delete') {
+        d.holidays = d.holidays.filter((h) => h.id !== payload?.id);
+        break;
+      }
+      const dateStr = String(payload?.date || '').slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+        return res.status(422).json({ error: 'Provide a valid holiday date (YYYY-MM-DD).' });
+      }
+      const nextHol = {
+        id: String(payload?.id || `hol-${crypto.randomUUID().slice(0, 8)}`),
+        date: dateStr,
+        label: String(payload?.label || 'Public Holiday').trim().slice(0, 80),
+        closedMessage: String(payload?.closedMessage || '').trim().slice(0, 280)
+      };
+      const idx = d.holidays.findIndex((h) => h.id === nextHol.id);
+      if (idx >= 0) d.holidays[idx] = nextHol;
+      else d.holidays.push(nextHol);
+      d.holidays.sort((a, b) => a.date.localeCompare(b.date));
+      meta = { holiday: nextHol };
+      break;
+    }
+
+    case 'site_wording': {
+      const nextWording = { ...(d.siteWording || {}) };
+      if (payload && typeof payload === 'object') {
+        for (const [k, v] of Object.entries(payload)) {
+          if (k === 'section' || k === 'op' || k === 'payload') continue;
+          if (typeof v === 'string') nextWording[k.slice(0, 60)] = v.trim().slice(0, 420);
+        }
+      }
+      d.siteWording = nextWording;
+      meta = { siteWording: nextWording };
       break;
     }
 

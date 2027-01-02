@@ -6,17 +6,25 @@
 - **Data & Persistence**:
   - Uses PostgreSQL via `pg` when `DATABASE_URL` is configured (`readStoreAsync`/`writeStoreAsync` in `lib/store.js`).
   - Falls back to `file` (`STORE_MODE=file`) or `memory` mode when `DATABASE_URL` is unset. `/readyz` returns `503` until live PostgreSQL answers.
-  - Migrations live in `db/migrations/001_init.sql` and `002_full_cms.sql`.
+  - Migrations live in `db/migrations/001_init.sql` through `005_v29_variants_branches_offers_holidays.sql` (applied migrations are immutable).
+  - Use `scripts/backup-pg.mjs` and `scripts/restore-pg.mjs` for snapshot backups/restores.
+  - `lib/pg.js` strips `channel_binding` from Neon connection URLs automatically.
 - **Auth & Security**:
   - Configure `ADMIN_EMAIL`, `ADMIN_PASSWORD` (12+ chars), and `SESSION_SECRET` in the environment for production.
+  - Role matrix `allowed(role, action)` in `lib/security.js` enforces least privilege across admin handlers.
   - When env vars are unset, `/bone` offers a one-time owner setup flow (`scrypt` hashed in store, locked once claimed).
-  - Never use `window.alert`, `window.confirm`, or `window.open` (iFrame compatibility).
+  - Never use `window.alert`, `window.confirm`, `window.prompt`, or `window.open` (iFrame compatibility).
   - All CSRF-sensitive endpoints enforce `isSameOrigin(req)` and signed `HttpOnly` session cookies.
-- **Commerce (C1 Tier)**:
+- **Commerce & Catalog Rules (C1 Tier, v2.9)**:
   - Server-side integer minor-unit math (`computeOrderTotals` in `lib/rules.js`).
-  - `POST /api/leads` saves the order FIRST with `reference: MB-XXXXXX`, then generates `wa.me`/`mailto:` hand-off links from the saved record. No payment processing or card fields.
+  - `POST /api/leads` validates `branchId` FK & optional delivery pin (`checkBranchDelivery`), normalizes phone numbers (`normalizePhone`), saves the order FIRST with `reference: MB-XXXXXX`, then generates `wa.me`/`mailto:` hand-off links.
+  - Variant families (`groupKey`, `variantLabel`, explicit `isAlcoholic`) collapse same-category siblings into one card with in-place toggle pills while keeping `/products/:slug` and `/item/:id` URLs live.
+  - `promoOnly` categories auto-hide when zero active in-date items exist.
+  - `GET /api/search?q=...` performs fuzzy search and always returns `[]` on empty (never `null`).
+  - `/api/media/:key` serves strong `ETag` (`If-None-Match` -> `304`), `immutable` caching, and never trims `Range` headers on images.
+  - Admin sidebar uses `URLSearchParams` (never regex) for `?tab=` state.
 - **Verification**:
-  - Run `npm run check` to syntax-check server/lib/api modules.
-  - Run `node --test tests/properties.test.mjs` for unit & property checks.
+  - Run `npm run check` / `npm run lint` to syntax-check server/lib/handlers/scripts and scan secrets/dialogs.
+  - Run `npm test` (`node --test tests/properties.test.mjs`) for DB-free unit, template, and property checks.
   - Always syntax-check extracted `<script>` blocks in `public/index.html` and `public/admin.html` after editing.
   - Append new bug root causes and rules to `docs/lessons.md` (append-only).

@@ -5,14 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#1C1917" />
   <meta name="apple-mobile-web-app-title" content="MtaaButchery" />
-  <link rel="canonical" href="/" />
   <link id="siteFavicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231C1917'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23FBF9F4' font-family='Georgia,serif' font-size='20'%3EM%3C/text%3E%3C/svg%3E" />
+  <!-- OG_START -->
   <title>MtaaButchery — Craft Kenyan Butchery &amp; Spice Shop</title>
   <meta name="description" content="Grass-fed Kenyan beef, dry-aged steaks, nyama choma cuts, heritage lamb &amp; mbuzi, and signature spice blends. Cold-chain Nairobi delivery." />
-  <meta property="og:title" content="MtaaButchery — Craft Kenyan Butchery &amp; Spice Shop" />
-  <meta property="og:description" content="Pasture-raised Laikipia beef, dry-aged steaks, prime nyama choma cuts, and small-batch Kenyan spice blends." />
+  <link rel="canonical" href="/" />
+  <meta property="og:site_name" content="MtaaButchery" />
+  <meta property="og:locale" content="en_KE" />
   <meta property="og:type" content="website" />
+  <meta property="og:title" content="MtaaButchery — Craft Kenyan Butchery &amp; Spice Shop" />
+  <meta property="og:description" content="Grass-fed Kenyan beef, dry-aged steaks, nyama choma cuts, heritage lamb &amp; mbuzi, and signature spice blends. Cold-chain Nairobi delivery." />
+  <meta property="og:image" content="/og-default.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MtaaButchery — dry-aged tomahawk steak and signature Kenyan spice blends on a walnut butcher block" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MtaaButchery — Craft Kenyan Butchery &amp; Spice Shop" />
+  <meta name="twitter:description" content="Grass-fed Kenyan beef, dry-aged steaks, nyama choma cuts, heritage lamb &amp; mbuzi, and signature spice blends. Cold-chain Nairobi delivery." />
+  <meta name="twitter:image" content="/og-default.jpg" />
+  <meta name="twitter:image:alt" content="MtaaButchery — dry-aged tomahawk steak and signature Kenyan spice blends on a walnut butcher block" />
   <script type="application/ld+json" id="orgJsonLd">{"@context":"https://schema.org","@type":"Organization","name":"MtaaButchery","description":"Grass-fed Kenyan beef, dry-aged steaks, nyama choma cuts, heritage lamb & mbuzi, and signature spice blends.","address":{"@type":"PostalAddress","addressLocality":"Nairobi","addressCountry":"KE"}}</script>
+  <!-- OG_END -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
@@ -106,10 +120,13 @@
     </div>
 
     <div id="searchBar" class="search-drawer-bar" hidden>
-      <div class="container search-bar-inner">
-        <label for="globalSearchInput" class="sr-only">Search cuts and spices</label>
-        <input id="globalSearchInput" type="search" class="input" placeholder="Search ribeye, mbuzi, boerewors, rub..." />
-        <button type="button" id="closeSearchBtn" class="btn btn-secondary">Close</button>
+      <div class="container">
+        <div class="search-bar-inner">
+          <label for="globalSearchInput" class="sr-only">Search cuts and spices</label>
+          <input id="globalSearchInput" type="search" class="input" placeholder="Search ribeye, mbuzi, boerewors, rub..." autocomplete="off" />
+          <button type="button" id="closeSearchBtn" class="btn btn-secondary">Close</button>
+        </div>
+        <div id="globalSearchResults" class="search-results-dropdown" hidden role="region" aria-label="Search results"></div>
       </div>
     </div>
 
@@ -128,33 +145,29 @@
     <!-- Closed-hours announcement bar (visible only when closed per schedule) -->
     <div id="closedBanner" class="closed-bar" hidden role="status"></div>
 
-    <!-- 1. HERO SECTION -->
-    <section class="hero-section">
-      <div class="container hero-inner">
+    <!-- 1. HERO SECTION (Full-bleed photography matching reference HTML) -->
+    <section class="hero-section" id="heroSection">
+      <img
+        id="heroBgImage"
+        class="hero-bg-media"
+        src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1800&q=85"
+        alt="Thick-cut seared Kenyan ribeye steak with herbs and coarse salt on a butcher board"
+        fetchpriority="high"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-inner hero-inner--full">
         <div>
           <div class="hero-kicker" id="heroEyebrow">Grass-Fed Kenyan Heritage Butchery</div>
           <h1 class="hero-title" id="heroHeading">Elevate Your Meat Experience.</h1>
           <p class="hero-subtitle" id="heroSubtitle">Pasture-raised Laikipia beef, dry-aged steaks, prime nyama choma cuts, heritage lamb &amp; mbuzi, and small-batch Kenyan spice blends — cut to order and delivered chilled across Nairobi.</p>
           <div class="hero-ctas">
-            <a href="#categories" class="btn btn-primary" style="padding:0 26px;">Shop Fresh Cuts →</a>
-            <a href="#calculator" class="btn btn-hero-outline">Recipes &amp; Calculators</a>
+            <a href="#categories" id="heroPrimaryCta" class="btn btn-primary" style="padding:0 26px;">Shop Fresh Cuts →</a>
+            <a href="#calculator" id="heroSecondaryCta" class="btn btn-hero-outline">Recipes &amp; Calculators</a>
           </div>
           <div class="hero-meta-strip">
             <div><strong>21-Day</strong> Dry-Aging Room</div>
             <div><strong>0–4°C</strong> Cold-Chain Van</div>
             <div><strong>Sample</strong> Catalog Preview</div>
-          </div>
-        </div>
-
-        <div class="hero-visual" id="heroVisualBox">
-          <div class="art-placeholder" id="heroVisualFallback">
-            <svg width="88" height="88" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 48L44 20"/>
-              <path d="M26 14C34 8 46 10 50 18C54 26 48 38 38 42C30 45 20 40 16 32C12 24 18 19 26 14Z"/>
-              <circle cx="38" cy="24" r="3"/>
-              <path d="M12 52L20 44" stroke-width="4"/>
-            </svg>
-            <span>Butcher-Trimmed · Counter Ready</span>
           </div>
         </div>
       </div>
@@ -193,10 +206,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Shop By Cook</p>
-            <h2 class="section-title">What are you making?</h2>
+            <p class="eyebrow" id="catEyebrow">Shop By Cook</p>
+            <h2 class="section-title" id="catHeading">What are you making?</h2>
           </div>
-          <p class="section-head-note">Meat categories stay cleanly separate from promotional offers. Pick a category to explore butcher-trimmed cuts.</p>
+          <p class="section-head-note" id="catNote">Meat categories stay cleanly separate from promotional offers. Pick a category to explore butcher-trimmed cuts.</p>
         </div>
         <div id="categoryGrid" class="category-grid"></div>
       </div>
@@ -213,7 +226,7 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Approved Counter Catalog</p>
-            <h2 class="section-title">Fresh Cuts &amp; Offers</h2>
+            <h2 class="section-title" id="catalogHeading">Fresh Cuts &amp; Offers</h2>
           </div>
           <span class="mono-tag" id="sampleNoticeTag">Sample Prices · Confirm on Order</span>
         </div>
@@ -258,9 +271,9 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Small-Batch Spices</p>
-            <h2 class="section-title">Use It On Everything<sup>®</sup></h2>
+            <h2 class="section-title" id="seasoningsHeading">Use It On Everything<sup>®</sup></h2>
           </div>
-          <p class="section-head-note">Zero anti-caking fillers. Freshly cracked Kenyan peppercorns, sea salt, garlic, and smoked paprika.</p>
+          <p class="section-head-note" id="seasoningsNote">Zero anti-caking fillers. Freshly cracked Kenyan peppercorns, sea salt, garlic, and smoked paprika.</p>
         </div>
         <div id="seasoningsGrid" class="product-grid"></div>
       </div>
@@ -439,8 +452,12 @@
     <div class="container">
       <div class="footer-grid" id="footerGrid"></div>
       <div class="footer-base">
-        <span id="footerCopyright">© 2026 MtaaButchery. All rights reserved.</span>
-        <span class="font-mono-num" id="footerRightNote">Sample prices shown pending live confirmation.</span>
+        <a href="#top" id="backToTopBtn" class="back-to-top-btn" aria-label="Back to top of page">↑ Back to top</a>
+        <div class="footer-base-meta">
+          <span id="footerCopyright">© 2026 MtaaButchery. All rights reserved.</span>
+          <span aria-hidden="true">·</span>
+          <span class="font-mono-num" id="footerRightNote">Sample prices shown pending live confirmation.</span>
+        </div>
       </div>
     </div>
   </footer>
@@ -575,6 +592,7 @@
       activeCategory: 'all',
       searchQuery: '',
       activeModalProduct: null,
+      selectedVariants: new Map(),
       boxCuts: new Set(),
       boxRubs: new Set(),
       lastFocus: null
@@ -644,17 +662,48 @@
       return '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.5 3.5L20.5 9.5L13 17L7 11L14.5 3.5Z"/><path d="M9.5 13.5L4 19"/><circle cx="16.5" cy="7.5" r="1" fill="currentColor"/></svg>';
     }
 
-    function renderArtInner(imgId, label, slug) {
+    function isSafeSocialKey(k) {
+      const s = String(k || '').toLowerCase();
+      return s.startsWith('social_') || ['instagram', 'facebook', 'tiktok', 'youtube', 'twitter', 'x', 'whatsapp'].includes(s);
+    }
+
+    function formatSocialLabel(k) {
+      const s = String(k || '').toLowerCase();
+      const raw = s.startsWith('social_') ? s.slice(7) : s;
+      const map = { ig: 'Instagram', instagram: 'Instagram', fb: 'Facebook', facebook: 'Facebook', yt: 'YouTube', youtube: 'YouTube', tt: 'TikTok', tiktok: 'TikTok', x: 'X', twitter: 'X', wa: 'WhatsApp', whatsapp: 'WhatsApp' };
+      return map[raw] || (raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : 'Social');
+    }
+
+    function normalizePhoneClient(raw) {
+      const s = String(raw || '').trim();
+      if (!s || s.includes('@')) return '';
+      let digits = s.replace(/[^0-9]/g, '');
+      if (digits.startsWith('00')) digits = digits.slice(2);
+      if (digits.length === 10 && digits.startsWith('0')) digits = `254${digits.slice(1)}`;
+      else if (digits.length === 9 && (digits.startsWith('7') || digits.startsWith('1'))) digits = `254${digits}`;
+      return digits;
+    }
+
+    function renderArtInner(imgId, label, slug, fallbackUrl) {
       const m = STATE.mediaMap.get(imgId);
-      const url = mediaUrl(imgId);
-      if (url) {
-        const dims = (m && Number.isInteger(m.width) && m.width > 0 && Number.isInteger(m.height) && m.height > 0)
+      const uploadedUrl = mediaUrl(imgId);
+      const url = uploadedUrl || (fallbackUrl ? safeHref(fallbackUrl) : '');
+      if (url && url !== '#') {
+        const dims = (uploadedUrl && m && Number.isInteger(m.width) && m.width > 0 && Number.isInteger(m.height) && m.height > 0)
           ? ` width="${m.width}" height="${m.height}"`
           : '';
-        return `<img src="${esc(url)}" alt="${esc((m && m.alt) || label)}" loading="lazy"${dims} />`;
+        return `<img src="${esc(url)}" alt="${esc((m && m.alt) || label)}" loading="lazy" decoding="async" data-fallback-label="${esc(label)}" data-fallback-slug="${esc(slug || 'beef')}"${dims} />`;
       }
       return `<div class="art-placeholder">${categoryIconSvg(slug || '')}<span>${esc(label)}</span></div>`;
     }
+
+    // CSP-safe image error fallback to branded SVG placeholder
+    document.addEventListener('error', (e) => {
+      const img = e.target;
+      if (img && img.tagName === 'IMG' && img.dataset.fallbackLabel && img.parentElement && img.parentElement.classList.contains('art-frame')) {
+        img.parentElement.innerHTML = `<div class="art-placeholder">${categoryIconSvg(img.dataset.fallbackSlug || '')}<span>${esc(img.dataset.fallbackLabel)}</span></div>`;
+      }
+    }, true);
 
     function applyTheme(theme) {
       if (!theme) return;
@@ -728,9 +777,14 @@
       const spotCta = document.getElementById('megaSpotCta');
       spotCta.textContent = `${sp.ctaLabel || 'Explore'} →`;
       spotCta.href = safeHref(sp.ctaHref || '#featured');
-      document.getElementById('megaSpotArt').innerHTML = renderArtInner(sp.mediaId, sp.title || 'Reserve Cut', 'beef');
+      document.getElementById('megaSpotArt').innerHTML = renderArtInner(
+        sp.mediaId,
+        sp.title || 'Reserve Cut',
+        'beef',
+        sp.imageUrl || 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80'
+      );
 
-      const waNum = String(s.settings?.whatsapp || '254700000000').replace(/[^0-9]/g, '') || '254700000000';
+      const waNum = normalizePhoneClient(s.settings?.whatsapp) || '254700000000';
       document.getElementById('floatingWaDock').href = `https://wa.me/${waNum}?text=${encodeURIComponent(`Hello ${siteName}, I have an enquiry.`)}`;
 
       const commerceOn = getCommerceEnabled();
@@ -741,29 +795,56 @@
       const sched = s.schedule || {};
       const utilStatus = document.getElementById('utilityStatus');
       if (sched.isClosedToday) {
-        utilStatus.textContent = `Closed now · ${sched.timezone || 'EAT'} ${sched.localTime || ''}`;
+        const holidaySuffix = sched.isHolidayClosed && sched.holiday?.name ? ` (${sched.holiday.name})` : '';
+        utilStatus.textContent = `Closed${holidaySuffix} · ${sched.timezone || 'EAT'} ${sched.localTime || ''}`;
         const cb = document.getElementById('closedBanner');
-        cb.textContent = `${sched.closedTickerMessage || 'Closed right now.'} (${sched.timezone || 'Africa/Nairobi'} ${sched.localTime || ''})`;
+        cb.textContent = `${sched.closedTickerMessage || 'Closed right now.'}${holidaySuffix} (${sched.timezone || 'Africa/Nairobi'} ${sched.localTime || ''})`;
         cb.hidden = false;
       } else {
         utilStatus.textContent = `Open today · ${sched.timezone || 'EAT'} ${sched.localTime || ''} · Free delivery over KES 5,000`;
+        document.getElementById('closedBanner').hidden = true;
+      }
+
+      // Apply editable Site Wording tokens
+      const w = s.siteWording || {};
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+      setTxt('catHeading', w.categoriesHeading);
+      setTxt('catNote', w.categoriesNote);
+      setTxt('catalogHeading', w.catalogHeading);
+      setTxt('seasoningsHeading', w.seasoningsHeading);
+      setTxt('seasoningsNote', w.seasoningsNote);
+      setTxt('heroPrimaryCta', w.heroPrimaryCta);
+      setTxt('heroSecondaryCta', w.heroSecondaryCta);
+      if (w.backToTopLabel) {
+        const bt = document.getElementById('backToTopBtn');
+        if (bt) bt.textContent = `↑ ${w.backToTopLabel}`;
+      }
+      if (w.searchPlaceholder) {
+        const gs = document.getElementById('globalSearchInput');
+        if (gs) gs.placeholder = w.searchPlaceholder;
+      }
+      if (w.basketButtonLabel) {
+        const ob = document.getElementById('submitOrderBtn');
+        if (ob) ob.textContent = w.basketButtonLabel;
       }
     }
 
     function renderHero() {
       const home = (STATE.site.pages || []).find((p) => p.slug === 'home') || (STATE.site.pages || [])[0];
       const hero = home?.sections?.find((sec) => sec.type === 'hero' && sec.visible !== false);
+      const w = STATE.site.siteWording || {};
+      if (w.heroEyebrow) document.getElementById('heroEyebrow').textContent = w.heroEyebrow;
+      if (w.heroHeading) document.getElementById('heroHeading').textContent = w.heroHeading;
+      if (w.heroSubtitle) document.getElementById('heroSubtitle').textContent = w.heroSubtitle;
       if (hero) {
-        if (hero.eyebrow) document.getElementById('heroEyebrow').textContent = hero.eyebrow;
-        if (hero.heading) document.getElementById('heroHeading').textContent = hero.heading;
-        if (hero.body) document.getElementById('heroSubtitle').textContent = hero.body;
-        const heroUrl = mediaUrl(hero.imageMediaId);
-        const heroMedia = STATE.mediaMap.get(hero.imageMediaId);
-        if (heroUrl) {
-          const hDims = (heroMedia && Number.isInteger(heroMedia.width) && heroMedia.width > 0 && Number.isInteger(heroMedia.height) && heroMedia.height > 0)
-            ? ` width="${heroMedia.width}" height="${heroMedia.height}"`
-            : '';
-          document.getElementById('heroVisualBox').innerHTML = `<img src="${esc(heroUrl)}" alt="${esc(hero.alt || heroMedia?.alt || hero.heading || 'Hero cut')}"${hDims} />`;
+        if (hero.eyebrow && !w.heroEyebrow) document.getElementById('heroEyebrow').textContent = hero.eyebrow;
+        if (hero.heading && !w.heroHeading) document.getElementById('heroHeading').textContent = hero.heading;
+        if (hero.body && !w.heroSubtitle) document.getElementById('heroSubtitle').textContent = hero.body;
+        const heroMediaUrl = mediaUrl(hero.imageMediaId) || hero.imageUrl;
+        const bgEl = document.getElementById('heroBgImage');
+        if (bgEl && heroMediaUrl) {
+          bgEl.src = heroMediaUrl;
+          bgEl.alt = hero.alt || hero.heading || 'Hero cut';
         }
       }
     }
@@ -778,7 +859,7 @@
       host.innerHTML = cats.slice(0, 8).map((c) => {
         const count = (STATE.site.products || []).filter((p) => p.categoryId === c.id).length;
         return `<a href="#catalog" class="bb-cat-card card-interactive" data-cat-jump="${esc(c.id)}">
-          <div class="art-frame ${catArtClass(c.slug)}">${renderArtInner(c.imageMediaId, c.name, c.slug)}</div>
+          <div class="art-frame ${catArtClass(c.slug)}">${renderArtInner(c.imageMediaId, c.name, c.slug, c.imageUrl)}</div>
           <div class="bb-cat-body">
             <h3 class="bb-cat-title">${esc(c.name)}</h3>
             <p class="bb-cat-desc">${esc(c.tagline || `${count} counter cut${count === 1 ? '' : 's'}`)}</p>
@@ -792,17 +873,18 @@
       const host = document.getElementById('offerPackagesHost');
       const sec = document.getElementById('featured');
       const pkgs = STATE.site.offerPackages || [];
-      if (!getCommerceEnabled() || pkgs.length === 0) {
+      const datedOffers = STATE.site.datedOffers || [];
+      if (!getCommerceEnabled() || (pkgs.length === 0 && datedOffers.length === 0)) {
         sec.hidden = true;
         return;
       }
       sec.hidden = false;
-      host.innerHTML = pkgs.map((pkg) => {
+      const pkgHtml = pkgs.map((pkg) => {
         const bullets = (pkg.bullets || []).map((b) => `<li><span class="bullet-check" aria-hidden="true">✓</span><span>${esc(b)}</span></li>`).join('');
         return `<div class="featured-split">
           <div class="featured-media-wrap">
             <div class="featured-media-card">
-              <div class="art-frame art-frame-beef" style="aspect-ratio:4/3;">${renderArtInner(pkg.imageMediaId, pkg.alt || pkg.name, 'beef')}</div>
+              <div class="art-frame art-frame-beef" style="aspect-ratio:4/3;">${renderArtInner(pkg.imageMediaId, pkg.alt || pkg.name, 'beef', pkg.imageUrl)}</div>
             </div>
           </div>
           <div>
@@ -820,6 +902,22 @@
           </div>
         </div>`;
       }).join('');
+
+      const datedHtml = datedOffers.length
+        ? `<div class="dated-offers-strip">${datedOffers.map((o) => {
+            const dates = [o.startsAt ? String(o.startsAt).slice(0, 10) : '', o.endsAt ? String(o.endsAt).slice(0, 10) : ''].filter(Boolean).join(' – ');
+            return `<article class="dated-offer-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="eyebrow" style="margin:0;">Limited Counter Offer</span>
+                ${dates ? `<span class="holiday-badge">${esc(dates)}</span>` : ''}
+              </div>
+              <strong style="font-family:var(--font-heading);font-size:1.4rem;">${esc(o.title)}</strong>
+              <p class="muted-copy" style="font-size:0.86rem;margin:0;">${esc(o.description || o.summary || '')}</p>
+            </article>`;
+          }).join('')}</div>`
+        : '';
+
+      host.innerHTML = pkgHtml + datedHtml;
     }
 
     function renderFilterTabs() {
@@ -836,7 +934,21 @@
       }).join('');
     }
 
-    function renderProductCard(p, slug) {
+    function getGroupedCatalogSource() {
+      if (Array.isArray(STATE.site?.groupedProducts) && STATE.site.groupedProducts.length > 0) {
+        return STATE.site.groupedProducts;
+      }
+      return (STATE.site?.products || []).map((p) => ({ ...p, variants: [p] }));
+    }
+
+    function renderProductCard(groupOrProd, slug) {
+      const lead = groupOrProd.lead || groupOrProd;
+      const variants = Array.isArray(groupOrProd.variants) && groupOrProd.variants.length ? groupOrProd.variants : [lead];
+      const gKey = groupOrProd.groupKey || lead.groupKey || null;
+      const familyKey = gKey ? `${lead.categoryId || 'cat'}::${gKey}` : null;
+      const selectedId = familyKey ? STATE.selectedVariants.get(familyKey) : null;
+      const p = (selectedId && variants.find((v) => v.id === selectedId)) || lead;
+
       const commerceOn = getCommerceEnabled();
       const priceMinor = effectivePriceMinor(p);
       const isOffer = Boolean(p.onOffer && Number.isInteger(p.offerPriceMinor));
@@ -845,17 +957,29 @@
       const metaParts = [esc(cat?.name || 'Cut')];
       if (p.tag) metaParts.push(esc(p.tag));
       if (p.sample) metaParts.push('Sample');
-      return `<article class="card-ui card-interactive product-card">
+
+      const variantPillsHtml = variants.length > 1
+        ? `<div class="variant-pills" role="group" aria-label="Select size or variant for ${esc(p.name)}">
+            ${variants.map((v) => {
+              const isAct = v.id === p.id;
+              return `<button type="button" class="variant-pill${isAct ? ' is-active' : ''}" aria-pressed="${isAct}" data-variant-family="${esc(familyKey)}" data-variant-id="${esc(v.id)}">${esc(v.variantLabel || v.unit || 'Option')}</button>`;
+            }).join('')}
+          </div>`
+        : '';
+
+      return `<article class="card-ui card-interactive product-card"${familyKey ? ` data-family-card="${esc(familyKey)}"` : ''}>
         <div class="art-frame ${catArtClass(catSlug)}" style="cursor:pointer;" data-view-prod="${esc(p.id)}">
-          ${renderArtInner(p.primaryMediaId || p.imageIds?.[0], p.name, catSlug)}
+          ${renderArtInner(p.primaryMediaId || p.imageIds?.[0], p.name, catSlug, p.imageUrl)}
         </div>
         <div class="product-body">
           <div class="product-meta">
             <span>${metaParts.join(' · ')}</span>
+            ${p.isAlcoholic ? '<span class="badge-18">18+</span>' : ''}
             ${isOffer ? '<span class="offer-inline">Offer</span>' : ''}
           </div>
           <h3 class="product-title"><a href="/products/${encodeURIComponent(p.slug || p.id)}" style="color:inherit;text-decoration:none;">${esc(p.name)}</a></h3>
           <p class="product-desc">${esc(p.description || '')}</p>
+          ${variantPillsHtml}
           <div class="product-foot">
             ${commerceOn
               ? `<div>${isOffer ? `<span class="product-strike">${fmtKES(p.priceMinor, p.currency)}</span>` : ''}<span class="product-price">${fmtKES(priceMinor, p.currency)}</span></div>
@@ -871,17 +995,17 @@
 
     function renderCatalog() {
       const q = STATE.searchQuery.trim().toLowerCase();
-      let items = STATE.site.products || [];
+      let groups = getGroupedCatalogSource();
       if (STATE.activeCategory === 'offers') {
-        items = items.filter((p) => Boolean(p.onOffer && Number.isInteger(p.offerPriceMinor)));
+        groups = groups.filter((g) => (g.variants || [g.lead || g]).some((p) => Boolean(p.onOffer && Number.isInteger(p.offerPriceMinor))));
       } else if (STATE.activeCategory !== 'all') {
-        items = items.filter((p) => p.categoryId === STATE.activeCategory);
+        groups = groups.filter((g) => (g.lead || g).categoryId === STATE.activeCategory);
       }
       if (q) {
-        items = items.filter((p) => `${p.name} ${p.description || ''} ${p.tag || ''}`.toLowerCase().includes(q));
+        groups = groups.filter((g) => (g.variants || [g.lead || g]).some((p) => `${p.name} ${p.description || ''} ${p.tag || ''} ${p.variantLabel || ''}`.toLowerCase().includes(q)));
       }
       const host = document.getElementById('catalogGrid');
-      if (!items.length) {
+      if (!groups.length) {
         host.innerHTML = '<div class="empty-state-box" style="grid-column:1/-1;"><p class="muted-copy">No cuts match your filter yet.</p><button type="button" class="btn btn-secondary" id="clearCatalogFilterBtn">Show all cuts</button></div>';
         const clr = document.getElementById('clearCatalogFilterBtn');
         if (clr) {
@@ -889,21 +1013,22 @@
             STATE.activeCategory = 'all';
             STATE.searchQuery = '';
             document.getElementById('catalogSearchInput').value = '';
+            document.getElementById('globalSearchInput').value = '';
             renderFilterTabs();
             renderCatalog();
           };
         }
         return;
       }
-      host.innerHTML = items.map((p) => renderProductCard(p)).join('');
+      host.innerHTML = groups.map((g) => renderProductCard(g)).join('');
     }
 
     function renderSeasonings() {
-      const spices = (STATE.site.products || []).filter((p) => p.categoryId === 'cat-spices');
+      const spices = getGroupedCatalogSource().filter((g) => (g.lead || g).categoryId === 'cat-spices');
       const sec = document.getElementById('seasonings');
       if (!spices.length) { sec.hidden = true; return; }
       sec.hidden = false;
-      document.getElementById('seasoningsGrid').innerHTML = spices.map((p) => renderProductCard(p, 'spices')).join('');
+      document.getElementById('seasoningsGrid').innerHTML = spices.map((g) => renderProductCard(g, 'spices')).join('');
     }
 
     function renderHours() {
@@ -948,11 +1073,12 @@
             { title: 'Shop', links: (s.categories || []).map((c) => ({ label: c.name, href: '#catalog' })) },
             { title: 'Counter', links: [{ label: 'Working Hours', href: '#hours' }, { label: 'Standards', href: '#promises' }] }
           ];
-      const waNum = String(s.settings?.whatsapp || '254700000000').replace(/[^0-9]/g, '') || '254700000000';
+      const waNum = normalizePhoneClient(s.settings?.whatsapp) || '254700000000';
       const soc = s.settings?.socials || {};
-      const socialLinks = Object.entries(soc).filter(([, v]) => v).map(([k, v]) => {
-        return `<a href="${esc(safeHref(v))}" target="_blank" rel="noopener noreferrer">${esc(k.charAt(0).toUpperCase() + k.slice(1))}</a>`;
-      }).join('');
+      const socialLinks = Object.entries(soc)
+        .filter(([k, v]) => isSafeSocialKey(k) && v)
+        .map(([k, v]) => `<a href="${esc(safeHref(v))}" target="_blank" rel="noopener noreferrer">${esc(formatSocialLabel(k))}</a>`)
+        .join('');
 
       document.getElementById('footerGrid').innerHTML = `
         <div>
@@ -1087,8 +1213,8 @@
       const cat = (STATE.site.categories || []).find((c) => c.id === p.categoryId);
       const artEl = document.getElementById('modalProdArt');
       artEl.className = `art-frame ${catArtClass(cat?.slug || 'beef')}`;
-      artEl.innerHTML = renderArtInner(p.primaryMediaId || p.imageIds?.[0], p.name, cat?.slug || 'beef');
-      document.getElementById('modalProdTag').textContent = p.tag || cat?.name || 'Cut';
+      artEl.innerHTML = renderArtInner(p.primaryMediaId || p.imageIds?.[0], p.name, cat?.slug || 'beef', p.imageUrl);
+      document.getElementById('modalProdTag').textContent = [p.tag || cat?.name || 'Cut', p.variantLabel || '', p.isAlcoholic ? '18+' : ''].filter(Boolean).join(' · ');
       document.getElementById('modalProdTitle').textContent = p.name;
       const commerceOn = getCommerceEnabled();
       document.getElementById('modalProdPrice').textContent = commerceOn ? `${fmtKES(effectivePriceMinor(p), p.currency)} / ${p.unit || 'per kg'}` : 'Price on enquiry';
@@ -1157,6 +1283,18 @@
 
     /* Delegated Interactions */
     document.addEventListener('click', (e) => {
+      const varBtn = e.target.closest('[data-variant-id]');
+      if (varBtn) {
+        const fam = varBtn.dataset.variantFamily;
+        const vid = varBtn.dataset.variantId;
+        if (fam && vid) {
+          STATE.selectedVariants.set(fam, vid);
+          renderCatalog();
+          renderSeasonings();
+        }
+        return;
+      }
+
       const catJump = e.target.closest('[data-cat-jump]');
       if (catJump) {
         STATE.activeCategory = catJump.dataset.catJump;
@@ -1287,8 +1425,39 @@
     });
     document.getElementById('closeSearchBtn').addEventListener('click', () => {
       document.getElementById('searchBar').hidden = true;
+      document.getElementById('globalSearchResults').hidden = true;
     });
     let searchTimer = null;
+    async function runLiveSearch(val) {
+      const dd = document.getElementById('globalSearchResults');
+      const q = String(val || '').trim();
+      if (!q) {
+        dd.hidden = true;
+        dd.innerHTML = '';
+        return;
+      }
+      try {
+        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+        if (!res.ok) throw new Error('Search failed');
+        const data = await res.json();
+        const rows = Array.isArray(data.results) ? data.results : [];
+        if (!rows.length) {
+          dd.innerHTML = '<div class="search-result-row"><span class="muted-copy">No cuts or spices matched your search.</span></div>';
+        } else {
+          dd.innerHTML = rows.slice(0, 6).map((r) => {
+            const label = r.variantLabel ? `${r.name} (${r.variantLabel})` : r.name;
+            const price = (getCommerceEnabled() && Number.isInteger(r.priceMinor)) ? fmtKES(r.onOffer && Number.isInteger(r.offerPriceMinor) ? r.offerPriceMinor : r.priceMinor, r.currency) : '';
+            return `<a href="/products/${encodeURIComponent(r.slug || r.id)}" class="search-result-row">
+              <span><strong>${esc(label)}</strong>${r.categoryName ? ` <span class="muted-copy" style="font-size:0.78rem;">· ${esc(r.categoryName)}</span>` : ''}</span>
+              ${price ? `<span class="font-mono-num" style="font-weight:600;">${price}</span>` : ''}
+            </a>`;
+          }).join('');
+        }
+        dd.hidden = false;
+      } catch {
+        dd.hidden = true;
+      }
+    }
     function handleSearch(val) {
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
@@ -1296,13 +1465,15 @@
         document.getElementById('catalogSearchInput').value = val;
         document.getElementById('globalSearchInput').value = val;
         renderCatalog();
-      }, 150);
+        if (!document.getElementById('searchBar').hidden) runLiveSearch(val);
+      }, 180);
     }
     document.getElementById('catalogSearchInput').addEventListener('input', (e) => { handleSearch(e.target.value); });
     document.getElementById('globalSearchInput').addEventListener('input', (e) => { handleSearch(e.target.value); });
     document.getElementById('globalSearchInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         document.getElementById('searchBar').hidden = true;
+        document.getElementById('globalSearchResults').hidden = true;
         document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
       }
     });
