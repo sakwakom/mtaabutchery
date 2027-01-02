@@ -52,7 +52,9 @@ import {
   render500Page,
   render404Page,
   renderCmsPageHtml,
-  injectHomeMetaHtml
+  injectHomeMetaHtml,
+  clampMetaDescription,
+  resolveShareImage
 } from '../lib/render.js';
 
 // Bug 1: Unbraced arrow body / malformed input should never throw or corrupt state.
@@ -479,4 +481,57 @@ test('router: resolveRequestPath recovers original route across Vercel rewrites'
   assert.equal(resolveRequestPath({ url: '/api/index', headers: { host: 'x.vercel.app', 'x-vercel-original-url': '/readyz?foo=1' } }), '/readyz');
   assert.equal(resolveRequestPath({ url: '/api/index', headers: { host: 'x.vercel.app', 'x-matched-path': '/item/tomahawk-reserve' } }), '/item/tomahawk-reserve');
   assert.equal(resolveRequestPath({ url: '/api/site', headers: { host: 'x.vercel.app' } }), '/api/site');
+});
+
+test('seo: clampMetaDescription stays <=158 chars and products/pages emit 1200x630 OG previews', () => {
+  const longOffer = 'Pasture-raised Laikipia beef, dry-aged steaks, prime nyama choma cuts, heritage lamb & mbuzi, and small-batch Kenyan spice blends — cut to order and delivered chilled across Nairobi.';
+  const clamped = clampMetaDescription(longOffer);
+  assert.ok(clamped.length > 0 && clamped.length <= 158, `got length ${clamped.length}`);
+
+  const siteUrl = 'https://mtaabutchery.vercel.app';
+  const home = injectHomeMetaHtml(
+    '<html><head><!-- OG_START --><title>old</title><!-- OG_END --></head></html>',
+    normalize({ branding: { siteName: 'MtaaButchery', tagline: 'Craft Kenyan Cuts', offer: longOffer } }),
+    siteUrl
+  );
+  const descMatch = home.match(/<meta name="description" content="([^"]*)"/);
+  assert.ok(descMatch && descMatch[1].length <= 160, `home meta desc too long: ${descMatch?.[1]?.length}`);
+
+  const unsplash = resolveShareImage(null, 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1000&q=80', siteUrl);
+  assert.equal(unsplash.width, 1200);
+  assert.equal(unsplash.height, 630);
+  assert.ok(unsplash.url.includes('w=1200') && unsplash.url.includes('h=630'));
+
+  const data = normalize({
+    branding: { siteName: 'MtaaButchery' },
+    settings: { commerceEnabled: true },
+    categories: [{ id: 'cat-steaks', name: 'Ribeye & Steaks', slug: 'steaks' }],
+    products: [{
+      id: 'tomahawk-1',
+      slug: '21-day-dry-aged-tomahawk',
+      categoryId: 'cat-steaks',
+      name: '21-Day Dry-Aged Tomahawk',
+      variantLabel: '1.2kg Bone-In',
+      description: longOffer,
+      priceMinor: 485000,
+      imageUrl: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1000&q=80'
+    }]
+  });
+  const prodHtml = renderProductPageHtml(data.products[0], data, siteUrl);
+  assert.ok(prodHtml.includes('21-Day Dry-Aged Tomahawk (1.2kg Bone-In) — MtaaButchery'));
+  assert.ok(prodHtml.includes('property="og:image:width" content="1200"'));
+  assert.ok(prodHtml.includes('property="og:image:height" content="630"'));
+  assert.ok(prodHtml.includes('photo-1607623814075-e51df1bdc82f'));
+
+  const pageHtml = renderCmsPageHtml({
+    title: 'About Our Butchery',
+    slug: 'about',
+    metaDescription: longOffer,
+    sections: [{ type: 'hero', heading: 'Our Craft', body: 'Pasture raised.', imageUrl: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1800&q=85' }]
+  }, data, siteUrl);
+  assert.ok(pageHtml.includes('photo-1558030006-450675393462'));
+  assert.ok(pageHtml.includes('property="og:image:width" content="1200"'));
+  assert.ok(pageHtml.includes('property="og:image:height" content="630"'));
+  const pageDescMatch = pageHtml.match(/<meta name="description" content="([^"]*)"/);
+  assert.ok(pageDescMatch && pageDescMatch[1].length <= 160);
 });
